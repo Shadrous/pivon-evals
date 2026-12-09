@@ -12,9 +12,9 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
   - `decision_report` — zero-LLM deterministic tool-routing report on `suites/decisions.toml`
   - `shipped_bench`, `engine_bench`, `bench_onnx_embedder` — runtime & embedder benchmarks
 - `suites/` — TOML evaluation suites:
-  - `hard.toml` — high-difficulty multi-step, reasoning, conflict-detection, Turkish, and security stress tests (14 cases)
+  - `hard.toml` — high-difficulty multi-step, precedence, interval-scheduling, unit-conversion, Turkish, and security stress tests (16 cases)
   - `cases.toml` — core SLM capability & edge-case suite (44 cases)
-  - `regression.toml` — foundational sanity & regression suite (24 cases)
+  - `regression.toml` — active regression suite (5 cases; 19 cases that passed 100% across all models for 3 consecutive waves were retired)
   - `context.toml` — long-conversation recall, supersession, and grounding suite (12 cases)
   - `chores/chores.toml` & `chores/unseen_release_chores.toml` — real-profile end-to-end chore suites
   - `decisions.toml` & `auto_thinking_train.toml` — held-out routing/thinking decision sets
