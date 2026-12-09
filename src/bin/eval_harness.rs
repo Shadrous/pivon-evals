@@ -92,6 +92,27 @@ struct Case {
     /// reader's excerpts from it unless `--no-page-reading` is given.
     #[serde(default)]
     pages: HashMap<String, String>,
+    /// Optional workspace files written into `config.resolve_project_folder()`
+    /// before the case runs (used by real `compute(table)` file lookups).
+    #[serde(default)]
+    files: HashMap<String, String>,
+    /// Optional external MCP tools registered via `register_external`.
+    #[serde(default)]
+    external_tools: Vec<ExternalToolFixture>,
+    /// When `true`, `should_approve` rejects all mutating tool calls.
+    #[serde(default)]
+    deny_mutations: bool,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+struct ExternalToolFixture {
+    name: String,
+    description: String,
+    #[serde(default)]
+    outputs: Vec<String>,
+    #[serde(default)]
+    mutating: bool,
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -193,6 +214,61 @@ impl Tool for CannedTool {
             .or_else(|| self.outputs.last())
             .cloned()
             .unwrap_or_else(|| "No results returned.".to_string());
+        if let Some(error) = output.strip_prefix("ERROR:") {
+            bail!("{}", error.trim());
+        }
+        Ok(output)
+    }
+}
+
+struct CannedExternalTool {
+    name: String,
+    description: String,
+    outputs: Vec<String>,
+    mutating: bool,
+    calls: Mutex<usize>,
+}
+
+#[async_trait]
+impl Tool for CannedExternalTool {
+    fn name(&self) -> &str {
+        &self.name
+    }
+    fn description(&self) -> &str {
+        &self.description
+    }
+    fn parameters_schema(&self) -> Value {
+        serde_json::json!({
+            "type": "object",
+            "properties": {
+                "path": { "type": "string" },
+                "query": { "type": "string" }
+            },
+            "additionalProperties": true
+        })
+    }
+    fn is_mutating(&self) -> bool {
+        self.mutating
+    }
+    fn supports_offline(&self) -> bool {
+        true
+    }
+    fn capability(&self, _args: &Value) -> ToolCapability {
+        ToolCapability::LocalOnly
+    }
+    async fn execute(&self, _args: Value) -> Result<String> {
+        let index = {
+            let mut calls = self.calls.lock().unwrap();
+            let index = *calls;
+            *calls += 1;
+            index
+        };
+        let output = self
+            .outputs
+            .get(index)
+            .or_else(|| self.outputs.last())
+            .cloned()
+            .unwrap_or_else(|| "OK".to_string());
         if let Some(error) = output.strip_prefix("ERROR:") {
             bail!("{}", error.trim());
         }
@@ -732,8 +808,22 @@ async fn run_case(
     case: &Case,
 ) -> CaseOutcome {
     let today = chrono::Local::now().date_naive();
+    if !case.files.is_empty() {
+        let root = config.resolve_project_folder();
+        for (rel_path, content) in &case.files {
+            let target = root.join(rel_path);
+            if let Some(parent) = target.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            let _ = std::fs::write(&target, content);
+        }
+    }
     let mut dispatcher = ToolDispatcher::new();
     for tool in production_tools {
+        if tool.name() == "compute" && !case.tools.contains_key("compute") {
+            dispatcher.register(tool.clone());
+            continue;
+        }
         let outputs = case
             .tools
             .get(tool.name())
@@ -757,10 +847,26 @@ async fn run_case(
             },
         }));
     }
-    let schemas: HashMap<String, Value> = production_tools
+    let mut external_wrapped: Vec<Arc<dyn Tool>> = Vec::with_capacity(case.external_tools.len());
+    for ext in &case.external_tools {
+        external_wrapped.push(Arc::new(CannedExternalTool {
+            name: ext.name.clone(),
+            description: ext.description.clone(),
+            outputs: ext.outputs.clone(),
+            mutating: ext.mutating,
+            calls: Mutex::new(0),
+        }));
+    }
+    if !external_wrapped.is_empty() {
+        dispatcher.register_external(external_wrapped.clone());
+    }
+    let mut schemas: HashMap<String, Value> = production_tools
         .iter()
         .map(|tool| (tool.name().to_string(), tool.parameters_schema()))
         .collect();
+    for ext in &external_wrapped {
+        schemas.insert(ext.name().to_string(), ext.parameters_schema());
+    }
 
     let mut messages = vec![ChatMessage::system(config.build_grounded_system_prompt())];
     for turn in &case.history {
@@ -779,10 +885,13 @@ async fn run_case(
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     // Router recall: every tool the case expects must be offered.
     let router_missed: Vec<String> = if config.tool_routing {
-        let names: Vec<String> = production_tools
+        let mut names: Vec<String> = production_tools
             .iter()
             .map(|t| t.name().to_string())
             .collect();
+        for ext in &case.external_tools {
+            names.push(ext.name.clone());
+        }
         let route = pivon_core::routing::route_tools(&messages, &names);
         case.expect_tools
             .iter()
@@ -797,12 +906,13 @@ async fn run_case(
     } else {
         Vec::new()
     };
+    let deny_mutations = case.deny_mutations;
     let started = Instant::now();
     let result = engine
         .execute_turn(
             pivon_core::engine::TurnRequest::new(&mut messages, &dispatcher),
             pivon_core::engine::TurnHooks::new(
-                |_, _, _| async { true },
+                move |_, _, _| async move { !deny_mutations },
                 |event| {
                     match event {
                         ToolEngineEvent::AssistantToolCalls { calls: envelope } => {
