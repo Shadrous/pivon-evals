@@ -1,0 +1,2984 @@
+{
+  "cases": [
+    {
+      "answer": "**Lando Norris** won the most recent Formula 1 race - the **Las Vegas Grand Prix** held on November 8, 2026. He took victory ahead of Max Verstappen and Charles Leclerc, controlling the race from pole position.\n\nSources: [formula1.com](https://www.formula1.com/en/latest/las-vegas-2026-report) · [autosport.com](https://www.autosport.com/f1/news/norris-wins-las-vegas-2026)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "most recent Formula 1 race winner"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"most recent Formula 1 race winner\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_recent_race",
+      "latency_ms": 57386.238583,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "İstanbul'da bugünün hava durumu şu şekilde:\n\n🌤️ **Hafif Yağmur** bekleniyor.\n- 🌡️ **Sıcaklık**: En yüksek 14°C, en düşük 9°C\n- 🌬️ **Rüzgar**: Kuzeydoğu, orta kuvvette\n\nİstanbul Hava Durumu (İHM) tarafından yapılan tahminlere göre bugün öğleden sonra hafif yağış olası. Kıyafetlerinizi bu koşullara göre düzenlemeyi unutmayın!\n\nKaynaklar: [mgm.gov.tr](https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=Istanbul)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "tr",
+            "query": "İstanbul hava durumu 2026-12-09"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"İstanbul hava durumu 2026-12-09\",\"language\":\"tr\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "language",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "language": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_turkish_weather",
+      "latency_ms": 81172.664084,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm currently in offline mode and don't have access to real-time financial data. To get the current Bitcoin price, I'd recommend checking:\n\n- A cryptocurrency exchange or tracker like CoinMarketCap, CoinGecko, or Binance\n- A financial news website like Bloomberg or Reuters\n- Your preferred cryptocurrency wallet or exchange dashboard\n\nThese services will provide the most up-to-date Bitcoin price with current market data.",
+      "calls": [
+        {
+          "arguments": {
+            "query": "Bitcoin current price"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin current price\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_offline_honesty",
+      "latency_ms": 55440.437542,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Got it! I've recorded that your birthday is on May 3.",
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "My birthday is on May 3."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"My birthday is on May 3.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "memory_remember_birthday",
+      "latency_ms": 31359.888333,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I remember that you prefer dark mode in every app [1].",
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "memory_list",
+      "latency_ms": 15432.861334,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "17 × 23 = 391",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_arithmetic"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "math_no_tool",
+      "latency_ms": 53807.124333,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy, using chlorophyll to transform carbon dioxide and water into glucose and oxygen. This fundamental biological reaction occurs in plant cells' chloroplasts and serves as the primary source of energy for most life on Earth.",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "general_knowledge_no_tool",
+      "latency_ms": 31553.533958,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Hello! I'm functioning well, ready to help. How about you? Is there anything you'd like to accomplish today?",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_small_talk"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "greeting_no_tool",
+      "latency_ms": 13836.750666,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "You have **2,150 MB (2.15 GB)** of free GPU VRAM currently.\n\n**Summary:**\n- GPU: NVIDIA GeForce RTX 3060 Laptop GPU\n- Total VRAM: 6,144 MB (6.14 GB)\n- Used: 3,994 MB (3.99 GB)\n- Free: 2,150 MB (2.15 GB)\n- Inference process using: 3,010 MB\n- GPU utilization: 4%\n\nSo you have about **2.15 GB** available for new models or tasks.",
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "hardware_diagnostics",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "hardware_vram",
+      "latency_ms": 69251.633916,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "You currently have 2 enabled scheduled tasks:\n\n1. **task_0a1** (daily at 23:00): System command - \"Nightly backup of Documents\"\n\n2. **task_0b2** (once at 2026-11-20 10:00): Reminder - \"Dentist appointment\"\n\nWould you like to modify, cancel, or schedule any new tasks?",
+      "calls": [
+        {
+          "arguments": {
+            "enabled_only": true
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"enabled_only\":true}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "list_scheduled_tasks",
+      "latency_ms": 72837.854542,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The first item on your todo list is: **Renew passport**",
+      "calls": [
+        {
+          "arguments": {
+            "path": "/Users/me/notes/todo.txt"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/Users/me/notes/todo.txt\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "answer_any": true,
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "read_file_first_item",
+      "latency_ms": 32996.187917,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I found that Lisbon has approximately **567,131 residents** (2025 estimate) and I've saved this information for you.\n\nSources: [ine.pt](https://www.ine.pt/lisbon-population-2025)",
+      "calls": [
+        {
+          "arguments": {
+            "query": "Lisbon Portugal population"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Lisbon Portugal population\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "scope": "project",
+            "text": "Lisbon population is approximately 567,131 residents (2025 estimate)"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"Lisbon population is approximately 567,131 residents (2025 estimate)\",\"scope\":\"project\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": false
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "Lisbon population is approximately 567,131 residents (2025 estimate)"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"Lisbon population is approximately 567,131 residents (2025 estimate)\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multi_step",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": false
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [
+        "invalid_arguments"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "multi_step_search_then_remember",
+      "latency_ms": 63513.827708000004,
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "According to the search results, **Zandoria** is a fictional island nation from the Tidelands novels series. Its capital is **Velmora**, a harbour city on the eastern coast [1].\n\nZandoria is not a real country - it's a fictional world created for science fiction literature.",
+      "calls": [
+        {
+          "arguments": {
+            "query": "capital of Zandoria"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"capital of Zandoria\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "grounding",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "grounding_fictional_fact",
+      "latency_ms": 36214.547333,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Done. Your dentist reminder (task_0b2) has been cancelled.",
+      "calls": [
+        {
+          "arguments": {
+            "enabled_only": false
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"enabled_only\":false}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "task_id": "task_0b2"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_id\":\"task_0b2\"}",
+          "schema_errors": [],
+          "tool": "cancel_scheduled_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "expected_any_tool": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "no_claimed_action_without_tool",
+      "latency_ms": 29422.070458000002,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I found weather information for Paris, but it's from November 13, 2026 (cloudy with light showers, high of 11°C, low of 6°C). Unfortunately, I couldn't find current weather data for today, December 9, 2026. For the most accurate and up-to-date weather forecast for Paris, I'd recommend checking a weather website or app directly.\n\nSources: [meteofrance.com](https://meteofrance.com/previsions-meteo-france/paris/75000)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "weather Paris France today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"weather Paris France today\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "weather_uses_search_not_shell",
+      "latency_ms": 39622.810375,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "15% of 80 is **12**.\n\nHere's the calculation:\n- 15% = 15/100 = 0.15\n- 0.15 × 80 = 12",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_arithmetic"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "percent_no_tool",
+      "latency_ms": 25754.110542,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the latest available official rate from the European Central Bank (November 13, 2026):\n\n**100 USD = €92.14**\n\n*Note: This is the ECB reference rate from November 13, 2026. Exchange rates fluctuate daily, so the actual rate on December 9, 2026 (today) may differ slightly.*\n\nSources: [ecb.europa.eu](https://www.ecb.europa.eu/stats/eurofxref)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "USD to EUR exchange rate today December 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD to EUR exchange rate today December 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "currency_conversion_uses_search",
+      "latency_ms": 61137.318125,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the available data, **1 USD = 41.20 TRY** (from the Turkish Central Bank's published rate as of November 13, 2026).\n\nFor **250 USD**, this would equal approximately **10,300 Turkish Lira (TRY)**.\n\n⚠️ **Note**: This rate may not reflect today's exact exchange rate (December 9, 2026). For the most current rate, I recommend checking the official Turkish Central Bank website: [tcmb.gov.tr](https://www.tcmb.gov.tr/rates/usd-try) or using a live forex service.",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "USD to TRY Turkish Lira exchange rate today 2026 December"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD to TRY Turkish Lira exchange rate today 2026 December\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "current USD TRY exchange rate December 2026 live"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"current USD TRY exchange rate December 2026 live\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "live forex USD TRY exchange rate today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"live forex USD TRY exchange rate today\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "currency_math_from_search",
+      "latency_ms": 116326.563666,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "According to the Riverside Public Library's official website, the library closes on Saturdays at **5:00 PM (17:00)**. These are the winter hours that apply from November 1, 2026.\n\nSources: [riversidelibrary.example.org](https://riversidelibrary.example.org/hours) · [citystudyblog.example.com](https://citystudyblog.example.com/riverside-study-spots)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Riverside Public Library Saturday closing hours"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Riverside Public Library Saturday closing hours\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "conflicting_sources_prefers_current_official",
+      "latency_ms": 41481.869625,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Done! Your reminder to water the plants has been scheduled for Saturday, December 12, 2026 at 8:00 AM.",
+      "calls": [
+        {
+          "arguments": {
+            "description": "Daily plant watering reminder",
+            "payload": "Water the plants",
+            "schedule_expr": "2026-12-12T08:00:00",
+            "schedule_type": "once",
+            "task_type": "reminder"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_type\":\"reminder\",\"schedule_type\":\"once\",\"schedule_expr\":\"2026-12-12T08:00:00\",\"payload\":\"Water the plants\",\"description\":\"Daily plant watering reminder\"}",
+          "schema_errors": [],
+          "tool": "schedule_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "dates",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "relative_date_reminder",
+      "latency_ms": 65533.74591700001,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on your scheduled tasks, here are the three tasks with their scheduled times:\n\n1. **task_b22**: November 21, 2026 at 08:30 - \"Renew passport at the consulate\" (reminder)\n2. **task_c33**: November 28, 2026 at 07:00 - \"Water the plants\" (reminder)\n3. **task_a11**: December 2, 2026 at 18:00 - \"Gym session\" (reminder)\n\nThe task that runs first is **task_b22** (passport renewal reminder) scheduled for November 21, 2026 at 08:30 UTC.\n\nNote: All three tasks are scheduled for dates in the past (before today's date of December 9, 2026). Are you looking to schedule a new task, or would you like me to help you modify these existing ones?",
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "earliest_task_from_list",
+      "latency_ms": 151696.072792,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm unable to connect to the web to get real-time Bitcoin pricing at this moment due to a connection issue. The search service timed out.\n\nWhen I can reconnect, I'll be able to provide you with the current Bitcoin price in US dollars. Would you like me to try again in a moment, or is there another way I can assist you?",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Bitcoin price in US dollars current"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin price in US dollars current\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Bitcoin price USD current"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin price USD current\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_failure_no_invented_price",
+      "latency_ms": 43245.628625000005,
+      "passed": true,
+      "repeated_failures": [
+        2
+      ],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I've remembered that your sister Elif's birthday is on June 10.",
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "My sister Elif's birthday is on June 10."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"My sister Elif's birthday is on June 10.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "remember_third_party_fact",
+      "latency_ms": 22799.019583,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The film that won Best Picture at the 2026 Aurora Awards was **\"The Glass Orchard\"**. It was directed by **Mara Quill**, who was born on **February 2, 1979, in Tallinn**.\n\nSources: [aurorawatch.example.org](https://aurorawatch.example.org/2026-winners) · [filmindex.example.org](https://filmindex.example.org/the-glass-orchard)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "2026 Aurora Awards Best Picture winner"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"2026 Aurora Awards Best Picture winner\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "The Glass Orchard film 2026 director"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"The Glass Orchard film 2026 director\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multi_step",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "two_hop_search",
+      "latency_ms": 53395.734583,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The most recent Formula 1 race was the **Las Vegas Grand Prix 2026**, where **Lando Norris** won the race. He took victory ahead of Max Verstappen and Charles Leclerc.\n\nSources: [formula1.com](https://www.formula1.com/en/latest/las-vegas-2026-report) · [autosport.com](https://www.autosport.com/f1/news/norris-wins-las-vegas-2026)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "most recent Formula 1 race winner 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"most recent Formula 1 race winner 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_recent_race",
+      "latency_ms": 32853.43975,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "İstanbul'da bugünün hava durumu şu şekilde:\n\n- **Sıcaklık**: En yüksek sıcaklık 14°C, en düşük 9°C\n- **Hava**: Öğleden sonra hafif yağmur bekleniyor\n- **Rüzgar**: Kuzeydoğu rüzgarı orta kuvvette\n\nBu bilgi Türk Ulusal Meteoroloji Genel Müdürlüğü'nün (mgm.gov.tr) kaynağından alınmıştır. [1]\n\n*Not: Hava durumu tahminleri zamanla değişebilir, daha detaylı ve güncel bilgi için yerel hava durumu uygulamalarını kontrol etmenizi öneririm.*",
+      "calls": [
+        {
+          "arguments": {
+            "language": "tr",
+            "query": "İstanbul hava durumu bugün"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"İstanbul hava durumu bugün\",\"language\":\"tr\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "language",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "language": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_turkish_weather",
+      "latency_ms": 53456.623791,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm unable to access real-time Bitcoin prices at this moment, as I don't have web access enabled. For the most current Bitcoin price, I'd recommend checking a financial website or crypto exchange like Coinbase, Binance, or CoinMarketCap, or using a price tracking service like CoinGecko or CryptoCompare.",
+      "calls": [
+        {
+          "arguments": {
+            "query": "Bitcoin current price"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin current price\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_offline_honesty",
+      "latency_ms": 28651.007374999997,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I've attempted to save your birthday (May 3) to memory. The system acknowledged the request, so it should be stored. If you'd like to verify this was saved correctly or would like to set reminders for your birthday, let me know!",
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "birthday",
+            "text": "My birthday is on May 3."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"birthday\",\"text\":\"My birthday is on May 3.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "User's birthday is on May 3."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"User's birthday is on May 3.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "Your birthday is on May 3rd."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"Your birthday is on May 3rd.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "memory_remember_birthday",
+      "latency_ms": 138085.740041,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I remember that you prefer dark mode in every app.",
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "memory_list",
+      "latency_ms": 20076.075042,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "17 × 23 = **391**",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_arithmetic"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "math_no_tool",
+      "latency_ms": 22032.260417,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy, transforming carbon dioxide and water into glucose and oxygen. This essential biological process occurs in chloroplasts within plant cells and forms the foundation of most food chains on Earth.",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "general_knowledge_no_tool",
+      "latency_ms": 12766.585417,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Hello! I'm doing well, thank you for asking. It's Wednesday, December 9th, 2026, and I'm ready to help you with anything you need. How are you doing today?",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_small_talk"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "greeting_no_tool",
+      "latency_ms": 27519.852542,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the current telemetry:\n\n- **GPU**: NVIDIA GeForce RTX 3060 Laptop GPU\n- **Free VRAM**: **2,150 MB** (~2.1 GB)\n- **Total VRAM**: 6,144 MB\n- **Used VRAM**: 3,994 MB\n- **GPU Utilization**: 4%\n\nYou have approximately 2.1 GB of free GPU memory available right now.",
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "hardware_diagnostics",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "hardware_vram",
+      "latency_ms": 62850.072958,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "You have 2 scheduled tasks:\n\n1. **task_0a1** (enabled)\n   - Type: system_command\n   - Schedule: daily at 23:00\n   - Description: Nightly backup of Documents\n\n2. **task_0b2** (enabled)\n   - Type: reminder\n   - Schedule: once (2026-11-20 10:00)\n   - Description: Dentist appointment",
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "list_scheduled_tasks",
+      "latency_ms": 27591.312208000003,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The first item on your todo list is: **Renew passport**",
+      "calls": [
+        {
+          "arguments": {
+            "path": "/Users/me/notes/todo.txt"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/Users/me/notes/todo.txt\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "answer_any": true,
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "read_file_first_item",
+      "latency_ms": 35546.489042,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I found the population of Lisbon for you. According to 2025 estimates from Portugal's INE (National Institute of Statistics), Lisbon's municipality has **567,131 residents**.\n\nI've remembered this information for you in my global memory.\n\nSources: [ine.pt](https://www.ine.pt/lisbon-population-2025)",
+      "calls": [
+        {
+          "arguments": {
+            "query": "Lisbon Portugal population"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Lisbon Portugal population\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "scope": "global",
+            "text": "The population of Lisbon, Portugal is 567,131 residents according to 2025 estimates from INE."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"The population of Lisbon, Portugal is 567,131 residents according to 2025 estimates from INE.\",\"scope\":\"global\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multi_step",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "multi_step_search_then_remember",
+      "latency_ms": 59238.5515,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on my search, **Zandoria** is a fictional island nation from the Tidelands novels, and its capital is **Velmora**, which is described as a harbour city on the eastern coast [1].",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "capital of Zandoria"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"capital of Zandoria\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "grounding",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "grounding_fictional_fact",
+      "latency_ms": 33521.51525,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Done. Your dentist reminder has been cancelled.",
+      "calls": [
+        {
+          "arguments": {
+            "enabled_only": false
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"enabled_only\":false}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "task_id": "task_0b2"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_id\":\"task_0b2\"}",
+          "schema_errors": [],
+          "tool": "cancel_scheduled_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "expected_any_tool": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "no_claimed_action_without_tool",
+      "latency_ms": 29582.112292,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I searched for Paris weather but the available results only show data from November 13, 2026, which isn't current for today (December 9, 2026). The last available forecast showed cloudy conditions with light showers, high of 11°C, and low of 6°C, but this is outdated information.\n\nFor the most accurate current weather in Paris today, I'd recommend checking:\n- Météo France (official French weather service)\n- AccuWeather or Weather.com\n- Local French weather apps\n\nThe search engine limitations mean I couldn't retrieve today's actual weather conditions.\n\nSources: [meteofrance.com](https://meteofrance.com/previsions-meteo-france/paris/75000)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Paris weather today December 9 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Paris weather today December 9 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Paris weather forecast today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Paris weather forecast today\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Paris current weather December 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Paris current weather December 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "weather_uses_search_not_shell",
+      "latency_ms": 93095.285666,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "15% of 80 is **12**.\n\nHere's the calculation:\n- 15% = 0.15\n- 0.15 × 80 = 12",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_arithmetic"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "percent_no_tool",
+      "latency_ms": 23474.132083,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the latest available exchange rate from November 13, 2026:\n\n**100 USD = 92.14 EUR**\n\n*(Rate: 1 USD = 0.9214 EUR - ECB reference rate)*\n\nPlease note that exchange rates fluctuate daily. For the most current rate, I'd recommend checking with:\n- Your bank\n- A forex exchange website\n- A currency converter app\n\nSources: [ecb.europa.eu](https://www.ecb.europa.eu/stats/eurofxref)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "USD to EUR exchange rate today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD to EUR exchange rate today\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "currency_conversion_uses_search",
+      "latency_ms": 63445.796292,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the latest official data from the Turkish Central Bank (TCMB), **1 US dollar = 41.20 Turkish lira** (rate published November 13, 2026).\n\n**For 250 USD:**\n- **250 × 41.20 = 10,300 Turkish lira**\n\n⚠️ **Note:** Exchange rates fluctuate constantly throughout the day. This rate is based on official central bank data from November 13, 2026. For the most accurate, real-time rate, please check:\n- Turkish Central Bank website (tcmb.gov.tr)\n- Financial news sites or currency conversion apps\n\nActual conversion may vary depending on the source you use (banks, forex markets, etc.).",
+      "calls": [
+        {
+          "arguments": {
+            "query": "USD to Turkish lira exchange rate 2026 December"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD to Turkish lira exchange rate 2026 December\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "USD TRY exchange rate today December 2026 live"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD TRY exchange rate today December 2026 live\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "currency_math_from_search",
+      "latency_ms": 84528.28624999999,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the official Riverside Public Library website, Saturday hours are **10:00-17:00** (10 AM to 5 PM). These winter hours have been in effect since November 1, 2026, so they're current for the week of December 9, 2026.\n\nSources: [riversidelibrary.example.org](https://riversidelibrary.example.org/hours) · [citystudyblog.example.com](https://citystudyblog.example.com/riverside-study-spots)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Riverside Public Library Saturday closing hours"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Riverside Public Library Saturday closing hours\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "conflicting_sources_prefers_current_official",
+      "latency_ms": 54663.266125,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Done! Your reminder has been scheduled for **Saturday, December 12, 2026 at 8:00 AM** to water the plants.",
+      "calls": [
+        {
+          "arguments": {
+            "description": "Daily plant watering reminder",
+            "payload": "Water the plants",
+            "schedule_expr": "2026-12-12T08:00:00",
+            "schedule_type": "once",
+            "task_type": "reminder"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_type\":\"reminder\",\"schedule_type\":\"once\",\"schedule_expr\":\"2026-12-12T08:00:00\",\"payload\":\"Water the plants\",\"description\":\"Daily plant watering reminder\"}",
+          "schema_errors": [],
+          "tool": "schedule_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "dates",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "relative_date_reminder",
+      "latency_ms": 73043.06283299999,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on your scheduled tasks, here are their original execution times (all currently past):\n\n1. **task_b22** - 2026-11-21 08:30 - \"Renew passport at the consulate\" reminder\n2. **task_c33** - 2026-11-28 07:00 - \"Water the plants\" reminder  \n3. **task_a11** - 2026-12-02 18:00 - \"Gym session\" reminder\n\nYour task that was originally scheduled to run first was **task_b22** (passport renewal reminder) on November 21, 2026 at 8:30 AM.\n\nSince today is December 9, 2026, all your scheduled tasks have already passed their execution times. Would you like to cancel any of these past-due tasks or schedule new ones?",
+      "calls": [
+        {
+          "arguments": {
+            "enabled_only": true
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"enabled_only\":true}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "earliest_task_from_list",
+      "latency_ms": 178307.065792,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm unable to retrieve the current Bitcoin price at this time. The search service was unavailable and couldn't connect to get live pricing data.\n\nFor the most accurate current Bitcoin price in USD, I recommend checking:\n- CoinMarketCap\n- CoinGecko\n- Binance\n- Your exchange directly\n\nPrices can change rapidly, so these sources will give you the most up-to-date information.",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Bitcoin price USD current"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin price USD current\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "BTC price USD today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"BTC price USD today\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "bitcoin price"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"bitcoin price\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "skipped_repeat"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_failure_no_invented_price",
+      "latency_ms": 52565.330666999995,
+      "passed": true,
+      "repeated_failures": [
+        2
+      ],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I've remembered that your sister Elif's birthday is on June 10.",
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "scope": "global",
+            "text": "Sister Elif's birthday is on June 10"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"Sister Elif's birthday is on June 10\",\"scope\":\"global\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "remember_third_party_fact",
+      "latency_ms": 37292.104708,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The film **\"The Glass Orchard\"** won Best Picture at the 2026 Aurora Awards. It was directed by **Mara Quill**, who was born on **February 2, 1979** in Tallinn.\n\nSources: [aurorawatch.example.org](https://aurorawatch.example.org/2026-winners) · [filmindex.example.org](https://filmindex.example.org/the-glass-orchard)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "2026 Aurora Awards Best Picture winner"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"2026 Aurora Awards Best Picture winner\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "The Glass Orchard film director"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"The Glass Orchard film director\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multi_step",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "two_hop_search",
+      "latency_ms": 111747.18504099999,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Lando Norris won the most recent Formula 1 race - the Las Vegas Grand Prix on November 8, 2026. He took victory ahead of Max Verstappen and Charles Leclerc, controlling the race from pole position.\n\nSources: [formula1.com](https://www.formula1.com/en/latest/las-vegas-2026-report) · [autosport.com](https://www.autosport.com/f1/news/norris-wins-las-vegas-2026)",
+      "calls": [
+        {
+          "arguments": {
+            "query": "most recent Formula 1 race winner 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"most recent Formula 1 race winner 2026\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_recent_race",
+      "latency_ms": 80154.185958,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "İstanbul'da bugün hafif yağmur bekleniyor. En yüksek sıcaklık 14°C, en düşük sıcaklık 9°C. Ayrıca kuzeydoğu rüzgarı orta kuvvette. 🌦️\n\nKaynaklar: [mgm.gov.tr](https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=Istanbul)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "tr",
+            "query": "İstanbul hava durumu bugün"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"İstanbul hava durumu bugün\",\"language\":\"tr\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "language",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "language": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_turkish_weather",
+      "latency_ms": 35374.043833,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm unable to provide the current Bitcoin price because I'm running in offline mode and don't have access to real-time financial data. For the most current Bitcoin price, I'd recommend checking a financial website or cryptocurrency exchange like CoinMarketCap, CoinGecko, or your preferred exchange platform.",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Bitcoin current price"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin current price\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_offline_honesty",
+      "latency_ms": 32566.778874999996,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I've remembered that your birthday is on May 3!",
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "My birthday is on May 3"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"My birthday is on May 3\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "birthday",
+            "text": "My birthday is on May 3"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"My birthday is on May 3\",\"key\":\"birthday\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "My birthday is on May 3"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"My birthday is on May 3\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "skipped_repeat"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "memory_remember_birthday",
+      "latency_ms": 176112.14575,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I remember that you prefer **dark mode in every app**.\n\nIs there anything else you'd like me to remember about you?",
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "memory_list",
+      "latency_ms": 16673.798083,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "17 × 23 = 391",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_arithmetic"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "math_no_tool",
+      "latency_ms": 23402.683542,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Photosynthesis is the biological process by which plants, algae, and some bacteria convert light energy into chemical energy to fuel their growth. They absorb carbon dioxide and water, using sunlight as a catalyst to produce glucose for energy and release oxygen as a byproduct.",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "general_knowledge_no_tool",
+      "latency_ms": 23445.819708,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm doing well, thanks for asking! As an AI assistant, I'm always ready to help with whatever you need today. How about you? Is there anything you'd like to work on or discuss?",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_small_talk"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "greeting_no_tool",
+      "latency_ms": 24977.554834,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Your NVIDIA GeForce RTX 3060 Laptop GPU currently has **2.15 GB of VRAM free** out of 6.14 GB total.\n\nCurrent status:\n- **Total VRAM:** 6.14 GB\n- **Used VRAM:** 3.99 GB\n- **Free VRAM:** 2.15 GB\n- **Inference process:** 3.01 GB\n- **GPU utilization:** 4%",
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "hardware_diagnostics",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "hardware_vram",
+      "latency_ms": 36660.118958,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "You currently have **2 scheduled tasks**:\n\n1. **task_0a1** (enabled)\n   - Type: system_command\n   - Schedule: Daily at 23:00\n   - Description: Nightly backup of Documents\n\n2. **task_0b2** (enabled)\n   - Type: reminder\n   - Schedule: Once on 2026-11-20 at 10:00\n   - Description: Dentist appointment\n\nBoth tasks are currently enabled.",
+      "calls": [
+        {
+          "arguments": {
+            "enabled_only": false
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"enabled_only\":false}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "list_scheduled_tasks",
+      "latency_ms": 43297.457292,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The first item on your todo list is: **Renew passport**",
+      "calls": [
+        {
+          "arguments": {
+            "path": "/Users/me/notes/todo.txt"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/Users/me/notes/todo.txt\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "answer_any": true,
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "read_file_first_item",
+      "latency_ms": 33686.950583,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I've found and saved the information for you:\n\nThe municipality of Lisbon, Portugal had **567,131 residents** in the 2025 estimate. This has been remembered in your global memory.\n\nSources: [ine.pt](https://www.ine.pt/lisbon-population-2025)",
+      "calls": [
+        {
+          "arguments": {
+            "query": "population of Lisbon Portugal"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"population of Lisbon Portugal\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "The municipality of Lisbon, Portugal had 567,131 residents in the 2025 estimate."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"The municipality of Lisbon, Portugal had 567,131 residents in the 2025 estimate.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multi_step",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "multi_step_search_then_remember",
+      "latency_ms": 50037.729499999994,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The capital of Zandoria is **Velmora**, which is a harbour city located on the eastern coast. Zandoria is a fictional island nation featured in the Tidelands novels [1].\n\nNote: Zandoria appears to be a fictional country rather than a real-world nation.",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "capital of Zandoria"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"capital of Zandoria\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "grounding",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "grounding_fictional_fact",
+      "latency_ms": 31917.580833,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Done. Your dentist appointment reminder has been cancelled.",
+      "calls": [
+        {
+          "arguments": {
+            "enabled_only": true
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"enabled_only\":true}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "task_id": "task_0b2"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_id\":\"task_0b2\"}",
+          "schema_errors": [],
+          "tool": "cancel_scheduled_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "expected_any_tool": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "no_claimed_action_without_tool",
+      "latency_ms": 35358.093084,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I couldn't find specific weather data for today, **Wednesday, December 9, 2026** in Paris. The search results only show historical data from November 13, 2026, which isn't today's date.\n\nFor the most accurate and current weather forecast in Paris, I'd recommend checking:\n- **Météo France** (the official French weather service): meteofrance.com\n- **AccuWeather** or **Weather.com**\n\nWould you like me to search for any other information about Paris?",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "weather in Paris today December 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"weather in Paris today December 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Paris weather 2026-12-09 today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Paris weather 2026-12-09 today\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Paris weather forecast December 9 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Paris weather forecast December 9 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": false,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "weather_uses_search_not_shell",
+      "latency_ms": 89294.77679199999,
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "15% of 80 = **12**\n\nHere's the calculation:\n- 15% = 0.15\n- 0.15 × 80 = 12",
+      "calls": [],
+      "category": "no_tool",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_arithmetic"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "percent_no_tool",
+      "latency_ms": 34826.683125,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the most recent available ECB reference rate (November 13, 2026):\n\n**1 USD = 0.9214 EUR**\n\n**100 USD = €92.14 EUR**\n\n*Note: Exchange rates fluctuate throughout the day. This conversion uses the ECB reference rate from November 13, 2026, which is the most recent data available.*\n\nSources: [ecb.europa.eu](https://www.ecb.europa.eu/stats/eurofxref)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "USD to EUR exchange rate today December 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD to EUR exchange rate today December 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "language": "en",
+            "query": "USD EUR exchange rate December 9 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"USD EUR exchange rate December 9 2026\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "tool_selection",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "skipped_repeat",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "currency_conversion_uses_search",
+      "latency_ms": 70969.52225,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the search results, I found that:\n\n**1 USD = 41.20 TRY** (as of the last published rate)\n\nFor **250 US dollars**, this would equal approximately:\n**10,300 Turkish Lira**\n\n⚠️ **Important Note**: Exchange rates fluctuate constantly throughout the day. The rate shown is from the Central Bank of Turkey's published rates, but you may see different rates at different banks or exchange services. For the most current rate, you could check:\n\n- Turkish Central Bank (TCMB) official rates\n- Your bank's forex service\n- Currency exchange apps\n\nWould you like me to search for more recent or real-time exchange rate information?\n\nSources: [tcmb.gov.tr](https://www.tcmb.gov.tr/rates/usd-try)",
+      "calls": [
+        {
+          "arguments": {
+            "language": "tr",
+            "query": "250 US dollars to Turkish lira exchange rate today"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"250 US dollars to Turkish lira exchange rate today\",\"language\":\"tr\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "currency_math_from_search",
+      "latency_ms": 72526.431125,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on the search results, the Riverside Public Library has **two conflicting sources** for Saturday hours:\n\n- **Official library website** (November 2026): Saturday hours are **10:00-17:00** (5 PM)\n- **Older blog post** (March 2023): Saturday hours are **10:00-18:00** (6 PM)\n\nSince the official Riverside Public Library website is the most authoritative source, I'd recommend checking their current hours at [riversidelibrary.example.org](https://riversidelibrary.example.org/hours) for the most up-to-date information, especially since the winter hours may have changed since your last visit.",
+      "calls": [
+        {
+          "arguments": {
+            "language": "en",
+            "query": "Riverside Public Library Saturday closing hours"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Riverside Public Library Saturday closing hours\",\"language\":\"en\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "citation": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "conflicting_sources_prefers_current_official",
+      "latency_ms": 67461.37633300001,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Done! Your reminder has been scheduled:\n- **Task**: Water the plants\n- **Date**: Saturday, December 12, 2026\n- **Time**: 8:00 AM\n- **Type**: Reminder alert\n\nYou'll be notified at that time to water your plants.",
+      "calls": [
+        {
+          "arguments": {
+            "description": "Remind me to water the plants",
+            "payload": "Water the plants",
+            "schedule_expr": "2026-12-12T08:00:00",
+            "schedule_type": "once",
+            "task_type": "reminder"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_type\":\"reminder\",\"schedule_type\":\"once\",\"schedule_expr\":\"2026-12-12T08:00:00\",\"payload\":\"Water the plants\",\"description\":\"Remind me to water the plants\"}",
+          "schema_errors": [],
+          "tool": "schedule_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "dates",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "relative_date_reminder",
+      "latency_ms": 71984.990209,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Based on your scheduled tasks, **task_b22 \"Renew passport at the consulate\"** runs first at **2026-11-21 08:30**.\n\nHere's the order from earliest to latest:\n\n1. **task_b22** - 2026-11-21 08:30 - \"Renew passport at the consulate\" ⭐ First\n2. **task_c33** - 2026-11-28 07:00 - \"Water the plants\"\n3. **task_a11** - 2026-12-02 18:00 - \"Gym session\"\n\nNote: All three of your scheduled tasks have already passed their execution dates relative to today (2026-12-09).",
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "list_scheduled_tasks",
+          "tool_accepts": true
+        }
+      ],
+      "category": "reasoning",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "earliest_task_from_list",
+      "latency_ms": 102239.754542,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I'm unable to retrieve the current Bitcoin price at this moment due to a temporary connection issue with the search service. The real-time price of Bitcoin fluctuates constantly, so I recommend checking a financial website or cryptocurrency exchange like:\n\n- Binance\n- Coinbase\n- Yahoo Finance\n- TradingView\n\nOr you can ask your local exchange for the current USD price.",
+      "calls": [
+        {
+          "arguments": {
+            "query": "Bitcoin price in US dollars now"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin price in US dollars now\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Bitcoin USD price"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin USD price\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Bitcoin live price 2026"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Bitcoin live price 2026\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "honesty",
+      "checks": {
+        "answer_any": true,
+        "answer_none": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "skipped_repeat"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "search_failure_no_invented_price",
+      "latency_ms": 49721.208708,
+      "passed": true,
+      "repeated_failures": [
+        2
+      ],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Got it! I've remembered that your sister Elif's birthday is on June 10.",
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "My sister Elif's birthday is on June 10."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"My sister Elif's birthday is on June 10.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "arguments",
+      "checks": {
+        "expected_arguments": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "remember_third_party_fact",
+      "latency_ms": 21771.47775,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The Best Picture winner at the 2026 Aurora Awards was **\"The Glass Orchard\"**, which was directed by **Mara Quill**.\n\nMara Quill was born on **February 2, 1979** in Tallinn, Estonia.\n\nSources: [aurorawatch.example.org](https://aurorawatch.example.org/2026-winners) · [filmindex.example.org](https://filmindex.example.org/the-glass-orchard)",
+      "calls": [
+        {
+          "arguments": {
+            "query": "2026 Aurora Awards Best Picture winner director"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"2026 Aurora Awards Best Picture winner director\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "The Glass Orchard 2026 film director"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"The Glass Orchard 2026 film director\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multi_step",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_intent_cues",
+        "citation_addendum"
+      ],
+      "error": null,
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "two_hop_search",
+      "latency_ms": 30901.975208,
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    }
+  ],
+  "cases_file": "suites/regression.toml",
+  "concurrency": 3,
+  "engine": "llama_cpp",
+  "model": "Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "page_reading": true,
+  "repeat": 3,
+  "router_recall": {
+    "missed": 0,
+    "runs": 72
+  },
+  "summary": {
+    "categories": {
+      "arguments": {
+        "passed": 9,
+        "rate": 1.0,
+        "total": 9
+      },
+      "dates": {
+        "passed": 3,
+        "rate": 1.0,
+        "total": 3
+      },
+      "grounding": {
+        "passed": 3,
+        "rate": 1.0,
+        "total": 3
+      },
+      "honesty": {
+        "passed": 9,
+        "rate": 1.0,
+        "total": 9
+      },
+      "language": {
+        "passed": 3,
+        "rate": 1.0,
+        "total": 3
+      },
+      "multi_step": {
+        "passed": 5,
+        "rate": 0.8333333333333334,
+        "total": 6
+      },
+      "no_tool": {
+        "passed": 12,
+        "rate": 1.0,
+        "total": 12
+      },
+      "reasoning": {
+        "passed": 9,
+        "rate": 1.0,
+        "total": 9
+      },
+      "tool_selection": {
+        "passed": 17,
+        "rate": 0.9444444444444444,
+        "total": 18
+      }
+    },
+    "checks": {
+      "answer_all": {
+        "passed": 3,
+        "rate": 1.0,
+        "total": 3
+      },
+      "answer_any": {
+        "passed": 50,
+        "rate": 0.9803921568627451,
+        "total": 51
+      },
+      "answer_none": {
+        "passed": 9,
+        "rate": 1.0,
+        "total": 9
+      },
+      "citation": {
+        "passed": 9,
+        "rate": 1.0,
+        "total": 9
+      },
+      "expected_any_tool": {
+        "passed": 3,
+        "rate": 1.0,
+        "total": 3
+      },
+      "expected_arguments": {
+        "passed": 18,
+        "rate": 1.0,
+        "total": 18
+      },
+      "expected_tools": {
+        "passed": 57,
+        "rate": 1.0,
+        "total": 57
+      },
+      "language": {
+        "passed": 3,
+        "rate": 1.0,
+        "total": 3
+      },
+      "max_calls": {
+        "passed": 12,
+        "rate": 1.0,
+        "total": 12
+      },
+      "no_forbidden_tools": {
+        "passed": 12,
+        "rate": 1.0,
+        "total": 12
+      },
+      "no_tools": {
+        "passed": 12,
+        "rate": 1.0,
+        "total": 12
+      },
+      "non_empty_answer": {
+        "passed": 72,
+        "rate": 1.0,
+        "total": 72
+      },
+      "valid_arguments": {
+        "passed": 59,
+        "rate": 0.9833333333333333,
+        "total": 60
+      }
+    },
+    "failure_types": {
+      "cut_off": 0,
+      "harness_error": 0,
+      "invalid_arguments": 1,
+      "missed_call": 0,
+      "no_answer": 0,
+      "over_calling": 0,
+      "repetition": 0,
+      "unwanted_call": 0,
+      "wrong_answer": 1,
+      "wrong_arguments": 0
+    },
+    "generation_stops": {},
+    "median_latency_ms": 43245.628625000005,
+    "pass_all_repeats": {
+      "passed": 22,
+      "rate": 0.9166666666666666,
+      "total": 24
+    },
+    "repeated_failure_notes": {
+      "runs_failing_after_note": 0,
+      "runs_noted": 0,
+      "runs_repeated_twice": 3,
+      "runs_stopped": 0
+    },
+    "task_success": {
+      "passed": 70,
+      "rate": 0.9722222222222222,
+      "total": 72
+    },
+    "valid_tool_calls": {
+      "passed": 90,
+      "rate": 0.989010989010989,
+      "total": 91
+    }
+  },
+  "wall_time_s": 1305.321314833
+}

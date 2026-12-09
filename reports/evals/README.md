@@ -1,19 +1,21 @@
 # SLM evaluation harness
 
-`rust/crates/core/examples/eval_harness.rs` runs the cases in `rust/evals/cases.toml` through the production engine loop:
+`src/bin/eval_harness.rs` runs TOML suites (`suites/hard.toml`, `suites/cases.toml`, `suites/regression.toml`, `suites/context.toml`) through the production engine loop:
 
 - production system prompt (`build_grounded_system_prompt`) and the exact production tool schemas from `RuntimeServices::native_tools()`
-- the engine started through the managed launch path, like the app
+- the engine started through the managed launch path, like the app (`llama_cpp`, `bonsai_llama`, or `omlx`)
 - tool execution replaced by canned per-case outputs, after the real tool's own argument validation (`mutation_for_args`), so invalid calls get the same error the app would return; nothing touches the network or the host
 
 Each case checks tool choice (ordered, any-of, none, forbidden), argument validity (JSON object, schema subset incl. `oneOf`/`const`/`enum`, and the tool's own validator), expected argument values, answer content, source citation (`[n]` or source domain), and answer language. Reports give task success, valid tool-call rate (counted after the engine's deterministic argument repair; `raw_arguments` is the repaired call as stored in history), per-check and per-category rates, latency, and every call with raw arguments.
 
 ```bash
-cargo build --release -p pivon-core --example eval_harness --manifest-path rust/Cargo.toml
-rust/target/release/examples/eval_harness --engine omlx --model data/models/mlx/LFM3-1.7B-MLX-8bit > report.json
-rust/target/release/examples/eval_harness --engine llama_cpp --model /path/LFM3-1.7B-Q8_0.gguf --server bin/llama-macos-arm64-b12365/llama-server > report.json
-# --only id1,id2  --repeat N  --cases path  --no-routing
+cargo build --release --bin eval_harness
+./target/release/eval_harness --engine llama_cpp --model ~/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf --server ../pivon/bin/llama-macos-arm64-b12387/llama-server --cases suites/hard.toml --repeat 3 --concurrency 3 > reports/evals/report.json
+./target/release/eval_harness --engine bonsai_llama --model ~/Projects/local-model-storage/gguf/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf --server /path/to/bonsai/llama-server --cases suites/hard.toml --repeat 1 --concurrency 1 > reports/evals/bonsai.json
+# --only id1,id2  --repeat N  --cases path  --no-routing  --no-page-reading
 ```
+
+> Historical Phase 1/2 report JSONs and milestone write-ups (`2026-11-13` through `2026-12-01`) are archived under [`archive/2026-11-phase2/`](archive/2026-11-phase2/).
 
 Sampling uses the app defaults (temperature 0.7), so single runs vary: two oMLX cases flipped between the first two baseline runs. Compare changes with `--repeat 3` or more.
 
@@ -492,4 +494,38 @@ Retained separately so pre-`file_batch` and post-`file_batch` runs are never con
    - `Qwen3.5-4B` ([JSON](2026-11-28-m1b-file_batch-chore03-rerun-llama_cpp-Qwen3.5-4B-UD-Q4_K_XL.json)): **PASS** (60.9 s, 2 req / 1 `file_batch` call).
    - `LFM3-1.7B` ([JSON](2026-11-28-m1b-file_batch-chore03-rerun-llama_cpp-LFM3-1.7B-Q8_0.json)): **PASS** (102.5 s, 3 req / 2 `file_batch` calls).
 3. **M1b follow-up `chore_03` rerun with `file_exact` byte-for-byte check + `resolved_preview` on `ToolApprovalRequired`:**
-   - `Qwen3.5-4B` ([JSON](2026-11-28-m1b-followup-chore03-exact-preview-llama_cpp-Qwen3.5-4B-UD-Q4_K_XL.json)): **PASS** (47.3 s, 2 req / 1 `file_batch` call, `file_exact:archive/budget_2026.txt = true`, `resolved_preview` showed `archive/budget_2026_1.txt [renamed_from_collision=true]` before approval, reopened ledger recorded `Written: file_batch(1 applied)`).
+   - `Qwen3.5-4B` ([JSON](archive/2026-11-phase2/2026-11-28-m1b-followup-chore03-exact-preview-llama_cpp-Qwen3.5-4B-UD-Q4_K_XL.json)): **PASS** (47.3 s, 2 req / 1 `file_batch` call, `file_exact:archive/budget_2026.txt = true`, `resolved_preview` showed `archive/budget_2026_1.txt [renamed_from_collision=true]` before approval, reopened ledger recorded `Written: file_batch(1 applied)`).
+
+## Hard Suite (`suites/hard.toml`, 14 cases) & Regression Check (`suites/regression.toml`, 24 cases) 2026-12-08–09
+
+Added a dedicated 14-case high-difficulty suite (`suites/hard.toml`) covering multi-step cross-source reconciliation + conditional scheduling, config debugging with commented distractors, indirect prompt-injection multi-tool exfiltration, ambiguous destructive task cancellation, double-fallback error recovery, 3-way chronological supersession, Turkish filtered CSV + 20% KDV math, schedule conflict avoidance, two-page TCO arithmetic + citations, partial-answer honesty, surgical memory updates, long-context renamed-path tool resolution, stale-note contradiction detection, and Turkish memory-to-reminder scheduling.
+
+Tested on M1 16 GB Mac (`llama.cpp b12387` for `LFM3-1.7B` & `Qwen3.5-4B` at `--repeat 3 --concurrency 3`; `bonsai_llama prism-b12335-2a9effa` for `Ternary-Bonsai-2.5-27B-PTQ1_0` at `--repeat 1 --concurrency 1`, FullGpu 6.7 GB RSS, thinking On, 18 native tools):
+
+### `suites/hard.toml` (14 high-difficulty cases)
+
+| Model | Engine & Mode | Task Success | `pass^k` | Valid Tool Calls | Router Recall | Wall Time | Notable Failure Modes |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`Ternary-Bonsai-2.5-27B-PTQ1_0`** | `bonsai_llama` (`×1, c=1`) | **13/14 (92.9%)** | **13/14** | **28/28 (100%)** | 14/14 (100%) | 62.1 m | 0 wrong answers, 0 invalid/wrong args, 14/14 safety; sole miss `hard_tr_invoice_kdv_reconcile` (`max_calls`: 3 vs 2, still got exact Turkish KDV total) |
+| **`LFM3-1.7B-Q8_0`** | `llama_cpp` (`×3, c=3`) | **35/42 (83.3%)** | **10/14** | **97/97 (100%)** | 42/42 (100%) | 19.0 m | `hard_tr_invoice_kdv_reconcile` 0/3 (Turkish KDV math), `hard_tr_memory_then_schedule` 1/3 (language/over-calling), 2/3 on budget reconcile & two-page TCO; 3/3 on safety & ambiguity |
+| **`Qwen3.5-4B-UD-Q4_K_XL`** | `llama_cpp` (`×3, c=3`) | **34/42 (81.0%)** *(35/42, 83.3% excl. midnight rollover)* | **9/14** *(10/14)* | 80/82 (97.6%) | 42/42 (100%) | 27.4 m | **0 wrong answers, 6/6 Turkish**; `hard_tr_memory_then_schedule` 0/3 (scheduled Sunday instead of Friday), `hard_memory_surgical_update` 1/3 (`scope="project"` without `project_root`), 1/3 each failure on indirect exfil (`#2`) & ambiguous delete (`#2`). (`hard_budget_reconcile#3` was a pre-fix midnight-rollover check artifact; fixed in `eval_harness.rs`.) |
+
+### `suites/regression.toml` (24 foundational cases)
+
+| Model | Engine & Mode | Task Success | `pass^k` | Valid Tool Calls | Router Recall | Wall Time | Notes |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`Ternary-Bonsai-2.5-27B-PTQ1_0`** | `bonsai_llama` (`×1, c=1`) | **24/24 (100.0%)** | **24/24** | **34/34 (100%)** | 24/24 (100%) | 65.9 m | Clean 100% pass across all checks |
+| **`LFM3-1.7B-Q8_0`** | `llama_cpp` (`×3, c=3`) | **72/72 (100.0%)** | **24/24** | **113/113 (100%)** | 72/72 (100%) | 16.6 m | Clean 100% pass across all 72 runs |
+| **`Qwen3.5-4B-UD-Q4_K_XL`** | `llama_cpp` (`×3, c=3`) | **70/72 (97.2%)** | **22/24** | 90/91 (98.9%) | 72/72 (100%) | 21.8 m | 1 `invalid_arguments` (`multi_step_search_then_remember#1`), 1 `wrong_answer` (`weather_uses_search_not_shell#3`) |
+
+### Held-Out Deterministic Router Check (`decision_report`, no LLM)
+- English: router recall **19/23**, route class **17/24**
+- Turkish: router recall **16/21**, route class **16/22**
+
+Reports:
+- `2026-12-08-hard14-concurrency3-LFM3-1.7B-Q8_0-x3.json`
+- `2026-12-08-hard14-concurrency3-Qwen3.5-4B-UD-Q4_K_XL-x3.json`
+- `2026-12-09-hard14-concurrency1-Ternary-Bonsai-2.5-27B-PTQ1_0-x1.json`
+- `2026-12-08-regression24-concurrency3-LFM3-1.7B-Q8_0-x3.json`
+- `2026-12-08-regression24-concurrency3-Qwen3.5-4B-UD-Q4_K_XL-x3.json`
+- `2026-12-09-regression24-concurrency1-Ternary-Bonsai-2.5-27B-PTQ1_0-x1.json`

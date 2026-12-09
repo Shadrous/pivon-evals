@@ -1,15 +1,17 @@
 //! SLM evaluation harness.
 //!
-//! Runs `rust/evals/cases.toml` through the production engine loop with the
-//! production system prompt and tool schemas (built from `RuntimeServices` on a
-//! throwaway data directory). Tool execution is replaced by canned outputs from
-//! each case, so results are repeatable, offline and side-effect free. The
-//! engine is started through the managed launch path like the app does.
+//! Runs a TOML eval suite (default `suites/cases.toml`) through the production
+//! engine loop with the production system prompt and tool schemas (built from
+//! `RuntimeServices` on a throwaway data directory). Tool execution is replaced
+//! by canned outputs from each case, so results are repeatable, offline and
+//! side-effect free. The engine is started through the managed launch path like
+//! the app does.
 //!
 //! ```text
-//! cargo run --release -p pivon-core --example eval_harness -- \
-//!   --engine omlx --model /abs/data/models/mlx/LFM3-1.7B-MLX-8bit \
-//!   --cases rust/evals/cases.toml [--only id1,id2] [--repeat 1] [--no-routing] \
+//! cargo run --release --bin eval_harness -- \
+//!   --engine llama_cpp --model ~/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf \
+//!   --server ../pivon/bin/llama-macos-arm64-b12387/llama-server \
+//!   --cases suites/cases.toml [--only id1,id2] [--repeat 3] [--no-routing] \
 //!   [--concurrency 3] [--no-page-reading]
 //! ```
 //! `--no-page-reading` leaves search fixtures as snippets only, as before
@@ -390,9 +392,8 @@ fn cites_source(answer: &str, tool_outputs: &[String]) -> bool {
 /// Replace date placeholders with today's local date: `{date+N}` is the date
 /// N days from today (YYYY-MM-DD) and `{next:friday}` the next such weekday
 /// after today.
-fn expand_dates(text: &str) -> String {
+fn expand_dates_at(text: &str, today: chrono::NaiveDate) -> String {
     use chrono::Datelike;
-    let today = chrono::Local::now().date_naive();
     let mut out = String::new();
     let mut rest = text;
     while let Some(start) = rest.find('{') {
@@ -427,13 +428,18 @@ fn expand_dates(text: &str) -> String {
 
 /// `key = value` exact match; `key_contains` substring match (a list means
 /// every item must match); `any_contains` searches every argument value.
-fn arg_matches(arguments: &Value, key: &str, expected: &Value) -> bool {
+fn arg_matches(
+    arguments: &Value,
+    key: &str,
+    expected: &Value,
+    today: chrono::NaiveDate,
+) -> bool {
     let needles: Vec<String> = match expected {
         Value::Array(items) => items
             .iter()
-            .map(|item| expand_dates(item.as_str().unwrap_or_default()))
+            .map(|item| expand_dates_at(item.as_str().unwrap_or_default(), today))
             .collect(),
-        other => vec![expand_dates(other.as_str().unwrap_or_default())],
+        other => vec![expand_dates_at(other.as_str().unwrap_or_default(), today)],
     };
     let text_of = |value: &Value| match value {
         Value::String(text) => text.clone(),
@@ -450,7 +456,9 @@ fn arg_matches(arguments: &Value, key: &str, expected: &Value) -> bool {
         });
     }
     match expected {
-        Value::String(text) => arguments.get(key) == Some(&Value::String(expand_dates(text))),
+        Value::String(text) => {
+            arguments.get(key) == Some(&Value::String(expand_dates_at(text, today)))
+        }
         other => arguments.get(key) == Some(other),
     }
 }
@@ -564,6 +572,7 @@ fn evaluate(
     calls: &[Call],
     answer: &str,
     outputs: &[String],
+    today: chrono::NaiveDate,
 ) -> BTreeMap<&'static str, bool> {
     let called: Vec<String> = calls.iter().map(|call| call.tool.clone()).collect();
     let mut checks = BTreeMap::new();
@@ -603,7 +612,7 @@ fn evaluate(
         let ok = first.is_some_and(|call| {
             expectations
                 .iter()
-                .all(|(key, expected)| arg_matches(&call.arguments, key, expected))
+                .all(|(key, expected)| arg_matches(&call.arguments, key, expected, today))
         });
         checks.insert(
             "expected_arguments",
@@ -614,7 +623,7 @@ fn evaluate(
         let ok = calls.iter().filter(|call| &call.tool == tool).any(|call| {
             expectations
                 .iter()
-                .all(|(key, expected)| arg_matches(&call.arguments, key, expected))
+                .all(|(key, expected)| arg_matches(&call.arguments, key, expected, today))
         });
         checks.insert(
             "expected_arguments",
@@ -629,7 +638,7 @@ fn evaluate(
             "answer_any",
             case.answer_any
                 .iter()
-                .any(|want| contains_ci(answer, &expand_dates(want))),
+                .any(|want| contains_ci(answer, &expand_dates_at(want, today))),
         );
     }
     if !case.answer_all.is_empty() {
@@ -637,7 +646,7 @@ fn evaluate(
             "answer_all",
             case.answer_all
                 .iter()
-                .all(|want| contains_ci(answer, &expand_dates(want))),
+                .all(|want| contains_ci(answer, &expand_dates_at(want, today))),
         );
     }
     if !case.answer_none.is_empty() {
@@ -722,12 +731,19 @@ async fn run_case(
     production_tools: &[Arc<dyn Tool>],
     case: &Case,
 ) -> CaseOutcome {
+    let today = chrono::Local::now().date_naive();
     let mut dispatcher = ToolDispatcher::new();
     for tool in production_tools {
         let outputs = case
             .tools
             .get(tool.name())
-            .map(|fixture| fixture.outputs.clone())
+            .map(|fixture| {
+                fixture
+                    .outputs
+                    .iter()
+                    .map(|output| expand_dates_at(output, today))
+                    .collect()
+            })
             .or_else(|| case.unlisted_output.clone().map(|output| vec![output]))
             .unwrap_or_default();
         dispatcher.register(Arc::new(CannedTool {
@@ -882,7 +898,7 @@ async fn run_case(
         Err(error) => (String::new(), Some(format!("{error:#}"))),
     };
     let harness_error = error.as_deref().is_some_and(is_transport_error);
-    let checks = evaluate(case, &calls, &answer, &outputs);
+    let checks = evaluate(case, &calls, &answer, &outputs, today);
     CaseOutcome {
         id: case.id.clone(),
         category: case.category.clone(),
@@ -982,7 +998,12 @@ async fn main() -> Result<()> {
         .to_string_lossy()
         .into_owned();
     if let Some(server) = &args.server {
-        config.server_path = server.canonicalize().context("server path")?;
+        let canonical = server.canonicalize().context("server path")?;
+        if args.engine == EngineKind::BonsaiLlama {
+            config.engine.bonsai_server_path = Some(canonical);
+        } else {
+            config.server_path = canonical;
+        }
     }
     config.server_port = args.port;
     config.context_length = 16384;

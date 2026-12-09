@@ -15,6 +15,8 @@ pub fn build_disposable_config(
 ) -> PivonConfig {
     let default_toml = if Path::new("rust/config/default.toml").exists() {
         PathBuf::from("rust/config/default.toml")
+    } else if Path::new("../pivon/rust/config/default.toml").exists() {
+        PathBuf::from("../pivon/rust/config/default.toml")
     } else {
         PathBuf::from("config/default.toml")
     };
@@ -27,7 +29,11 @@ pub fn build_disposable_config(
         cfg.model_file = file_name.to_string_lossy().to_string();
     }
     if let Some(srv) = server {
-        cfg.server_path = srv.to_path_buf();
+        if engine == EngineKind::BonsaiLlama {
+            cfg.engine.bonsai_server_path = Some(srv.to_path_buf());
+        } else {
+            cfg.server_path = srv.to_path_buf();
+        }
     }
     cfg.data_dir = data_dir.to_path_buf();
     cfg.project_folder = Some(workspace_dir.to_path_buf());

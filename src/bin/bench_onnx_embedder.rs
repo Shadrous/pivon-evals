@@ -2,7 +2,7 @@
 //! latency, and English/Turkish cross-lingual cosine similarity.
 //!
 //! ```text
-//! cargo run --release --manifest-path rust/Cargo.toml -p pivon-memory --example bench_onnx_embedder -- \
+//! cargo run --release --bin bench_onnx_embedder -- \
 //!   ~/Projects/local-model-storage/embedding/paraphrase-multilingual-MiniLM-L12-v2-onnx
 //! ```
 

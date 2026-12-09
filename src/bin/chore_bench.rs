@@ -7,11 +7,11 @@
 //!
 //! Usage:
 //! ```text
-//! cargo run --manifest-path rust/Cargo.toml -p pivon-api --example chore_bench -- \
+//! cargo run --release --bin chore_bench -- \
 //!   --engine llama_cpp \
-//!   --model /abs/path/to/Qwen3.5-4B-UD-Q4_K_XL.gguf \
-//!   --server bin/llama-macos-arm64-b12387/llama-server \
-//!   [--chores rust/evals/chores/chores.toml] \
+//!   --model ~/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf \
+//!   --server ../pivon/bin/llama-macos-arm64-b12387/llama-server \
+//!   [--chores suites/chores/chores.toml] \
 //!   [--only chore_01_save_and_deny_edit] \
 //!   [--port 18089]
 //! ```

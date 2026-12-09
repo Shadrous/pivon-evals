@@ -6,11 +6,11 @@
 //! Shutdown timing and memory are reported separately, as AGENTS.md requires.
 //!
 //! ```text
-//! cargo run --release -p pivon-core --example engine_bench -- \
+//! cargo run --release --bin engine_bench -- \
 //!   --engine omlx --model /abs/models/mlx/LFM3-1.7B-MLX-8bit --runs 5
-//! cargo run --release -p pivon-core --example engine_bench -- \
+//! cargo run --release --bin engine_bench -- \
 //!   --engine llama_cpp --model /abs/LFM3-1.7B-Q8_0.gguf \
-//!   --server /abs/bin/llama-macos-arm64/llama-server --runs 5
+//!   --server ../pivon/bin/llama-macos-arm64-b12387/llama-server --runs 5
 //! ```
 //! Prints one JSON object on stdout; progress goes to stderr.
 

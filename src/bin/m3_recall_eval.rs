@@ -150,6 +150,7 @@ fn add_msg(
         sources_json: None,
         attachments_json: None,
         tool_outcome: None,
+        scrubbed: false,
         token_count,
         created_at,
     })?;

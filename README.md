@@ -1,28 +1,59 @@
 # Pivon Evals & Benchmarks
 
-Standalone evaluation harnesses, test suites, and historical benchmark/eval reports for [Pivon](../pivon).
+Standalone evaluation harnesses, test suites, and eval/benchmark reports for [Pivon](../pivon).
 Kept in a sibling repository so users cloning and building Pivon do not have to pull eval fixtures or report JSONs.
 
 ## Layout
 
-- `src/bin/` — runnable harnesses (`eval_harness`, `chore_bench`, `shipped_bench`, `m3_recall_eval`, `decision_report`, `engine_bench`, `bench_onnx_embedder`)
-- `suites/` — TOML eval suites (`cases.toml`, `regression.toml`, `context.toml`, `decisions.toml`, `auto_thinking_train.toml`, `chores/`)
-- `reports/evals/` — saved eval JSONs and milestone write-ups
-- `reports/benchmarks/` — saved engine & shipped-path benchmark JSONs
+- `src/bin/` — runnable harnesses:
+  - `eval_harness` — offline, deterministic SLM tool-use & reasoning harness (runs `suites/*.toml` through Pivon's production system prompt, tool schemas, router, loop guard, page reader, and honesty checks)
+  - `chore_bench` — end-to-end real-profile everyday chores via `pivon-api` (real SQLite, `PathPolicy`, approvals/denials, restarts)
+  - `m3_recall_eval` — real-profile episodic recall & compaction eval
+  - `decision_report` — zero-LLM deterministic tool-routing report on `suites/decisions.toml`
+  - `shipped_bench`, `engine_bench`, `bench_onnx_embedder` — runtime & embedder benchmarks
+- `suites/` — TOML evaluation suites:
+  - `hard.toml` — high-difficulty multi-step, reasoning, conflict-detection, Turkish, and security stress tests (14 cases)
+  - `cases.toml` — core SLM capability & edge-case suite (44 cases)
+  - `regression.toml` — foundational sanity & regression suite (24 cases)
+  - `context.toml` — long-conversation recall, supersession, and grounding suite (12 cases)
+  - `chores/chores.toml` & `chores/unseen_release_chores.toml` — real-profile end-to-end chore suites
+  - `decisions.toml` & `auto_thinking_train.toml` — held-out routing/thinking decision sets
+- `reports/evals/` — latest eval JSONs and [`README.md`](reports/evals/README.md) (older waves archived under `reports/evals/archive/`)
+- `reports/benchmarks/` — latest benchmark JSONs (older waves archived under `reports/benchmarks/archive/`)
 - `docs/AB_TESTING_GUIDE.md` — A/B testing workflow
 
 ## Running Evals (expects `../pivon` next to this repo)
 
 ```sh
-# SLM harness evals
-cargo run --bin eval_harness -- --cases suites/regression.toml --repeat 3 --concurrency 3
+# Hard SLM stress-test suite (batch concurrency 3, 3 repeats)
+cargo run --release --bin eval_harness -- \
+  --engine llama_cpp \
+  --model "$HOME/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf" \
+  --server "$PWD/../pivon/bin/llama-macos-arm64-b12387/llama-server" \
+  --cases suites/hard.toml --repeat 3 --concurrency 3 \
+  > reports/evals/$(date +%F)-hard14-Qwen3.5-4B-x3.json
+
+# Foundational regression suite
+cargo run --release --bin eval_harness -- \
+  --engine llama_cpp \
+  --model "$HOME/Projects/local-model-storage/gguf/LFM3-1.7B-Q8_0.gguf" \
+  --server "$PWD/../pivon/bin/llama-macos-arm64-b12387/llama-server" \
+  --cases suites/regression.toml --repeat 3 --concurrency 3 \
+  > reports/evals/$(date +%F)-regression24-LFM3-1.7B-x3.json
+
+# Held-out deterministic router check (no LLM required)
+cargo run --release --bin decision_report
 
 # Real-profile M3 episodic recall eval
-cargo run --bin m3_recall_eval -- \
+cargo run --release --bin m3_recall_eval -- \
   --engine llama_cpp \
   --model "$HOME/Projects/local-model-storage/gguf/LFM3-1.7B-Q8_0.gguf" \
   --server "$PWD/../pivon/bin/llama-macos-arm64-b12387/llama-server"
 
-# Real-profile 10-chore / unseen-chore suite
-cargo run --bin chore_bench -- --suite suites/chores/unseen_release_chores.toml
+# Real-profile unseen chore suite
+cargo run --release --bin chore_bench -- \
+  --engine llama_cpp \
+  --model "$HOME/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf" \
+  --server "$PWD/../pivon/bin/llama-macos-arm64-b12387/llama-server" \
+  --chores suites/chores/unseen_release_chores.toml
 ```

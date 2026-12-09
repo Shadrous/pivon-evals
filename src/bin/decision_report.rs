@@ -1,9 +1,9 @@
 //! Score the deterministic routing rules on the held-out decision set.
 //!
 //! ```text
-//! cargo run -p pivon-core --example decision_report
+//! cargo run --release --bin decision_report
 //! ```
-//! For each row of `rust/evals/decisions.toml` without a previous reply:
+//! For each row of `suites/decisions.toml` without a previous reply:
 //! is the tool it needs offered (router recall), is a no-tool message given
 //! no tools, and does the route class match? Reported per language. The
 //! Auto thinking column is scored by `auto_thinking_build`.

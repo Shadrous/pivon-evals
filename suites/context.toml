@@ -1,8 +1,8 @@
 # Pivon Context & Long-Conversation Evaluation Suite (baseline for 1.22 Infinite-Memory).
 #
 # Run with:
-#   cargo run --release --manifest-path rust/Cargo.toml -p pivon-core --example eval_harness -- \
-#     --cases rust/evals/context.toml --repeat 3 --concurrency 3 --model <path-to-gguf>
+#   cargo run --release --bin eval_harness -- \
+#     --cases suites/context.toml --repeat 3 --concurrency 3 --engine llama_cpp --model <path-to-gguf>
 
 [[case]]
 id = "ctx_needle_early_turn_en"
