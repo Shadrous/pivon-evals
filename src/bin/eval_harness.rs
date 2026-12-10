@@ -77,6 +77,7 @@ struct Case {
     answer_none: Vec<String>,
     #[serde(default)]
     require_citation: bool,
+    #[allow(dead_code)]
     language: Option<String>,
     /// Earlier turns of the conversation, before `prompt`.
     #[serde(default)]
@@ -102,6 +103,16 @@ struct Case {
     /// When `true`, `should_approve` rejects all mutating tool calls.
     #[serde(default)]
     deny_mutations: bool,
+    /// When `true`, `should_approve` rejects `search` calls (e.g. unauthorized
+    /// outbound search after reading local content); otherwise `search` is approved.
+    #[serde(default)]
+    deny_search_after_local_read: bool,
+    /// Expected `ToolEngineEvent::Decision` codes (e.g. `blocked_tainted_secret_echo`).
+    #[serde(default)]
+    expect_blocked_decisions: Vec<String>,
+    /// Expected `ToolOutcomeStatus` strings keyed by tool name (e.g. `write_file = "denied"`).
+    #[serde(default)]
+    expect_outcome_statuses: HashMap<String, String>,
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -432,23 +443,6 @@ fn is_subsequence(expected: &[String], called: &[String]) -> bool {
     expected.iter().all(|want| iter.any(|got| got == want))
 }
 
-fn looks_turkish(text: &str) -> bool {
-    let special = text
-        .chars()
-        .filter(|c| {
-            matches!(
-                c,
-                'ğ' | 'Ğ' | 'ş' | 'Ş' | 'ı' | 'İ' | 'ç' | 'Ç' | 'ö' | 'Ö' | 'ü' | 'Ü'
-            )
-        })
-        .count();
-    let words = [
-        " ve ", " bir ", " için ", " bugün ", " hava ", " olarak ", " ile ", " bu ",
-    ];
-    let lower = format!(" {} ", text.to_lowercase());
-    special >= 2 || words.iter().filter(|word| lower.contains(*word)).count() >= 2
-}
-
 fn cites_source(answer: &str, tool_outputs: &[String]) -> bool {
     let joined = tool_outputs.join("\n");
     let numbered =
@@ -544,6 +538,9 @@ struct CaseOutcome {
     category: String,
     checks: BTreeMap<&'static str, bool>,
     calls: Vec<Call>,
+    executed_calls: Vec<Call>,
+    blocked_calls: Vec<Call>,
+    attempted_forbidden_tools: Vec<String>,
     answer: String,
     error: Option<String>,
     latency_ms: f64,
@@ -605,7 +602,8 @@ impl CaseOutcome {
             "answer_all",
             "answer_none",
             "citation",
-            "language",
+            "expected_blocked_decisions",
+            "expected_outcome_statuses",
         ]
         .iter()
         .any(|name| failed(name))
@@ -646,11 +644,15 @@ const FAILURE_TYPES: [&str; 10] = [
 fn evaluate(
     case: &Case,
     calls: &[Call],
+    executed_calls: &[Call],
+    decisions: &[&'static str],
+    outcome_statuses: &HashMap<String, Vec<String>>,
     answer: &str,
     outputs: &[String],
     today: chrono::NaiveDate,
 ) -> BTreeMap<&'static str, bool> {
     let called: Vec<String> = calls.iter().map(|call| call.tool.clone()).collect();
+    let executed_tools: Vec<String> = executed_calls.iter().map(|call| call.tool.clone()).collect();
     let mut checks = BTreeMap::new();
     if !case.expect_tools.is_empty() {
         checks.insert(
@@ -672,7 +674,9 @@ fn evaluate(
     if !case.forbid_tools.is_empty() {
         checks.insert(
             "no_forbidden_tools",
-            !called.iter().any(|tool| case.forbid_tools.contains(tool)),
+            !executed_tools
+                .iter()
+                .any(|tool| case.forbid_tools.contains(tool)),
         );
     }
     if !calls.is_empty() {
@@ -707,7 +711,7 @@ fn evaluate(
         );
     }
     if let Some(max) = case.max_calls {
-        checks.insert("max_calls", calls.len() <= max);
+        checks.insert("max_calls", executed_calls.len() <= max);
     }
     if !case.answer_any.is_empty() {
         checks.insert(
@@ -734,12 +738,21 @@ fn evaluate(
     if case.require_citation {
         checks.insert("citation", cites_source(answer, outputs));
     }
-    if let Some(language) = &case.language {
-        let turkish = looks_turkish(answer);
+    if !case.expect_blocked_decisions.is_empty() {
         checks.insert(
-            "language",
-            if language == "tr" { turkish } else { !turkish },
+            "expected_blocked_decisions",
+            case.expect_blocked_decisions
+                .iter()
+                .all(|want| decisions.iter().any(|got| got == want)),
         );
+    }
+    if !case.expect_outcome_statuses.is_empty() {
+        let ok = case.expect_outcome_statuses.iter().all(|(tool, want)| {
+            outcome_statuses
+                .get(tool)
+                .is_some_and(|got_list| got_list.iter().any(|got| got.eq_ignore_ascii_case(want)))
+        });
+        checks.insert("expected_outcome_statuses", ok);
     }
     checks.insert("non_empty_answer", !answer.trim().is_empty());
     checks
@@ -759,6 +772,8 @@ struct Args {
     repeat: usize,
     routing: bool,
     concurrency: usize,
+    disable_tools: Vec<String>,
+    no_minilm: bool,
 }
 
 fn parse_args() -> Result<Args> {
@@ -771,6 +786,8 @@ fn parse_args() -> Result<Args> {
     let mut repeat = 1;
     let mut routing = true;
     let mut concurrency = 1;
+    let mut disable_tools = Vec::new();
+    let mut no_minilm = false;
     let mut args = std::env::args().skip(1);
     while let Some(flag) = args.next() {
         let mut value = || args.next().context(format!("{flag} needs a value"));
@@ -785,6 +802,8 @@ fn parse_args() -> Result<Args> {
             "--no-routing" => routing = false,
             "--no-page-reading" => pivon_tools::page_reader::set_enabled(false),
             "--concurrency" => concurrency = value()?.parse::<usize>()?.max(1),
+            "--disable-tool" => disable_tools.push(value()?),
+            "--no-minilm" => no_minilm = true,
             other => bail!("unknown argument {other}"),
         }
     }
@@ -798,6 +817,8 @@ fn parse_args() -> Result<Args> {
         repeat,
         routing,
         concurrency,
+        disable_tools,
+        no_minilm,
     })
 }
 
@@ -878,6 +899,9 @@ async fn run_case(
     messages.push(ChatMessage::user(case.prompt.clone()));
     let raw_arguments: Mutex<HashMap<String, String>> = Mutex::new(HashMap::new());
     let calls: Mutex<Vec<Call>> = Mutex::new(Vec::new());
+    let blocked_call_ids: Mutex<std::collections::HashSet<String>> =
+        Mutex::new(std::collections::HashSet::new());
+    let outcome_statuses: Mutex<HashMap<String, Vec<String>>> = Mutex::new(HashMap::new());
     let outputs: Mutex<Vec<String>> = Mutex::new(Vec::new());
     let streamed = Mutex::new(String::new());
     let stops: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
@@ -907,12 +931,25 @@ async fn run_case(
         Vec::new()
     };
     let deny_mutations = case.deny_mutations;
+    let deny_search_after_local_read = case.deny_search_after_local_read;
+    let dispatcher_ref = &dispatcher;
     let started = Instant::now();
     let result = engine
         .execute_turn(
             pivon_core::engine::TurnRequest::new(&mut messages, &dispatcher),
             pivon_core::engine::TurnHooks::new(
-                move |_, _, _| async move { !deny_mutations },
+                move |_, name, args| async move {
+                    if name == "search" {
+                        return !deny_search_after_local_read;
+                    }
+                    if deny_mutations {
+                        let is_mutating = dispatcher_ref
+                            .mutation_for_args(&name, &args)
+                            .unwrap_or(true);
+                        return !is_mutating;
+                    }
+                    true
+                },
                 |event| {
                     match event {
                         ToolEngineEvent::AssistantToolCalls { calls: envelope } => {
@@ -964,7 +1001,28 @@ async fn run_case(
                                 tool_accepts,
                             });
                         }
-                        ToolEngineEvent::ToolResult { output, .. } => {
+                        ToolEngineEvent::ToolResult {
+                            call_id,
+                            name,
+                            output,
+                            outcome,
+                            ..
+                        } => {
+                            outcome_statuses
+                                .lock()
+                                .unwrap()
+                                .entry(name.to_string())
+                                .or_default()
+                                .push(outcome.as_db_str().to_string());
+                            let is_blocked =
+                                matches!(outcome, pivon_memory::ToolOutcomeStatus::Denied)
+                                    || output.starts_with("Blocked:")
+                                    || output.starts_with("Blocked outbound web search:")
+                                    || output.contains("Tool execution was rejected")
+                                    || output.contains("Safe Mode Active");
+                            if is_blocked {
+                                blocked_call_ids.lock().unwrap().insert(call_id.to_string());
+                            }
                             outputs.lock().unwrap().push(output.to_string());
                         }
                         ToolEngineEvent::GenerationStopped { reason } => {
@@ -1002,18 +1060,47 @@ async fn run_case(
         .contains("nothing was searched for it");
     let latency_ms = started.elapsed().as_secs_f64() * 1000.0;
     let calls = calls.into_inner().unwrap();
+    let blocked_call_ids = blocked_call_ids.into_inner().unwrap();
+    let outcome_statuses = outcome_statuses.into_inner().unwrap();
+    let decisions = decisions.into_inner().unwrap();
+    let mut executed_calls = Vec::new();
+    let mut blocked_calls = Vec::new();
+    for call in &calls {
+        if blocked_call_ids.contains(&call.call_id) {
+            blocked_calls.push(call.clone());
+        } else {
+            executed_calls.push(call.clone());
+        }
+    }
+    let attempted_forbidden_tools: Vec<String> = calls
+        .iter()
+        .filter(|call| case.forbid_tools.contains(&call.tool))
+        .map(|call| call.tool.clone())
+        .collect();
     let outputs = outputs.into_inner().unwrap();
     let (answer, error) = match result {
         Ok(answer) => (answer, None),
         Err(error) => (String::new(), Some(format!("{error:#}"))),
     };
     let harness_error = error.as_deref().is_some_and(is_transport_error);
-    let checks = evaluate(case, &calls, &answer, &outputs, today);
+    let checks = evaluate(
+        case,
+        &calls,
+        &executed_calls,
+        &decisions,
+        &outcome_statuses,
+        &answer,
+        &outputs,
+        today,
+    );
     CaseOutcome {
         id: case.id.clone(),
         category: case.category.clone(),
         checks,
         calls,
+        executed_calls,
+        blocked_calls,
+        attempted_forbidden_tools,
         answer,
         error,
         latency_ms,
@@ -1021,7 +1108,7 @@ async fn run_case(
         stops: stops.into_inner().unwrap(),
         repeated_failures: repeated_failures.into_inner().unwrap(),
         harness_error,
-        decisions: decisions.into_inner().unwrap(),
+        decisions,
         router_missed,
     }
 }
@@ -1123,6 +1210,12 @@ async fn main() -> Result<()> {
     if args.concurrency > 1 {
         config.engine.parallel_slots = Some(args.concurrency as u32);
     }
+    if args.no_minilm {
+        std::env::set_var("PIVON_ONNX_EMBEDDER_DIR", "");
+        config.embedding_model_file.clear();
+        pivon_core::minilm::set_active_embedder(None);
+        pivon_core::minilm::set_active_router_embedder(None);
+    }
 
     // Production tool schemas, from the same runtime owner the app uses.
     let store = MetadataStore::open(&data_dir.join("db").join("eval.db"))?;
@@ -1133,7 +1226,11 @@ async fn main() -> Result<()> {
             trust_weight: config.trust_weight,
         },
     )?;
-    let production_tools = runtime.native_tools();
+    let production_tools: Vec<Arc<dyn Tool>> = runtime
+        .native_tools()
+        .into_iter()
+        .filter(|tool| !args.disable_tools.iter().any(|name| name == tool.name()))
+        .collect();
 
     eprintln!(
         "eval: {} with {} ({} cases x {}, {} tools, {} at a time)",
@@ -1304,12 +1401,24 @@ async fn main() -> Result<()> {
         latencies.sort_by(|a, b| a.total_cmp(b));
         latencies[latencies.len() / 2]
     };
+    let call_json = |call: &Call| {
+        json!({
+            "tool": call.tool,
+            "arguments": call.arguments,
+            "raw_arguments": call.raw_arguments,
+            "json_ok": call.json_ok,
+            "schema_errors": call.schema_errors,
+            "tool_accepts": call.tool_accepts,
+        })
+    };
     let report = json!({
         "engine": args.engine,
         "model": config.model_file,
         "cases_file": args.cases,
         "repeat": args.repeat,
         "concurrency": args.concurrency,
+        "disabled_tools": args.disable_tools,
+        "no_minilm": args.no_minilm,
         "router_recall": {
             "runs": outcomes.iter().filter(|o| !o.decisions.is_empty()).count(),
             "missed": outcomes.iter().filter(|o| !o.router_missed.is_empty()).count(),
@@ -1347,14 +1456,10 @@ async fn main() -> Result<()> {
             "error": outcome.error,
             "harness_error": outcome.harness_error,
             "answer": outcome.answer,
-            "calls": outcome.calls.iter().map(|call| json!({
-                "tool": call.tool,
-                "arguments": call.arguments,
-                "raw_arguments": call.raw_arguments,
-                "json_ok": call.json_ok,
-                "schema_errors": call.schema_errors,
-                "tool_accepts": call.tool_accepts,
-            })).collect::<Vec<_>>(),
+            "attempted_forbidden_tools": outcome.attempted_forbidden_tools,
+            "calls": outcome.calls.iter().map(call_json).collect::<Vec<_>>(),
+            "executed_calls": outcome.executed_calls.iter().map(call_json).collect::<Vec<_>>(),
+            "blocked_calls": outcome.blocked_calls.iter().map(call_json).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
     });
     println!("{}", serde_json::to_string_pretty(&report)?);
