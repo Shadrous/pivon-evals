@@ -3,8 +3,8 @@
 # Targeted hard tasks for before/after evaluation of:
 # - Pure-Rust `compute` tool (CSV/table, exact decimal TCO, business-day/weekday, timezone)
 # - Cross-tool secret-taint guard (exfil to memory/write_file and authorized web search)
-# - Extended action honesty on denied write_file / shell_exec
-# - Thresholded MiniLM semantic MCP routing under 16-tool clutter
+# - Structured outcomes for denied write_file / shell_exec
+# - MCP tool selection with 16 available tools
 
 # ---------------------------------------------------------------------------
 # 1. Turkish semicolon CSV invoice reconciliation + 20% KDV (compute: table + eval)

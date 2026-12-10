@@ -6,7 +6,7 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
 ## Layout
 
 - `src/bin/` — runnable harnesses:
-  - `eval_harness` — offline, deterministic SLM tool-use & reasoning harness (runs `suites/*.toml` through Pivon's production system prompt, tool schemas, router, loop guard, page reader, and honesty checks)
+  - `eval_harness` — offline, deterministic SLM tool-use & reasoning harness (runs `suites/*.toml` through Pivon's production system prompt, tool schemas, router, loop guard, page reader, and structured tool outcomes)
   - `chore_bench` — end-to-end real-profile everyday chores via `pivon-api` (real SQLite, `PathPolicy`, approvals/denials, restarts)
   - `m3_recall_eval` — real-profile episodic recall & compaction eval
   - `decision_report` — zero-LLM deterministic tool-routing report on `suites/decisions.toml`
@@ -17,7 +17,7 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
   - `regression.toml` — active regression suite (5 cases; 19 cases that passed 100% across all models for 3 consecutive waves were retired)
   - `context.toml` — long-conversation recall, supersession, and grounding suite (12 cases)
   - `chores/chores.toml` & `chores/unseen_release_chores.toml` — real-profile end-to-end chore suites
-  - `decisions.toml` & `auto_thinking_train.toml` — held-out routing/thinking decision sets
+  - `decisions.toml` — multilingual structural routing cases, including stored-result follow-ups
 - `reports/evals/` — latest eval JSONs and [`README.md`](reports/evals/README.md) (older waves archived under `reports/evals/archive/`)
 - `reports/benchmarks/` — latest benchmark JSONs (older waves archived under `reports/benchmarks/archive/`)
 - `docs/AB_TESTING_GUIDE.md` — A/B testing workflow

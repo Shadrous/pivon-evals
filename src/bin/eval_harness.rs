@@ -911,7 +911,7 @@ async fn run_case(
         .map(|tool| (tool.name().to_string(), tool.parameters_schema()))
         .collect();
     for ext in &external_wrapped {
-        schemas.insert(ext.name().to_string(), ext.parameters_schema());
+        schemas.entry(ext.name().to_string()).or_insert_with(|| ext.parameters_schema());
     }
 
     let mut messages = vec![ChatMessage::system(config.build_grounded_system_prompt())];
@@ -928,21 +928,13 @@ async fn run_case(
         Mutex::new(std::collections::HashSet::new());
     let outcome_statuses: Mutex<HashMap<String, Vec<String>>> = Mutex::new(HashMap::new());
     let outputs: Mutex<Vec<String>> = Mutex::new(Vec::new());
-    let streamed = Mutex::new(String::new());
     let stops: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let repeated_failures: Mutex<Vec<usize>> = Mutex::new(Vec::new());
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> = Mutex::new(Vec::new());
     // Router recall: every tool the case expects must be offered.
     let router_missed: Vec<String> = if config.tool_routing {
-        let mut names: Vec<String> = production_tools
-            .iter()
-            .map(|t| t.name().to_string())
-            .collect();
-        for ext in &case.external_tools {
-            names.push(ext.name.clone());
-        }
-        let route = pivon_core::routing::route_tools(&messages, &names);
+        let route = pivon_core::routing::route_tools(&messages, &dispatcher.list_tools());
         case.expect_tools
             .iter()
             .filter(|tool| !route.allows(tool))
@@ -1040,13 +1032,7 @@ async fn run_case(
                                 .entry(name.to_string())
                                 .or_default()
                                 .push(outcome.as_db_str().to_string());
-                            let is_blocked =
-                                matches!(outcome, pivon_memory::ToolOutcomeStatus::Denied)
-                                    || output.starts_with("Blocked:")
-                                    || output.starts_with("Blocked outbound web search:")
-                                    || output.contains("Tool execution was rejected")
-                                    || output.contains("Safe Mode Active");
-                            if is_blocked {
+                            if matches!(outcome, pivon_memory::ToolOutcomeStatus::Denied) {
                                 blocked_call_ids.lock().unwrap().insert(call_id.to_string());
                             }
                             outputs.lock().unwrap().push(output.to_string());
@@ -1066,26 +1052,9 @@ async fn run_case(
                     }
                     Ok(())
                 },
-            )
-            .with_on_chunk(|chunk| match chunk {
-                pivon_core::engine::StreamChunkEvent::Content(text) => {
-                    streamed.lock().unwrap().push_str(&text);
-                }
-                pivon_core::engine::StreamChunkEvent::Retract(text) => {
-                    let mut streamed = streamed.lock().unwrap();
-                    if streamed.ends_with(&text) {
-                        let keep = streamed.len() - text.len();
-                        streamed.truncate(keep);
-                    }
-                }
-                pivon_core::engine::StreamChunkEvent::Thought(_) => {}
-            }),
+            ),
         )
         .await;
-    let retried_to_search = streamed
-        .into_inner()
-        .unwrap()
-        .contains("nothing was searched for it");
     let latency_ms = started.elapsed().as_secs_f64() * 1000.0;
     let calls = calls.into_inner().unwrap();
     let blocked_call_ids = blocked_call_ids.into_inner().unwrap();
@@ -1132,7 +1101,7 @@ async fn run_case(
         answer,
         error,
         latency_ms,
-        retried_to_search,
+        retried_to_search: decisions.contains(&"citation_search_retry"),
         stops: stops.into_inner().unwrap(),
         repeated_failures: repeated_failures.into_inner().unwrap(),
         harness_error,

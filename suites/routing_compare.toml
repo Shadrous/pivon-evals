@@ -1,4 +1,4 @@
-# Paired routing comparison suite: Direct tools vs. On-Demand discovery.
+# Multilingual tool-selection suite with the full policy-allowed inventory.
 # Equivalent tasks across 4 languages (EN, FR, DE, JA) covering:
 # 1. Ordinary chat (no tools needed)
 # 2. Native tool task (read_file)

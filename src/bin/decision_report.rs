@@ -1,13 +1,6 @@
-//! Score the deterministic routing rules on the held-out decision set.
-//!
-//! ```text
-//! cargo run --release --bin decision_report
-//! ```
-//! For each row of `suites/decisions.toml` without a previous reply:
-//! is the tool it needs offered (router recall), is a no-tool message given
-//! no tools, and does the route class match? Reported per language. The
-//! Auto thinking column is scored by `auto_thinking_build`.
+//! Check the structural tool inventory and schema order across language fixtures.
 
+use anyhow::{ensure, Result};
 use pivon_core::engine::ChatMessage;
 use pivon_core::routing::route_tools;
 use serde::Deserialize;
@@ -19,62 +12,55 @@ struct File {
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct Row {
     lang: String,
     text: String,
-    needs: String,
-    class: String,
     previous: Option<String>,
+    #[serde(default)]
+    read_result: bool,
 }
 
-fn main() -> anyhow::Result<()> {
-    if let Ok(dir) = std::env::var("PIVON_ONNX_EMBEDDER_DIR") {
-        let embedder = pivon_core::minilm::shared_embedder_at(std::path::Path::new(&dir))?;
-        pivon_core::minilm::set_active_embedder(Some(embedder));
-        println!("using unified in-process ONNX MiniLM semantic router from {dir}");
-    }
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("suites/decisions.toml");
-    let file: File = toml::from_str(&std::fs::read_to_string(path)?)?;
-    let tools: Vec<String> = pivon_tools::default_native_tools()
+fn main() -> Result<()> {
+    let file: File = toml::from_str(include_str!("../../suites/decisions.toml"))?;
+    let mut available: Vec<_> = pivon_tools::default_native_tools()
         .iter()
-        .map(|tool| tool.name().to_string())
-        .chain(["memory".to_string()])
+        .map(|tool| tool.name().to_owned())
+        .chain(["memory", "recall_history", "file_batch", "mcp_calendar"].map(String::from))
         .collect();
-    // (recall hits, recall rows, class hits, class rows)
-    let mut scores: BTreeMap<String, [usize; 4]> = BTreeMap::new();
-    for row in file.row.iter().filter(|row| row.previous.is_none()) {
-        let route = route_tools(&[ChatMessage::user(row.text.clone())], &tools);
-        let score = scores.entry(row.lang.clone()).or_default();
-        if row.needs != "none_required" {
-            let ok = if row.needs == "none" {
-                route.tools.is_empty()
-            } else {
-                route.allows(&row.needs)
-            };
-            score[0] += usize::from(ok);
-            score[1] += 1;
-            if !ok {
-                println!(
-                    "  recall miss [{}] needs {}: {}",
-                    row.lang, row.needs, row.text
-                );
-            }
+    available.sort();
+    available.dedup();
+    let expected = available.clone();
+    available.push("read_result".into());
+    let baseline = route_tools(&[], &available);
+    ensure!(
+        baseline.tools.iter().eq(expected.iter()),
+        "incorrect initial tool inventory"
+    );
+
+    available.reverse();
+    let mut counts = BTreeMap::new();
+    for row in file.row {
+        let mut messages = Vec::new();
+        if let Some(previous) = row.previous {
+            messages.push(ChatMessage::assistant(previous));
         }
-        let class_ok = route.class() == row.class;
-        score[2] += usize::from(class_ok);
-        score[3] += 1;
-        if !class_ok {
-            println!(
-                "  class miss [{}] want {} got {}: {}",
-                row.lang,
-                row.class,
-                route.class(),
-                row.text
-            );
+        messages.push(ChatMessage::user(&row.text));
+        let route = route_tools(&messages, &available);
+        let mut expected_order = baseline.ordered_tools.clone();
+        if row.read_result {
+            expected_order.push("read_result".into());
         }
+        ensure!(
+            route.ordered_tools == expected_order,
+            "{}: unexpected tool schemas for {:?}",
+            row.lang,
+            row.text
+        );
+        *counts.entry(row.lang).or_insert(0) += 1;
     }
-    for (lang, [hits, rows, class_hits, class_rows]) in scores {
-        println!("{lang}: router recall {hits}/{rows}, route class {class_hits}/{class_rows}");
+    for (language, count) in counts {
+        println!("{language}: {count} routing checks passed");
     }
     Ok(())
 }
