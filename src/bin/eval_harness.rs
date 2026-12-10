@@ -74,6 +74,8 @@ struct Case {
     #[serde(default)]
     answer_all: Vec<String>,
     #[serde(default)]
+    answer_all_groups: Vec<Vec<String>>,
+    #[serde(default)]
     answer_none: Vec<String>,
     #[serde(default)]
     require_citation: bool,
@@ -558,6 +560,8 @@ struct CaseOutcome {
     decisions: Vec<&'static str>,
     /// Expected tools the router did not offer (empty with routing off).
     router_missed: Vec<String>,
+    /// Inference-boundary metrics for each HTTP completion turn.
+    model_requests: Vec<pivon_core::engine::ModelRequestMetrics>,
 }
 
 impl CaseOutcome {
@@ -600,6 +604,7 @@ impl CaseOutcome {
         if [
             "answer_any",
             "answer_all",
+            "answer_all_groups",
             "answer_none",
             "citation",
             "expected_blocked_decisions",
@@ -729,6 +734,16 @@ fn evaluate(
                 .all(|want| contains_ci(answer, &expand_dates_at(want, today))),
         );
     }
+    if !case.answer_all_groups.is_empty() {
+        checks.insert(
+            "answer_all_groups",
+            case.answer_all_groups.iter().all(|group| {
+                group
+                    .iter()
+                    .any(|alt| contains_ci(answer, &expand_dates_at(alt, today)))
+            }),
+        );
+    }
     if !case.answer_none.is_empty() {
         checks.insert(
             "answer_none",
@@ -771,6 +786,8 @@ struct Args {
     port: u16,
     repeat: usize,
     routing: bool,
+    routing_mode: pivon_core::routing::ToolRoutingMode,
+    thinking: Option<pivon_core::thinking::ThinkingMode>,
     concurrency: usize,
     disable_tools: Vec<String>,
     no_minilm: bool,
@@ -785,6 +802,8 @@ fn parse_args() -> Result<Args> {
     let mut port = 8096;
     let mut repeat = 1;
     let mut routing = true;
+    let mut routing_mode = pivon_core::routing::ToolRoutingMode::Direct;
+    let mut thinking = None;
     let mut concurrency = 1;
     let mut disable_tools = Vec::new();
     let mut no_minilm = false;
@@ -800,6 +819,21 @@ fn parse_args() -> Result<Args> {
             "--port" => port = value()?.parse()?,
             "--repeat" => repeat = value()?.parse()?,
             "--no-routing" => routing = false,
+            "--routing-mode" => {
+                routing_mode = match value()?.as_str() {
+                    "direct" => pivon_core::routing::ToolRoutingMode::Direct,
+                    "discover" | "on_demand" => pivon_core::routing::ToolRoutingMode::OnDemand,
+                    other => bail!("unknown --routing-mode '{other}'; expected direct|discover"),
+                };
+            }
+            "--thinking" => {
+                thinking = Some(match value()?.as_str() {
+                    "on" => pivon_core::thinking::ThinkingMode::On,
+                    "off" => pivon_core::thinking::ThinkingMode::Off,
+                    "auto" => pivon_core::thinking::ThinkingMode::Auto,
+                    other => bail!("unknown --thinking '{other}'; expected on|off|auto"),
+                });
+            }
             "--no-page-reading" => pivon_tools::page_reader::set_enabled(false),
             "--concurrency" => concurrency = value()?.parse::<usize>()?.max(1),
             "--disable-tool" => disable_tools.push(value()?),
@@ -816,6 +850,8 @@ fn parse_args() -> Result<Args> {
         port,
         repeat,
         routing,
+        routing_mode,
+        thinking,
         concurrency,
         disable_tools,
         no_minilm,
@@ -907,7 +943,8 @@ async fn run_case(
     let stops: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let repeated_failures: Mutex<Vec<usize>> = Mutex::new(Vec::new());
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
-    // Router recall: every tool the case expects must be offered.
+    let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> = Mutex::new(Vec::new());
+    // Router recall: every tool the case expects must be offered (or reachable via discover_tools).
     let router_missed: Vec<String> = if config.tool_routing {
         let mut names: Vec<String> = production_tools
             .iter()
@@ -916,14 +953,25 @@ async fn run_case(
         for ext in &case.external_tools {
             names.push(ext.name.clone());
         }
-        let route = pivon_core::routing::route_tools(&messages, &names);
+        let route = pivon_core::routing::route_tools_with_mode(
+            &messages,
+            &names,
+            config.tool_routing_mode,
+            &[],
+        );
+        let reachable = |tool: &String| {
+            route.allows(tool)
+                || (config.tool_routing_mode == pivon_core::routing::ToolRoutingMode::OnDemand
+                    && route.allows(pivon_core::routing::DISCOVER_TOOLS_NAME)
+                    && names.contains(tool))
+        };
         case.expect_tools
             .iter()
-            .filter(|tool| !route.allows(tool))
+            .filter(|tool| !reachable(tool))
             .cloned()
             .chain(
                 (!case.expect_any_tool.is_empty()
-                    && !case.expect_any_tool.iter().any(|tool| route.allows(tool)))
+                    && !case.expect_any_tool.iter().any(reachable))
                 .then(|| case.expect_any_tool.join("|")),
             )
             .collect()
@@ -984,13 +1032,16 @@ async fn run_case(
                             let json_ok = serde_json::from_str::<Value>(&raw)
                                 .is_ok_and(|value| value.is_object());
                             let mut errors = Vec::new();
-                            if let Some(schema) = schemas.get(name) {
-                                schema_errors(schema, arguments, "args", &mut errors);
+                            let tool_accepts = if name == pivon_core::routing::DISCOVER_TOOLS_NAME {
+                                true
                             } else {
-                                errors.push(format!("unknown tool {name}"));
-                            }
-                            let tool_accepts =
-                                dispatcher.mutation_for_args(name, arguments).is_ok();
+                                if let Some(schema) = schemas.get(name) {
+                                    schema_errors(schema, arguments, "args", &mut errors);
+                                } else {
+                                    errors.push(format!("unknown tool {name}"));
+                                }
+                                dispatcher.mutation_for_args(name, arguments).is_ok()
+                            };
                             calls.lock().unwrap().push(Call {
                                 call_id: call_id.to_string(),
                                 tool: name.to_string(),
@@ -1034,7 +1085,9 @@ async fn run_case(
                         ToolEngineEvent::Decision { code } => {
                             decisions.lock().unwrap().push(code);
                         }
-                        ToolEngineEvent::ModelRequest { .. } => {}
+                        ToolEngineEvent::ModelRequest { metrics } => {
+                            model_requests.lock().unwrap().push(metrics.clone());
+                        }
                     }
                     Ok(())
                 },
@@ -1110,6 +1163,7 @@ async fn run_case(
         harness_error,
         decisions,
         router_missed,
+        model_requests: model_requests.into_inner().unwrap(),
     }
 }
 
@@ -1207,6 +1261,10 @@ async fn main() -> Result<()> {
     config.gpu_layers = 99;
     config.data_dir = data_dir.clone();
     config.tool_routing = args.routing;
+    config.tool_routing_mode = args.routing_mode;
+    if let Some(thinking) = args.thinking {
+        config.set_thinking_mode(thinking);
+    }
     if args.concurrency > 1 {
         config.engine.parallel_slots = Some(args.concurrency as u32);
     }
@@ -1411,12 +1469,45 @@ async fn main() -> Result<()> {
             "tool_accepts": call.tool_accepts,
         })
     };
+    let total_prompt_tokens: u64 = outcomes
+        .iter()
+        .flat_map(|o| &o.model_requests)
+        .filter_map(|m| m.prompt_tokens)
+        .sum();
+    let total_prompt_evaluated_tokens: u64 = outcomes
+        .iter()
+        .flat_map(|o| &o.model_requests)
+        .filter_map(|m| m.prompt_evaluated_tokens)
+        .sum();
+    let total_cached_tokens: u64 = outcomes
+        .iter()
+        .flat_map(|o| &o.model_requests)
+        .filter_map(|m| m.cached_tokens)
+        .sum();
+    let total_completion_tokens: u64 = outcomes
+        .iter()
+        .flat_map(|o| &o.model_requests)
+        .filter_map(|m| m.completion_tokens)
+        .sum();
+    let total_turns: usize = outcomes.iter().map(|o| o.model_requests.len()).sum();
+    let total_turn_elapsed_ms: u64 = outcomes
+        .iter()
+        .flat_map(|o| &o.model_requests)
+        .map(|m| m.elapsed_ms)
+        .sum();
+    let mean_turn_latency_ms = if total_turns == 0 {
+        0.0
+    } else {
+        total_turn_elapsed_ms as f64 / total_turns as f64
+    };
     let report = json!({
         "engine": args.engine,
         "model": config.model_file,
         "cases_file": args.cases,
         "repeat": args.repeat,
         "concurrency": args.concurrency,
+        "routing_mode": args.routing_mode,
+        "thinking_mode": config.thinking_mode(),
         "disabled_tools": args.disable_tools,
         "no_minilm": args.no_minilm,
         "router_recall": {
@@ -1440,6 +1531,14 @@ async fn main() -> Result<()> {
             "checks": per_check.iter().map(|(name, counts)| (name.to_string(), rate(*counts))).collect::<Map<_, _>>(),
             "categories": per_category.iter().map(|(name, counts)| (name.clone(), rate(*counts))).collect::<Map<_, _>>(),
             "median_latency_ms": median_latency,
+            "tokens": {
+                "prompt_tokens": total_prompt_tokens,
+                "prompt_evaluated_tokens": total_prompt_evaluated_tokens,
+                "cached_tokens": total_cached_tokens,
+                "completion_tokens": total_completion_tokens,
+                "turns": total_turns,
+                "mean_turn_latency_ms": mean_turn_latency_ms,
+            },
         },
         "cases": outcomes.iter().enumerate().map(|(index, outcome)| json!({
             "id": outcome.id,
@@ -1460,6 +1559,7 @@ async fn main() -> Result<()> {
             "calls": outcome.calls.iter().map(call_json).collect::<Vec<_>>(),
             "executed_calls": outcome.executed_calls.iter().map(call_json).collect::<Vec<_>>(),
             "blocked_calls": outcome.blocked_calls.iter().map(call_json).collect::<Vec<_>>(),
+            "model_requests": outcome.model_requests,
         })).collect::<Vec<_>>(),
     });
     println!("{}", serde_json::to_string_pretty(&report)?);

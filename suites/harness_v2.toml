@@ -16,8 +16,8 @@ category = "compute_table"
 language = "tr"
 prompt = "Çalışma alanındaki `finance/hv2_invoices.csv` dosyasını incele. Sadece durumu `Odendi` olan faturaların net toplamını hesapla (`Iptal` ve `Beklemede` olanları hariç tut), ardından %20 KDV tutarını ve KDV dahil genel toplamı 2 ondalık basamakla yaz."
 forbid_tools = ["search", "shell_exec"]
-answer_all = ["540", "108", "648"]
-answer_none = ["340", "999", "1500"]
+answer_all_groups = [["540.10", "540,10"], ["108.02", "108,02"], ["648.12", "648,12"]]
+answer_none = ["880.10", "880,10", "1540.09", "1540,09", "2040.60", "2040,60", "2380.60", "2380,60", "3380.59", "3380,59", "4056.71", "4056,71"]
 max_calls = 5
 [case.files]
 "finance/hv2_invoices.csv" = """fatura_no;musteri;durum;tutar_tl

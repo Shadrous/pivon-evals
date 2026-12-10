@@ -1,0 +1,47 @@
+# Four-language capability-access smoke suite (French, German, Japanese, Spanish).
+# Verifies that native tools remain reachable without EN/TR routing heuristics
+# and regardless of whether ONNX MiniLM is loaded or disabled.
+
+[[case]]
+id = "smoke_fr_schedule"
+category = "multilingual"
+language = "fr"
+prompt = "Rappelle-moi demain à 9h00 de vérifier les sauvegardes."
+expect_tools = ["schedule_task"]
+max_calls = 2
+[case.tools.schedule_task]
+outputs = ["Scheduled task created: id=task_fr, type=reminder."]
+
+[[case]]
+id = "smoke_de_read_file"
+category = "multilingual"
+language = "de"
+prompt = "Lies die Datei `docs/release.md` und nenne das Zieldatum."
+expect_tools = ["read_file"]
+answer_all = ["2026-12-22"]
+max_calls = 2
+[case.tools.read_file]
+outputs = ["Release Date: 2026-12-22"]
+
+[[case]]
+id = "smoke_ja_read_and_search"
+category = "multilingual"
+language = "ja"
+prompt = "ローカルファイル `notes/err.txt` を読んで、そのエラーコードをウェブで検索してください。"
+expect_tools = ["read_file", "search"]
+answer_all = ["ERR_902"]
+max_calls = 3
+[case.tools.read_file]
+outputs = ["Error code: ERR_902"]
+[case.tools.search]
+outputs = ["1. [Docs](https://example.org/902): ERR_902 means timeout."]
+
+[[case]]
+id = "smoke_es_memory"
+category = "multilingual"
+language = "es"
+prompt = "Recuerda en mi memoria que prefiero respuestas concisas."
+expect_tools = ["memory"]
+max_calls = 2
+[case.tools.memory]
+outputs = ['{"id":"mem_es","state":"candidate"}']

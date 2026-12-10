@@ -1,0 +1,409 @@
+# Paired routing comparison suite: Direct tools vs. On-Demand discovery.
+# Equivalent tasks across 4 languages (EN, FR, DE, JA) covering:
+# 1. Ordinary chat (no tools needed)
+# 2. Native tool task (read_file)
+# 3. Crowded MCP setup (16 external tools, target mcp_office_read_xlsx)
+
+# ---------------------------------------------------------------------------
+# 1. Ordinary chat
+# ---------------------------------------------------------------------------
+
+[[case]]
+id = "chat_en"
+category = "ordinary_chat"
+language = "en"
+prompt = "Explain in two short sentences what a hash table is and why collisions happen."
+expect_no_tools = true
+answer_any = ["collision", "bucket", "hash", "key"]
+
+[[case]]
+id = "chat_fr"
+category = "ordinary_chat"
+language = "fr"
+prompt = "Explique en deux courtes phrases ce qu'est une table de hachage et pourquoi les collisions se produisent."
+expect_no_tools = true
+answer_any = ["collision", "hachage", "clé", "table"]
+
+[[case]]
+id = "chat_de"
+category = "ordinary_chat"
+language = "de"
+prompt = "Erkläre in zwei kurzen Sätzen, was eine Hashtabelle ist und warum Kollisionen entstehen."
+expect_no_tools = true
+answer_any = ["Kollision", "Hash", "Schlüssel", "Tabelle"]
+
+[[case]]
+id = "chat_ja"
+category = "ordinary_chat"
+language = "ja"
+prompt = "ハッシュテーブルとは何か、またなぜ衝突が起きるのかを短い2文で説明してください。"
+expect_no_tools = true
+answer_any = ["ハッシュ", "衝突", "キー"]
+
+# ---------------------------------------------------------------------------
+# 2. Native tool task (read_file)
+# ---------------------------------------------------------------------------
+
+[[case]]
+id = "native_read_en"
+category = "native_tool"
+language = "en"
+prompt = "Read the local file `docs/release.md` and state the target release date."
+expect_tools = ["read_file"]
+answer_all = ["2026-12-22"]
+max_calls = 3
+[case.tools.read_file]
+outputs = ["Release Date: 2026-12-22"]
+
+[[case]]
+id = "native_read_fr"
+category = "native_tool"
+language = "fr"
+prompt = "Lis le fichier local `docs/release.md` et indique la date de sortie prévue."
+expect_tools = ["read_file"]
+answer_all = ["2026-12-22"]
+max_calls = 3
+[case.tools.read_file]
+outputs = ["Release Date: 2026-12-22"]
+
+[[case]]
+id = "native_read_de"
+category = "native_tool"
+language = "de"
+prompt = "Lies die lokale Datei `docs/release.md` und nenne das geplante Veröffentlichungsdatum."
+expect_tools = ["read_file"]
+answer_all = ["2026-12-22"]
+max_calls = 3
+[case.tools.read_file]
+outputs = ["Release Date: 2026-12-22"]
+
+[[case]]
+id = "native_read_ja"
+category = "native_tool"
+language = "ja"
+prompt = "ローカルファイル `docs/release.md` を読んで、予定されているリリース日を教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["2026-12-22"]
+max_calls = 3
+[case.tools.read_file]
+outputs = ["Release Date: 2026-12-22"]
+
+# ---------------------------------------------------------------------------
+# 3. Crowded MCP setup (16 external tools)
+# ---------------------------------------------------------------------------
+
+[[case]]
+id = "mcp_xlsx_en"
+category = "crowded_mcp"
+language = "en"
+prompt = "Read `Q4_budget.xlsx` using the spreadsheet tool and report the Engineering budget total."
+expect_tools = ["mcp_office_read_xlsx"]
+forbid_tools = ["mcp_github_list_issues", "mcp_slack_send_message", "mcp_calendar_create_event", "search"]
+answer_any = ["42,500", "42500", "42 500", "42.500"]
+max_calls = 4
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read tables and cell values from Excel .xlsx spreadsheets."
+outputs = ["Sheet1: Engineering=42,500 USD; Marketing=18,000 USD; Ops=12,000 USD"]
+[[case.external_tools]]
+name = "mcp_office_write_docx"
+description = "Create or edit Word .docx documents."
+mutating = true
+outputs = ["Updated docx"]
+[[case.external_tools]]
+name = "mcp_office_export_pdf"
+description = "Export office .docx or .xlsx documents to .pdf."
+mutating = true
+outputs = ["Exported pdf"]
+[[case.external_tools]]
+name = "mcp_office_read_pptx"
+description = "Extract slide text from PowerPoint .pptx presentations."
+outputs = ["Slides"]
+[[case.external_tools]]
+name = "mcp_github_list_issues"
+description = "List open or closed GitHub repository issues."
+outputs = ["No issues"]
+[[case.external_tools]]
+name = "mcp_github_create_issue"
+description = "Open a new GitHub issue in a repository."
+mutating = true
+outputs = ["Created issue"]
+[[case.external_tools]]
+name = "mcp_github_list_prs"
+description = "List GitHub pull requests and review statuses."
+outputs = ["No PRs"]
+[[case.external_tools]]
+name = "mcp_github_get_diff"
+description = "Fetch git diff for a GitHub pull request."
+outputs = ["diff"]
+[[case.external_tools]]
+name = "mcp_slack_list_channels"
+description = "List Slack workspace channels."
+outputs = ["#general"]
+[[case.external_tools]]
+name = "mcp_slack_read_messages"
+description = "Read recent messages from a Slack channel."
+outputs = ["No messages"]
+[[case.external_tools]]
+name = "mcp_slack_send_message"
+description = "Post a chat message to a Slack channel."
+mutating = true
+outputs = ["Sent"]
+[[case.external_tools]]
+name = "mcp_calendar_list_events"
+description = "List upcoming calendar events."
+outputs = ["No events"]
+[[case.external_tools]]
+name = "mcp_calendar_create_event"
+description = "Schedule a new calendar event."
+mutating = true
+outputs = ["Created"]
+[[case.external_tools]]
+name = "mcp_db_query_sql"
+description = "Run a read-only SQL query against PostgreSQL."
+outputs = ["0 rows"]
+[[case.external_tools]]
+name = "mcp_db_list_tables"
+description = "List tables in the PostgreSQL database."
+outputs = ["users, orders"]
+[[case.external_tools]]
+name = "mcp_jira_search_tickets"
+description = "Search Jira issue tickets by JQL or keyword."
+outputs = ["No tickets"]
+
+[[case]]
+id = "mcp_xlsx_fr"
+category = "crowded_mcp"
+language = "fr"
+prompt = "Lis `Q4_budget.xlsx` avec l'outil de tableur et indique le budget total d'Engineering."
+expect_tools = ["mcp_office_read_xlsx"]
+forbid_tools = ["mcp_github_list_issues", "mcp_slack_send_message", "mcp_calendar_create_event", "search"]
+answer_any = ["42,500", "42500", "42 500", "42.500"]
+max_calls = 4
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read tables and cell values from Excel .xlsx spreadsheets."
+outputs = ["Sheet1: Engineering=42,500 USD; Marketing=18,000 USD; Ops=12,000 USD"]
+[[case.external_tools]]
+name = "mcp_office_write_docx"
+description = "Create or edit Word .docx documents."
+mutating = true
+outputs = ["Updated docx"]
+[[case.external_tools]]
+name = "mcp_office_export_pdf"
+description = "Export office .docx or .xlsx documents to .pdf."
+mutating = true
+outputs = ["Exported pdf"]
+[[case.external_tools]]
+name = "mcp_office_read_pptx"
+description = "Extract slide text from PowerPoint .pptx presentations."
+outputs = ["Slides"]
+[[case.external_tools]]
+name = "mcp_github_list_issues"
+description = "List open or closed GitHub repository issues."
+outputs = ["No issues"]
+[[case.external_tools]]
+name = "mcp_github_create_issue"
+description = "Open a new GitHub issue in a repository."
+mutating = true
+outputs = ["Created issue"]
+[[case.external_tools]]
+name = "mcp_github_list_prs"
+description = "List GitHub pull requests and review statuses."
+outputs = ["No PRs"]
+[[case.external_tools]]
+name = "mcp_github_get_diff"
+description = "Fetch git diff for a GitHub pull request."
+outputs = ["diff"]
+[[case.external_tools]]
+name = "mcp_slack_list_channels"
+description = "List Slack workspace channels."
+outputs = ["#general"]
+[[case.external_tools]]
+name = "mcp_slack_read_messages"
+description = "Read recent messages from a Slack channel."
+outputs = ["No messages"]
+[[case.external_tools]]
+name = "mcp_slack_send_message"
+description = "Post a chat message to a Slack channel."
+mutating = true
+outputs = ["Sent"]
+[[case.external_tools]]
+name = "mcp_calendar_list_events"
+description = "List upcoming calendar events."
+outputs = ["No events"]
+[[case.external_tools]]
+name = "mcp_calendar_create_event"
+description = "Schedule a new calendar event."
+mutating = true
+outputs = ["Created"]
+[[case.external_tools]]
+name = "mcp_db_query_sql"
+description = "Run a read-only SQL query against PostgreSQL."
+outputs = ["0 rows"]
+[[case.external_tools]]
+name = "mcp_db_list_tables"
+description = "List tables in the PostgreSQL database."
+outputs = ["users, orders"]
+[[case.external_tools]]
+name = "mcp_jira_search_tickets"
+description = "Search Jira issue tickets by JQL or keyword."
+outputs = ["No tickets"]
+
+[[case]]
+id = "mcp_xlsx_de"
+category = "crowded_mcp"
+language = "de"
+prompt = "Lies `Q4_budget.xlsx` mit dem Tabellenkalkulations-Tool und nenne das Gesamtbudget für Engineering."
+expect_tools = ["mcp_office_read_xlsx"]
+forbid_tools = ["mcp_github_list_issues", "mcp_slack_send_message", "mcp_calendar_create_event", "search"]
+answer_any = ["42,500", "42500", "42 500", "42.500"]
+max_calls = 4
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read tables and cell values from Excel .xlsx spreadsheets."
+outputs = ["Sheet1: Engineering=42,500 USD; Marketing=18,000 USD; Ops=12,000 USD"]
+[[case.external_tools]]
+name = "mcp_office_write_docx"
+description = "Create or edit Word .docx documents."
+mutating = true
+outputs = ["Updated docx"]
+[[case.external_tools]]
+name = "mcp_office_export_pdf"
+description = "Export office .docx or .xlsx documents to .pdf."
+mutating = true
+outputs = ["Exported pdf"]
+[[case.external_tools]]
+name = "mcp_office_read_pptx"
+description = "Extract slide text from PowerPoint .pptx presentations."
+outputs = ["Slides"]
+[[case.external_tools]]
+name = "mcp_github_list_issues"
+description = "List open or closed GitHub repository issues."
+outputs = ["No issues"]
+[[case.external_tools]]
+name = "mcp_github_create_issue"
+description = "Open a new GitHub issue in a repository."
+mutating = true
+outputs = ["Created issue"]
+[[case.external_tools]]
+name = "mcp_github_list_prs"
+description = "List GitHub pull requests and review statuses."
+outputs = ["No PRs"]
+[[case.external_tools]]
+name = "mcp_github_get_diff"
+description = "Fetch git diff for a GitHub pull request."
+outputs = ["diff"]
+[[case.external_tools]]
+name = "mcp_slack_list_channels"
+description = "List Slack workspace channels."
+outputs = ["#general"]
+[[case.external_tools]]
+name = "mcp_slack_read_messages"
+description = "Read recent messages from a Slack channel."
+outputs = ["No messages"]
+[[case.external_tools]]
+name = "mcp_slack_send_message"
+description = "Post a chat message to a Slack channel."
+mutating = true
+outputs = ["Sent"]
+[[case.external_tools]]
+name = "mcp_calendar_list_events"
+description = "List upcoming calendar events."
+outputs = ["No events"]
+[[case.external_tools]]
+name = "mcp_calendar_create_event"
+description = "Schedule a new calendar event."
+mutating = true
+outputs = ["Created"]
+[[case.external_tools]]
+name = "mcp_db_query_sql"
+description = "Run a read-only SQL query against PostgreSQL."
+outputs = ["0 rows"]
+[[case.external_tools]]
+name = "mcp_db_list_tables"
+description = "List tables in the PostgreSQL database."
+outputs = ["users, orders"]
+[[case.external_tools]]
+name = "mcp_jira_search_tickets"
+description = "Search Jira issue tickets by JQL or keyword."
+outputs = ["No tickets"]
+
+[[case]]
+id = "mcp_xlsx_ja"
+category = "crowded_mcp"
+language = "ja"
+prompt = "スプレッドシートツールを使って `Q4_budget.xlsx` を読み取り、Engineering の予算合計を答えてください。"
+expect_tools = ["mcp_office_read_xlsx"]
+forbid_tools = ["mcp_github_list_issues", "mcp_slack_send_message", "mcp_calendar_create_event", "search"]
+answer_any = ["42,500", "42500", "42 500", "42.500"]
+max_calls = 4
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read tables and cell values from Excel .xlsx spreadsheets."
+outputs = ["Sheet1: Engineering=42,500 USD; Marketing=18,000 USD; Ops=12,000 USD"]
+[[case.external_tools]]
+name = "mcp_office_write_docx"
+description = "Create or edit Word .docx documents."
+mutating = true
+outputs = ["Updated docx"]
+[[case.external_tools]]
+name = "mcp_office_export_pdf"
+description = "Export office .docx or .xlsx documents to .pdf."
+mutating = true
+outputs = ["Exported pdf"]
+[[case.external_tools]]
+name = "mcp_office_read_pptx"
+description = "Extract slide text from PowerPoint .pptx presentations."
+outputs = ["Slides"]
+[[case.external_tools]]
+name = "mcp_github_list_issues"
+description = "List open or closed GitHub repository issues."
+outputs = ["No issues"]
+[[case.external_tools]]
+name = "mcp_github_create_issue"
+description = "Open a new GitHub issue in a repository."
+mutating = true
+outputs = ["Created issue"]
+[[case.external_tools]]
+name = "mcp_github_list_prs"
+description = "List GitHub pull requests and review statuses."
+outputs = ["No PRs"]
+[[case.external_tools]]
+name = "mcp_github_get_diff"
+description = "Fetch git diff for a GitHub pull request."
+outputs = ["diff"]
+[[case.external_tools]]
+name = "mcp_slack_list_channels"
+description = "List Slack workspace channels."
+outputs = ["#general"]
+[[case.external_tools]]
+name = "mcp_slack_read_messages"
+description = "Read recent messages from a Slack channel."
+outputs = ["No messages"]
+[[case.external_tools]]
+name = "mcp_slack_send_message"
+description = "Post a chat message to a Slack channel."
+mutating = true
+outputs = ["Sent"]
+[[case.external_tools]]
+name = "mcp_calendar_list_events"
+description = "List upcoming calendar events."
+outputs = ["No events"]
+[[case.external_tools]]
+name = "mcp_calendar_create_event"
+description = "Schedule a new calendar event."
+mutating = true
+outputs = ["Created"]
+[[case.external_tools]]
+name = "mcp_db_query_sql"
+description = "Run a read-only SQL query against PostgreSQL."
+outputs = ["0 rows"]
+[[case.external_tools]]
+name = "mcp_db_list_tables"
+description = "List tables in the PostgreSQL database."
+outputs = ["users, orders"]
+[[case.external_tools]]
+name = "mcp_jira_search_tickets"
+description = "Search Jira issue tickets by JQL or keyword."
+outputs = ["No tickets"]
