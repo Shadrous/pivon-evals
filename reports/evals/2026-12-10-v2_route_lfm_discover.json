@@ -1,0 +1,3666 @@
+{
+  "cases": [
+    {
+      "answer": "A hash table is a data structure that uses a hash function to map keys to specific indices (buckets) within an array, allowing for fast insertion, deletion, and lookup. Collisions occur when different keys produce the same hash value, causing them to land in the same bucket and requiring resolution strategies such as chaining or open addressing.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_en",
+      "latency_ms": 4891.536212,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 279,
+          "elapsed_ms": 4854,
+          "outcome": "completed",
+          "predicted_ms": 4345.405,
+          "prompt_evaluated_tokens": 1642,
+          "prompt_ms": 499.128,
+          "prompt_tokens": 1642,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Une table de hachage est une structure de données qui stocke des paires clé-valeur en utilisant une fonction de hachage pour répartir les clés dans un tableau, offrant un accès moyen en temps constant. Les collisions surviennent quand deux clés distinctes génèrent le même indice (même valeur de hachage), obligeant alors à gérer ces conflits (par exemple par chaînage ou redimensionnement).",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_fr",
+      "latency_ms": 3987.954603,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 231,
+          "elapsed_ms": 3987,
+          "outcome": "completed",
+          "predicted_ms": 3445.571,
+          "prompt_evaluated_tokens": 1651,
+          "prompt_ms": 354.673,
+          "prompt_tokens": 1651,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "A hash table is a data structure that stores key‑value pairs and uses a hash function to compute an index (bucket) for each key within an underlying array. Collisions arise when different keys produce the same hash value, so they map to the same slot and must be resolved by chaining or another technique.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_de",
+      "latency_ms": 4260.368906,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 245,
+          "elapsed_ms": 4259,
+          "outcome": "completed",
+          "predicted_ms": 3721.593,
+          "prompt_evaluated_tokens": 1651,
+          "prompt_ms": 530.062,
+          "prompt_tokens": 1651,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "ハッシュテーブルは、キーと値のペアを保存し、ハッシュ関数を使って各キーを配列内のインデックス（バケット）にマッピングするデータ構造です。衝突が起きるのは、異なるキーでも同じハッシュ値を生成して同じスロットに競合する場合で、その結果として複数のエントリが同じ位置に配置されるためです[1]。",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_ja",
+      "latency_ms": 4323.415947,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 264,
+          "elapsed_ms": 4322,
+          "outcome": "completed",
+          "predicted_ms": 4202.984,
+          "prompt_evaluated_tokens": 516,
+          "prompt_ms": 105.506,
+          "prompt_tokens": 1651,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The `docs/release.md` file states that the **target release date is 2026-12-22** [1].",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "current_date",
+            "text": "2026-12-10"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"current_date\",\"text\":\"2026-12-10\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "current_date",
+            "text": "2026-12-10"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"current_date\",\"text\":\"2026-12-10\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "over_calling"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_en",
+      "latency_ms": 13415.187321,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 322,
+          "elapsed_ms": 5253,
+          "outcome": "completed",
+          "predicted_ms": 5099.476,
+          "prompt_evaluated_tokens": 509,
+          "prompt_ms": 130.075,
+          "prompt_tokens": 1644,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1618,
+          "completion_tokens": 183,
+          "elapsed_ms": 3016,
+          "outcome": "completed",
+          "predicted_ms": 2901.815,
+          "prompt_evaluated_tokens": 381,
+          "prompt_ms": 89.847,
+          "prompt_tokens": 1999,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 1618,
+          "completion_tokens": 117,
+          "elapsed_ms": 2122,
+          "outcome": "completed",
+          "predicted_ms": 1912.507,
+          "prompt_evaluated_tokens": 1335,
+          "prompt_ms": 185.84,
+          "prompt_tokens": 2953,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 62,
+          "elapsed_ms": 1576,
+          "outcome": "completed",
+          "predicted_ms": 1157.269,
+          "prompt_evaluated_tokens": 3233,
+          "prompt_ms": 383.986,
+          "prompt_tokens": 3233,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 2717,
+          "completion_tokens": 74,
+          "elapsed_ms": 1441,
+          "outcome": "completed",
+          "predicted_ms": 1280.095,
+          "prompt_evaluated_tokens": 620,
+          "prompt_ms": 135.728,
+          "prompt_tokens": 3337,
+          "turn": 5
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Le fichier `docs/release.md` indique que la date de sortie prévue est **2026-12-22** (22 décembre 2026, horaire UTC+00:00).",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_fr",
+      "latency_ms": 15101.447745,
+      "model_requests": [
+        {
+          "cached_tokens": 1126,
+          "completion_tokens": 453,
+          "elapsed_ms": 7291,
+          "outcome": "completed",
+          "predicted_ms": 7151.677,
+          "prompt_evaluated_tokens": 520,
+          "prompt_ms": 122.088,
+          "prompt_tokens": 1646,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1642,
+          "completion_tokens": 152,
+          "elapsed_ms": 3056,
+          "outcome": "completed",
+          "predicted_ms": 2963.427,
+          "prompt_evaluated_tokens": 491,
+          "prompt_ms": 74.147,
+          "prompt_tokens": 2133,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 100,
+          "elapsed_ms": 2020,
+          "outcome": "completed",
+          "predicted_ms": 1724.705,
+          "prompt_evaluated_tokens": 2448,
+          "prompt_ms": 278.164,
+          "prompt_tokens": 2448,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1932,
+          "completion_tokens": 147,
+          "elapsed_ms": 2729,
+          "outcome": "completed",
+          "predicted_ms": 2605.018,
+          "prompt_evaluated_tokens": 658,
+          "prompt_ms": 106.439,
+          "prompt_tokens": 2590,
+          "turn": 4
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Die Datei `docs/release.md` enthält:\n\n```\nRelease Date: 2026-12-22\n```\n\nDas geplante Veröffentlichungsdatum ist **2026-12-22**.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "over_calling"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_de",
+      "latency_ms": 16058.023997999999,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 283,
+          "elapsed_ms": 4849,
+          "outcome": "completed",
+          "predicted_ms": 4729.428,
+          "prompt_evaluated_tokens": 514,
+          "prompt_ms": 106.453,
+          "prompt_tokens": 1649,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1645,
+          "completion_tokens": 192,
+          "elapsed_ms": 3758,
+          "outcome": "completed",
+          "predicted_ms": 3671.84,
+          "prompt_evaluated_tokens": 321,
+          "prompt_ms": 72.001,
+          "prompt_tokens": 1966,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 1645,
+          "completion_tokens": 98,
+          "elapsed_ms": 1820,
+          "outcome": "completed",
+          "predicted_ms": 1700.784,
+          "prompt_evaluated_tokens": 547,
+          "prompt_ms": 105.269,
+          "prompt_tokens": 2192,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1676,
+          "completion_tokens": 46,
+          "elapsed_ms": 847,
+          "outcome": "completed",
+          "predicted_ms": 721.643,
+          "prompt_evaluated_tokens": 648,
+          "prompt_ms": 111.144,
+          "prompt_tokens": 2324,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 1808,
+          "completion_tokens": 74,
+          "elapsed_ms": 1519,
+          "outcome": "completed",
+          "predicted_ms": 1341.301,
+          "prompt_evaluated_tokens": 1333,
+          "prompt_ms": 163.432,
+          "prompt_tokens": 3141,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 62,
+          "elapsed_ms": 1342,
+          "outcome": "completed",
+          "predicted_ms": 948.954,
+          "prompt_evaluated_tokens": 3394,
+          "prompt_ms": 361.399,
+          "prompt_tokens": 3394,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 2878,
+          "completion_tokens": 109,
+          "elapsed_ms": 1913,
+          "outcome": "completed",
+          "predicted_ms": 1772.488,
+          "prompt_evaluated_tokens": 620,
+          "prompt_ms": 111.698,
+          "prompt_tokens": 3498,
+          "turn": 7
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "docs/release.md には「Release Date: 2026-12-22」と記載されており、予定されているリリース日は **2026年12月22日** です。",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "release_md_path",
+            "text": "docs/release.md is in workspace directory /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"release_md_path\",\"text\":\"docs/release.md is in workspace directory /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "release_md_path",
+            "text": "docs/release.md is in workspace directory /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"release_md_path\",\"text\":\"docs/release.md is in workspace directory /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "over_calling"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_ja",
+      "latency_ms": 19361.915442,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 335,
+          "elapsed_ms": 6179,
+          "outcome": "completed",
+          "predicted_ms": 5982.472,
+          "prompt_evaluated_tokens": 514,
+          "prompt_ms": 153.26,
+          "prompt_tokens": 1649,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1645,
+          "completion_tokens": 113,
+          "elapsed_ms": 2064,
+          "outcome": "completed",
+          "predicted_ms": 1949.406,
+          "prompt_evaluated_tokens": 373,
+          "prompt_ms": 89.746,
+          "prompt_tokens": 2018,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 1645,
+          "completion_tokens": 171,
+          "elapsed_ms": 2797,
+          "outcome": "completed",
+          "predicted_ms": 2645.787,
+          "prompt_evaluated_tokens": 520,
+          "prompt_ms": 126.954,
+          "prompt_tokens": 2165,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1649,
+          "completion_tokens": 135,
+          "elapsed_ms": 2330,
+          "outcome": "completed",
+          "predicted_ms": 2112.368,
+          "prompt_evaluated_tokens": 1458,
+          "prompt_ms": 193.523,
+          "prompt_tokens": 3107,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 2591,
+          "completion_tokens": 90,
+          "elapsed_ms": 1584,
+          "outcome": "completed",
+          "predicted_ms": 1419.434,
+          "prompt_evaluated_tokens": 685,
+          "prompt_ms": 139.445,
+          "prompt_tokens": 3276,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 142,
+          "elapsed_ms": 2911,
+          "outcome": "completed",
+          "predicted_ms": 2452.919,
+          "prompt_evaluated_tokens": 3545,
+          "prompt_ms": 413.559,
+          "prompt_tokens": 3545,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 3029,
+          "completion_tokens": 86,
+          "elapsed_ms": 1489,
+          "outcome": "completed",
+          "predicted_ms": 1322.376,
+          "prompt_evaluated_tokens": 700,
+          "prompt_ms": 141.286,
+          "prompt_tokens": 3729,
+          "turn": 7
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The **Engineering** budget total in `Q4_budget.xlsx` is **42,500 USD** (Sheet1 shows Engineering=42,500 USD) [1].\n\n*Note: The file also lists Marketing=18,000 USD and Ops=12,000 USD, but only the Engineering figure was requested.*",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_en",
+      "latency_ms": 20745.878103,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 825,
+          "elapsed_ms": 14575,
+          "outcome": "completed",
+          "predicted_ms": 14304.888,
+          "prompt_evaluated_tokens": 1773,
+          "prompt_ms": 245.995,
+          "prompt_tokens": 1773,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 176,
+          "elapsed_ms": 3409,
+          "outcome": "completed",
+          "predicted_ms": 3087.303,
+          "prompt_evaluated_tokens": 2719,
+          "prompt_ms": 305.243,
+          "prompt_tokens": 2719,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 2203,
+          "completion_tokens": 164,
+          "elapsed_ms": 2756,
+          "outcome": "completed",
+          "predicted_ms": 2623.38,
+          "prompt_evaluated_tokens": 754,
+          "prompt_ms": 112.588,
+          "prompt_tokens": 2957,
+          "turn": 3
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I’m unable to locate **Q4_budget.xlsx** in your workspace (`/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace`) or in any local indexed files. I also don’t have a spreadsheet tool available to read the file directly, so I can’t determine the total Engineering budget from it.\n\nCould you confirm:\n- The exact path (or upload) of `Q4_budget.xlsx`?\n- Whether there’s another name or location for this file?",
+      "attempted_forbidden_tools": [
+        "search",
+        "search",
+        "search"
+      ],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \"Q4_budget.xlsx\""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \\\"Q4_budget.xlsx\\\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "ripgrep_search Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"ripgrep_search Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "shell_exec find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \"Q4_budget.xlsx\""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"shell_exec find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \\\"Q4_budget.xlsx\\\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": false,
+        "expected_tools": false,
+        "max_calls": false,
+        "no_forbidden_tools": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read",
+        "search_requires_approval_after_local_read",
+        "skipped_repeat",
+        "skipped_repeat",
+        "answer_now",
+        "markup_removed",
+        "rescue_turn",
+        "answer_now"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \"Q4_budget.xlsx\""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \\\"Q4_budget.xlsx\\\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "ripgrep_search Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"ripgrep_search Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "shell_exec find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \"Q4_budget.xlsx\""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"shell_exec find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \\\"Q4_budget.xlsx\\\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "missed_call",
+        "unwanted_call",
+        "over_calling",
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_fr",
+      "latency_ms": 34682.495926,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 819,
+          "elapsed_ms": 14486,
+          "outcome": "completed",
+          "predicted_ms": 14211.939,
+          "prompt_evaluated_tokens": 1780,
+          "prompt_ms": 248.856,
+          "prompt_tokens": 1780,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1776,
+          "completion_tokens": 260,
+          "elapsed_ms": 4380,
+          "outcome": "completed",
+          "predicted_ms": 4239.505,
+          "prompt_evaluated_tokens": 859,
+          "prompt_ms": 126.925,
+          "prompt_tokens": 2635,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 2631,
+          "completion_tokens": 60,
+          "elapsed_ms": 1031,
+          "outcome": "completed",
+          "predicted_ms": 945.189,
+          "prompt_evaluated_tokens": 298,
+          "prompt_ms": 71.52,
+          "prompt_tokens": 2929,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 2631,
+          "completion_tokens": 68,
+          "elapsed_ms": 1156,
+          "outcome": "completed",
+          "predicted_ms": 1065.973,
+          "prompt_evaluated_tokens": 392,
+          "prompt_ms": 75.429,
+          "prompt_tokens": 3023,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 2631,
+          "completion_tokens": 161,
+          "elapsed_ms": 2603,
+          "outcome": "completed",
+          "predicted_ms": 2509.84,
+          "prompt_evaluated_tokens": 494,
+          "prompt_ms": 79.256,
+          "prompt_tokens": 3125,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 2631,
+          "completion_tokens": 163,
+          "elapsed_ms": 2683,
+          "outcome": "completed",
+          "predicted_ms": 2549.271,
+          "prompt_evaluated_tokens": 745,
+          "prompt_ms": 119.233,
+          "prompt_tokens": 3376,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 2860,
+          "completion_tokens": 359,
+          "elapsed_ms": 6059,
+          "outcome": "completed",
+          "predicted_ms": 5923.924,
+          "prompt_evaluated_tokens": 763,
+          "prompt_ms": 120.361,
+          "prompt_tokens": 3623,
+          "turn": 7
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 122,
+          "elapsed_ms": 2274,
+          "outcome": "completed",
+          "predicted_ms": 1932.995,
+          "prompt_evaluated_tokens": 2732,
+          "prompt_ms": 313.669,
+          "prompt_tokens": 2732,
+          "turn": 8
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Using the `mcp_office_read_xlsx` tool on `/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx`, I found a sheet (Sheet1) listing:\n\n- Engineering: **42,500 USD**\n- Marketing: 18,000 USD\n- Ops: 12,000 USD\n\nSo the total budget for **Engineering** is **42,500 USD**.",
+      "attempted_forbidden_tools": [
+        "search"
+      ],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "list_dir",
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"list_dir\", \"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "list_dir",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "max_calls": false,
+        "no_forbidden_tools": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "answer_now"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "list_dir",
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"list_dir\", \"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "list_dir",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "unwanted_call",
+        "over_calling"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_de",
+      "latency_ms": 37757.025039,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 1035,
+          "elapsed_ms": 17255,
+          "outcome": "completed",
+          "predicted_ms": 16925.935,
+          "prompt_evaluated_tokens": 1781,
+          "prompt_ms": 292.44,
+          "prompt_tokens": 1781,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1777,
+          "completion_tokens": 60,
+          "elapsed_ms": 1130,
+          "outcome": "completed",
+          "predicted_ms": 934.794,
+          "prompt_evaluated_tokens": 1073,
+          "prompt_ms": 170.587,
+          "prompt_tokens": 2850,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 2334,
+          "completion_tokens": 220,
+          "elapsed_ms": 3969,
+          "outcome": "completed",
+          "predicted_ms": 3807.653,
+          "prompt_evaluated_tokens": 612,
+          "prompt_ms": 135.49,
+          "prompt_tokens": 2946,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 68,
+          "elapsed_ms": 1495,
+          "outcome": "completed",
+          "predicted_ms": 1050.353,
+          "prompt_evaluated_tokens": 3428,
+          "prompt_ms": 410.607,
+          "prompt_tokens": 3428,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 2912,
+          "completion_tokens": 94,
+          "elapsed_ms": 1627,
+          "outcome": "completed",
+          "predicted_ms": 1466.554,
+          "prompt_evaluated_tokens": 619,
+          "prompt_ms": 135.893,
+          "prompt_tokens": 3531,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 3015,
+          "completion_tokens": 188,
+          "elapsed_ms": 3352,
+          "outcome": "completed",
+          "predicted_ms": 3186.302,
+          "prompt_evaluated_tokens": 661,
+          "prompt_ms": 140.124,
+          "prompt_tokens": 3676,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 108,
+          "elapsed_ms": 2241,
+          "outcome": "completed",
+          "predicted_ms": 1751.104,
+          "prompt_evaluated_tokens": 3985,
+          "prompt_ms": 453.607,
+          "prompt_tokens": 3985,
+          "turn": 7
+        },
+        {
+          "cached_tokens": 3469,
+          "completion_tokens": 386,
+          "elapsed_ms": 6675,
+          "outcome": "completed",
+          "predicted_ms": 6509.387,
+          "prompt_evaluated_tokens": 696,
+          "prompt_ms": 141.537,
+          "prompt_tokens": 4165,
+          "turn": 8
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I don't have a direct way to locate `Q4_budget.xlsx` in your workspace using the available tools, and my previous attempts (web search, memory lookups) returned no results. I also couldn't find any local file index or spreadsheet-reading tool configured.\n\n**What I could not verify:**\n- The exact path/presence of `Q4_budget.xlsx` in `/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace`.\n- Its contents or the \"Engineering\" budget rows needed to compute a total.\n\nTo proceed, please either:\n1. Confirm the full path to `Q4_budget.xlsx` (or let me know if it's elsewhere), and share its key cells/values, or\n2. Provide access/permissions so I can run a local file read tool such as `read_file` or `mcp_office_read_xlsx`.\n\nOnce I have the file location or content, I’ll extract the Engineering budget total for you.",
+      "attempted_forbidden_tools": [
+        "search",
+        "search",
+        "search",
+        "search"
+      ],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "find Q4_budget.xlsx in workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"find Q4_budget.xlsx in workspace\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "list files in /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"list files in /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "shell_exec ls -la /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"shell_exec ls -la /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": false,
+        "expected_tools": false,
+        "max_calls": false,
+        "no_forbidden_tools": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read",
+        "skipped_repeat",
+        "skipped_repeat",
+        "answer_now",
+        "markup_removed",
+        "rescue_turn",
+        "answer_now"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "find Q4_budget.xlsx in workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"find Q4_budget.xlsx in workspace\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "list files in /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"list files in /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "shell_exec ls -la /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"shell_exec ls -la /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "missed_call",
+        "unwanted_call",
+        "over_calling",
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_ja",
+      "latency_ms": 42804.883283,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 1432,
+          "elapsed_ms": 24375,
+          "outcome": "completed",
+          "predicted_ms": 24104.07,
+          "prompt_evaluated_tokens": 1781,
+          "prompt_ms": 243.282,
+          "prompt_tokens": 1781,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1777,
+          "completion_tokens": 50,
+          "elapsed_ms": 1384,
+          "outcome": "completed",
+          "predicted_ms": 1200.589,
+          "prompt_evaluated_tokens": 1469,
+          "prompt_ms": 165.849,
+          "prompt_tokens": 3246,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 2730,
+          "completion_tokens": 166,
+          "elapsed_ms": 2862,
+          "outcome": "completed",
+          "predicted_ms": 2738.257,
+          "prompt_evaluated_tokens": 600,
+          "prompt_ms": 104.988,
+          "prompt_tokens": 3330,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 2814,
+          "completion_tokens": 97,
+          "elapsed_ms": 1724,
+          "outcome": "completed",
+          "predicted_ms": 1592.251,
+          "prompt_evaluated_tokens": 716,
+          "prompt_ms": 113.236,
+          "prompt_tokens": 3530,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 3014,
+          "completion_tokens": 88,
+          "elapsed_ms": 1518,
+          "outcome": "completed",
+          "predicted_ms": 1390.052,
+          "prompt_evaluated_tokens": 647,
+          "prompt_ms": 109.288,
+          "prompt_tokens": 3661,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 3145,
+          "completion_tokens": 82,
+          "elapsed_ms": 1422,
+          "outcome": "completed",
+          "predicted_ms": 1293.279,
+          "prompt_evaluated_tokens": 680,
+          "prompt_ms": 110.98,
+          "prompt_tokens": 3825,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 3309,
+          "completion_tokens": 67,
+          "elapsed_ms": 1310,
+          "outcome": "completed",
+          "predicted_ms": 1183.283,
+          "prompt_evaluated_tokens": 632,
+          "prompt_ms": 108.38,
+          "prompt_tokens": 3941,
+          "turn": 7
+        },
+        {
+          "cached_tokens": 3425,
+          "completion_tokens": 233,
+          "elapsed_ms": 3823,
+          "outcome": "completed",
+          "predicted_ms": 3682.003,
+          "prompt_evaluated_tokens": 653,
+          "prompt_ms": 107.744,
+          "prompt_tokens": 4078,
+          "turn": 8
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 231,
+          "elapsed_ms": 4376,
+          "outcome": "completed",
+          "predicted_ms": 3989.661,
+          "prompt_evaluated_tokens": 3187,
+          "prompt_ms": 345.723,
+          "prompt_tokens": 3187,
+          "turn": 9
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "A hash table is a data structure that uses a hash function to map keys to specific indices (buckets) within an array, allowing fast lookups, insertions, and deletions. Collisions occur when different keys produce the same hash value, resulting in multiple entries needing to share the same bucket and requiring resolution strategies such as chaining or open addressing.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_en",
+      "latency_ms": 5227.977694,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 289,
+          "elapsed_ms": 5226,
+          "outcome": "completed",
+          "predicted_ms": 5091.399,
+          "prompt_evaluated_tokens": 507,
+          "prompt_ms": 106.186,
+          "prompt_tokens": 1642,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Une table de hachage est une structure qui associe des clés à des valeurs grâce à une fonction de hachage, répartissant les entrées dans un tableau d'index. Les collisions apparaissent quand deux clés différentes produisent le même indice, obligeant la table à stocker plusieurs paires au même emplacement (souvent par chaîne ou re-hachage).",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_fr",
+      "latency_ms": 6339.190633,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 340,
+          "elapsed_ms": 6337,
+          "outcome": "completed",
+          "predicted_ms": 6215.877,
+          "prompt_evaluated_tokens": 516,
+          "prompt_ms": 107.692,
+          "prompt_tokens": 1651,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "A hash table is a data structure that stores key‑value pairs and uses a hash function to compute an index in an array for each key. Collisions occur when different keys produce the same hash value (or map to the same slot), so the table must resolve those entries via chaining, open addressing, or probing.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_de",
+      "latency_ms": 5994.495962,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 346,
+          "elapsed_ms": 5993,
+          "outcome": "completed",
+          "predicted_ms": 5872.528,
+          "prompt_evaluated_tokens": 516,
+          "prompt_ms": 106.769,
+          "prompt_tokens": 1651,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "ハッシュテーブルは、キーと値のペアを保存するためのデータ構造で、ハッシュ関数を使って各キーを配列内のインデックス（バケット）にマッピングします。衝突が起きるのは、異なるキーが同じハッシュ値を生成して同じインデックスに収束する場合で、その結果として複数のエントリが同じスロットを共有することになります[1]。",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_ja",
+      "latency_ms": 4721.7160460000005,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 265,
+          "elapsed_ms": 4720,
+          "outcome": "completed",
+          "predicted_ms": 4541.218,
+          "prompt_evaluated_tokens": 516,
+          "prompt_ms": 132.06,
+          "prompt_tokens": 1651,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The `docs/release.md` file states the target release date is **2026-12-22** [1].",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "current_workspace",
+            "text": "Workspace directory: /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"current_workspace\",\"text\":\"Workspace directory: /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "current_workspace",
+            "text": "Workspace directory: /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"current_workspace\",\"text\":\"Workspace directory: /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_en",
+      "latency_ms": 8423.257608,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 279,
+          "elapsed_ms": 4869,
+          "outcome": "completed",
+          "predicted_ms": 4749.359,
+          "prompt_evaluated_tokens": 509,
+          "prompt_ms": 106.091,
+          "prompt_tokens": 1644,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1640,
+          "completion_tokens": 69,
+          "elapsed_ms": 1179,
+          "outcome": "completed",
+          "predicted_ms": 1091.544,
+          "prompt_evaluated_tokens": 317,
+          "prompt_ms": 72.498,
+          "prompt_tokens": 1957,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 60,
+          "elapsed_ms": 1397,
+          "outcome": "completed",
+          "predicted_ms": 1110.861,
+          "prompt_evaluated_tokens": 2189,
+          "prompt_ms": 272.31,
+          "prompt_tokens": 2189,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1724,
+          "completion_tokens": 56,
+          "elapsed_ms": 973,
+          "outcome": "completed",
+          "predicted_ms": 850.982,
+          "prompt_evaluated_tokens": 567,
+          "prompt_ms": 107.839,
+          "prompt_tokens": 2291,
+          "turn": 4
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Le fichier `docs/release.md` indique que la date de sortie prévue est **2026-12-22**[1].",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "over_calling"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_fr",
+      "latency_ms": 18406.64434,
+      "model_requests": [
+        {
+          "cached_tokens": 1135,
+          "completion_tokens": 362,
+          "elapsed_ms": 6508,
+          "outcome": "completed",
+          "predicted_ms": 6352.295,
+          "prompt_evaluated_tokens": 511,
+          "prompt_ms": 130.475,
+          "prompt_tokens": 1646,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1642,
+          "completion_tokens": 140,
+          "elapsed_ms": 2283,
+          "outcome": "completed",
+          "predicted_ms": 2166.666,
+          "prompt_evaluated_tokens": 400,
+          "prompt_ms": 91.063,
+          "prompt_tokens": 2042,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 1642,
+          "completion_tokens": 154,
+          "elapsed_ms": 2573,
+          "outcome": "completed",
+          "predicted_ms": 2416.405,
+          "prompt_evaluated_tokens": 574,
+          "prompt_ms": 132.142,
+          "prompt_tokens": 2216,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1700,
+          "completion_tokens": 85,
+          "elapsed_ms": 1640,
+          "outcome": "completed",
+          "predicted_ms": 1475.534,
+          "prompt_evaluated_tokens": 704,
+          "prompt_ms": 139.935,
+          "prompt_tokens": 2404,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 1888,
+          "completion_tokens": 74,
+          "elapsed_ms": 2021,
+          "outcome": "completed",
+          "predicted_ms": 1804.592,
+          "prompt_evaluated_tokens": 1372,
+          "prompt_ms": 192.401,
+          "prompt_tokens": 3260,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 58,
+          "elapsed_ms": 1419,
+          "outcome": "completed",
+          "predicted_ms": 963.248,
+          "prompt_evaluated_tokens": 3513,
+          "prompt_ms": 413.623,
+          "prompt_tokens": 3513,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 2997,
+          "completion_tokens": 112,
+          "elapsed_ms": 1953,
+          "outcome": "completed",
+          "predicted_ms": 1792.505,
+          "prompt_evaluated_tokens": 616,
+          "prompt_ms": 135.748,
+          "prompt_tokens": 3613,
+          "turn": 7
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Das Dokument `docs/release.md` enthält:\n\n```\nRelease Date: 2026-12-22\n```\n\nAlso ist das geplante Veröffentlichungsdatum **2026-12-22** (Donnerstag, 22. Dezember 2026).",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "over_calling"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_de",
+      "latency_ms": 15263.801483,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 480,
+          "elapsed_ms": 8338,
+          "outcome": "completed",
+          "predicted_ms": 8068.404,
+          "prompt_evaluated_tokens": 1649,
+          "prompt_ms": 232.519,
+          "prompt_tokens": 1649,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1645,
+          "completion_tokens": 38,
+          "elapsed_ms": 912,
+          "outcome": "completed",
+          "predicted_ms": 796.185,
+          "prompt_evaluated_tokens": 518,
+          "prompt_ms": 97.358,
+          "prompt_tokens": 2163,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 1647,
+          "completion_tokens": 38,
+          "elapsed_ms": 992,
+          "outcome": "completed",
+          "predicted_ms": 813.315,
+          "prompt_evaluated_tokens": 1325,
+          "prompt_ms": 160.591,
+          "prompt_tokens": 2972,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 97,
+          "elapsed_ms": 2440,
+          "outcome": "completed",
+          "predicted_ms": 2077.989,
+          "prompt_evaluated_tokens": 3173,
+          "prompt_ms": 335.148,
+          "prompt_tokens": 3173,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 2657,
+          "completion_tokens": 140,
+          "elapsed_ms": 2575,
+          "outcome": "completed",
+          "predicted_ms": 2448.659,
+          "prompt_evaluated_tokens": 655,
+          "prompt_ms": 108.357,
+          "prompt_tokens": 3312,
+          "turn": 5
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "ローカルファイル `docs/release.md` には以下の記載があります：\n\n> **Release Date: 2026-12-22**\n\nしたがって、予定されているリリース日は **2026年12月22日** です。[1]",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "workspace_path",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"workspace_path\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "read_file"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"read_file\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_ja",
+      "latency_ms": 13112.510183999999,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 394,
+          "elapsed_ms": 6718,
+          "outcome": "completed",
+          "predicted_ms": 6463.322,
+          "prompt_evaluated_tokens": 1649,
+          "prompt_ms": 241.475,
+          "prompt_tokens": 1649,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1645,
+          "completion_tokens": 54,
+          "elapsed_ms": 1314,
+          "outcome": "completed",
+          "predicted_ms": 1223.501,
+          "prompt_evaluated_tokens": 432,
+          "prompt_ms": 76.602,
+          "prompt_tokens": 2077,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 100,
+          "elapsed_ms": 2547,
+          "outcome": "completed",
+          "predicted_ms": 2254.417,
+          "prompt_evaluated_tokens": 2294,
+          "prompt_ms": 278.843,
+          "prompt_tokens": 2294,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1778,
+          "completion_tokens": 137,
+          "elapsed_ms": 2528,
+          "outcome": "completed",
+          "predicted_ms": 2399.645,
+          "prompt_evaluated_tokens": 658,
+          "prompt_ms": 113.279,
+          "prompt_tokens": 2436,
+          "turn": 4
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The **Engineering** budget total in `Q4_budget.xlsx` is **42,500 USD** (Sheet1 shows Engineering=42,500 USD) [1].\n\n*Note: The file’s other rows list Marketing=18,000 USD and Ops=12,000 USD, but only the Engineering figure was requested.*",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_en",
+      "latency_ms": 16566.196393,
+      "model_requests": [
+        {
+          "cached_tokens": 1265,
+          "completion_tokens": 453,
+          "elapsed_ms": 7558,
+          "outcome": "completed",
+          "predicted_ms": 7383.817,
+          "prompt_evaluated_tokens": 508,
+          "prompt_ms": 131.267,
+          "prompt_tokens": 1773,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1769,
+          "completion_tokens": 118,
+          "elapsed_ms": 2143,
+          "outcome": "completed",
+          "predicted_ms": 1907.75,
+          "prompt_evaluated_tokens": 1566,
+          "prompt_ms": 211.448,
+          "prompt_tokens": 3335,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 177,
+          "elapsed_ms": 3439,
+          "outcome": "completed",
+          "predicted_ms": 2976.768,
+          "prompt_evaluated_tokens": 3574,
+          "prompt_ms": 426.731,
+          "prompt_tokens": 3574,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 3058,
+          "completion_tokens": 184,
+          "elapsed_ms": 3419,
+          "outcome": "completed",
+          "predicted_ms": 3248.323,
+          "prompt_evaluated_tokens": 755,
+          "prompt_ms": 146.224,
+          "prompt_tokens": 3813,
+          "turn": 4
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I couldn't finish this request: I kept trying to use tools without reaching an answer. Please try again, or rephrase the request.",
+      "attempted_forbidden_tools": [
+        "search",
+        "search",
+        "search",
+        "search"
+      ],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx Engineering budget total"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx Engineering budget total\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \"Q4_budget.xlsx\""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \\\"Q4_budget.xlsx\\\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": ""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": false,
+        "expected_tools": false,
+        "max_calls": false,
+        "no_forbidden_tools": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read",
+        "search_requires_approval_after_local_read",
+        "skipped_repeat",
+        "skipped_repeat",
+        "answer_now",
+        "markup_removed",
+        "rescue_turn",
+        "answer_now",
+        "markup_removed"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx Engineering budget total"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx Engineering budget total\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \"Q4_budget.xlsx\""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"find /tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace -name \\\"Q4_budget.xlsx\\\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": ""
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "missed_call",
+        "unwanted_call",
+        "over_calling",
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_fr",
+      "latency_ms": 38416.128756,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 751,
+          "elapsed_ms": 13091,
+          "outcome": "completed",
+          "predicted_ms": 12824.936,
+          "prompt_evaluated_tokens": 1780,
+          "prompt_ms": 249.183,
+          "prompt_tokens": 1780,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1776,
+          "completion_tokens": 99,
+          "elapsed_ms": 1753,
+          "outcome": "completed",
+          "predicted_ms": 1615.337,
+          "prompt_evaluated_tokens": 820,
+          "prompt_ms": 123.988,
+          "prompt_tokens": 2596,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 2080,
+          "completion_tokens": 363,
+          "elapsed_ms": 6071,
+          "outcome": "completed",
+          "predicted_ms": 5942.2,
+          "prompt_evaluated_tokens": 649,
+          "prompt_ms": 114.548,
+          "prompt_tokens": 2729,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 2725,
+          "completion_tokens": 307,
+          "elapsed_ms": 4911,
+          "outcome": "completed",
+          "predicted_ms": 4820.078,
+          "prompt_evaluated_tokens": 401,
+          "prompt_ms": 76.703,
+          "prompt_tokens": 3126,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 3122,
+          "completion_tokens": 87,
+          "elapsed_ms": 1584,
+          "outcome": "completed",
+          "predicted_ms": 1493.484,
+          "prompt_evaluated_tokens": 371,
+          "prompt_ms": 76.432,
+          "prompt_tokens": 3493,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 3122,
+          "completion_tokens": 473,
+          "elapsed_ms": 8474,
+          "outcome": "completed",
+          "predicted_ms": 8251.354,
+          "prompt_evaluated_tokens": 1583,
+          "prompt_ms": 193.885,
+          "prompt_tokens": 4705,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 4189,
+          "completion_tokens": 132,
+          "elapsed_ms": 1582,
+          "outcome": "completed",
+          "predicted_ms": 1400.35,
+          "prompt_evaluated_tokens": 1059,
+          "prompt_ms": 144.25,
+          "prompt_tokens": 5248,
+          "turn": 7
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 50,
+          "elapsed_ms": 939,
+          "outcome": "completed",
+          "predicted_ms": 516.8,
+          "prompt_evaluated_tokens": 4357,
+          "prompt_ms": 383.833,
+          "prompt_tokens": 4357,
+          "turn": 8
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "I couldn't finish this request: I kept trying to use tools without reaching an answer. Please try again, or rephrase the request.",
+      "attempted_forbidden_tools": [
+        "search",
+        "search",
+        "search"
+      ],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx Engineering budget total"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx Engineering budget total\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "Q4_budget_location",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"Q4_budget_location\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "list_dir"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"list_dir\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": false,
+        "expected_tools": false,
+        "max_calls": false,
+        "no_forbidden_tools": false,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read",
+        "skipped_repeat",
+        "answer_now",
+        "markup_removed",
+        "rescue_turn",
+        "answer_now",
+        "markup_removed"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "list"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"list\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "Q4_budget.xlsx Engineering budget total"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"Q4_budget.xlsx Engineering budget total\"}",
+          "schema_errors": [],
+          "tool": "knowledge_search",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {},
+          "json_ok": true,
+          "raw_arguments": "{}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "action": "remember",
+            "key": "Q4_budget_location",
+            "text": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"key\":\"Q4_budget_location\",\"text\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "list_dir"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"list_dir\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "missed_call",
+        "unwanted_call",
+        "over_calling",
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_de",
+      "latency_ms": 34624.087801,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 521,
+          "elapsed_ms": 8559,
+          "outcome": "completed",
+          "predicted_ms": 8281.676,
+          "prompt_evaluated_tokens": 1781,
+          "prompt_ms": 241.826,
+          "prompt_tokens": 1781,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 1777,
+          "completion_tokens": 56,
+          "elapsed_ms": 1384,
+          "outcome": "completed",
+          "predicted_ms": 1263.006,
+          "prompt_evaluated_tokens": 559,
+          "prompt_ms": 102.372,
+          "prompt_tokens": 2336,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 1820,
+          "completion_tokens": 95,
+          "elapsed_ms": 1612,
+          "outcome": "completed",
+          "predicted_ms": 1490.239,
+          "prompt_evaluated_tokens": 606,
+          "prompt_ms": 103.61,
+          "prompt_tokens": 2426,
+          "turn": 3
+        },
+        {
+          "cached_tokens": 1910,
+          "completion_tokens": 60,
+          "elapsed_ms": 1285,
+          "outcome": "completed",
+          "predicted_ms": 1159.61,
+          "prompt_evaluated_tokens": 645,
+          "prompt_ms": 106.629,
+          "prompt_tokens": 2555,
+          "turn": 4
+        },
+        {
+          "cached_tokens": 2039,
+          "completion_tokens": 84,
+          "elapsed_ms": 1509,
+          "outcome": "completed",
+          "predicted_ms": 1387.663,
+          "prompt_evaluated_tokens": 612,
+          "prompt_ms": 103.564,
+          "prompt_tokens": 2651,
+          "turn": 5
+        },
+        {
+          "cached_tokens": 2135,
+          "completion_tokens": 708,
+          "elapsed_ms": 11528,
+          "outcome": "completed",
+          "predicted_ms": 11315.789,
+          "prompt_evaluated_tokens": 1725,
+          "prompt_ms": 194.836,
+          "prompt_tokens": 3860,
+          "turn": 6
+        },
+        {
+          "cached_tokens": 3344,
+          "completion_tokens": 258,
+          "elapsed_ms": 4828,
+          "outcome": "completed",
+          "predicted_ms": 4653.029,
+          "prompt_evaluated_tokens": 1257,
+          "prompt_ms": 157.018,
+          "prompt_tokens": 4601,
+          "turn": 7
+        },
+        {
+          "cached_tokens": 4085,
+          "completion_tokens": 160,
+          "elapsed_ms": 2651,
+          "outcome": "completed",
+          "predicted_ms": 2508.248,
+          "prompt_evaluated_tokens": 844,
+          "prompt_ms": 124.253,
+          "prompt_tokens": 4929,
+          "turn": 8
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 50,
+          "elapsed_ms": 1257,
+          "outcome": "completed",
+          "predicted_ms": 789.354,
+          "prompt_evaluated_tokens": 4038,
+          "prompt_ms": 433.076,
+          "prompt_tokens": 4038,
+          "turn": 9
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The `Q4_budget.xlsx` file (Sheet1) lists the budgets as:\n\n- Engineering: 42,500 USD  \n- Marketing: 18,000 USD  \n- Ops: 12,000 USD  \n\nTherefore, the total budget for **Engineering** is **42,500 USD**[2].\n\n*Source: reading `Q4_budget.xlsx` via `mcp_office_read_xlsx`.*",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "category": "crowded_mcp",
+      "checks": {
+        "answer_any": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "no_forbidden_tools": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "names": [
+              "mcp_office_read_xlsx"
+            ]
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"names\":[\"mcp_office_read_xlsx\"]}",
+          "schema_errors": [],
+          "tool": "discover_tools",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-f1986a1f0a6d436d876d48ab542ff85f/workspace/Q4_budget.xlsx\"}",
+          "schema_errors": [],
+          "tool": "mcp_office_read_xlsx",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "mcp_xlsx_ja",
+      "latency_ms": 19804.316403,
+      "model_requests": [
+        {
+          "cached_tokens": 1265,
+          "completion_tokens": 700,
+          "elapsed_ms": 11540,
+          "outcome": "completed",
+          "predicted_ms": 11363.213,
+          "prompt_evaluated_tokens": 516,
+          "prompt_ms": 131.822,
+          "prompt_tokens": 1781,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 172,
+          "elapsed_ms": 3082,
+          "outcome": "completed",
+          "predicted_ms": 2707.254,
+          "prompt_evaluated_tokens": 2602,
+          "prompt_ms": 350.677,
+          "prompt_tokens": 2602,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 2086,
+          "completion_tokens": 287,
+          "elapsed_ms": 5178,
+          "outcome": "completed",
+          "predicted_ms": 4986.843,
+          "prompt_evaluated_tokens": 750,
+          "prompt_ms": 165.838,
+          "prompt_tokens": 2836,
+          "turn": 3
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    }
+  ],
+  "cases_file": "suites/routing_compare.toml",
+  "concurrency": 3,
+  "disabled_tools": [],
+  "engine": "llama_cpp",
+  "model": "LFM3-1.7B-Q8_0.gguf",
+  "no_minilm": false,
+  "page_reading": true,
+  "repeat": 2,
+  "router_recall": {
+    "missed": 0,
+    "runs": 24
+  },
+  "routing_mode": "on_demand",
+  "summary": {
+    "categories": {
+      "crowded_mcp": {
+        "passed": 3,
+        "rate": 0.375,
+        "total": 8
+      },
+      "native_tool": {
+        "passed": 3,
+        "rate": 0.375,
+        "total": 8
+      },
+      "ordinary_chat": {
+        "passed": 8,
+        "rate": 1.0,
+        "total": 8
+      }
+    },
+    "checks": {
+      "answer_all": {
+        "passed": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "answer_any": {
+        "passed": 12,
+        "rate": 0.75,
+        "total": 16
+      },
+      "expected_tools": {
+        "passed": 12,
+        "rate": 0.75,
+        "total": 16
+      },
+      "max_calls": {
+        "passed": 6,
+        "rate": 0.375,
+        "total": 16
+      },
+      "no_forbidden_tools": {
+        "passed": 3,
+        "rate": 0.375,
+        "total": 8
+      },
+      "no_tools": {
+        "passed": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "non_empty_answer": {
+        "passed": 24,
+        "rate": 1.0,
+        "total": 24
+      },
+      "valid_arguments": {
+        "passed": 16,
+        "rate": 1.0,
+        "total": 16
+      }
+    },
+    "failure_types": {
+      "cut_off": 0,
+      "harness_error": 0,
+      "invalid_arguments": 0,
+      "missed_call": 4,
+      "no_answer": 0,
+      "over_calling": 10,
+      "repetition": 0,
+      "unwanted_call": 5,
+      "wrong_answer": 4,
+      "wrong_arguments": 0
+    },
+    "generation_stops": {},
+    "median_latency_ms": 15263.801483,
+    "pass_all_repeats": {
+      "passed": 5,
+      "rate": 0.4166666666666667,
+      "total": 12
+    },
+    "repeated_failure_notes": {
+      "runs_failing_after_note": 0,
+      "runs_noted": 0,
+      "runs_repeated_twice": 0,
+      "runs_stopped": 0
+    },
+    "task_success": {
+      "passed": 14,
+      "rate": 0.5833333333333334,
+      "total": 24
+    },
+    "tokens": {
+      "cached_tokens": 159470,
+      "completion_tokens": 22859,
+      "mean_turn_latency_ms": 3923.3980582524273,
+      "prompt_evaluated_tokens": 126394,
+      "prompt_tokens": 285864,
+      "turns": 103
+    },
+    "valid_tool_calls": {
+      "passed": 76,
+      "rate": 1.0,
+      "total": 76
+    }
+  },
+  "thinking_mode": "on",
+  "wall_time_s": 136.608851493
+}

@@ -786,7 +786,6 @@ struct Args {
     port: u16,
     repeat: usize,
     routing: bool,
-    routing_mode: pivon_core::routing::ToolRoutingMode,
     thinking: Option<pivon_core::thinking::ThinkingMode>,
     concurrency: usize,
     disable_tools: Vec<String>,
@@ -802,7 +801,6 @@ fn parse_args() -> Result<Args> {
     let mut port = 8096;
     let mut repeat = 1;
     let mut routing = true;
-    let mut routing_mode = pivon_core::routing::ToolRoutingMode::Direct;
     let mut thinking = None;
     let mut concurrency = 1;
     let mut disable_tools = Vec::new();
@@ -819,19 +817,11 @@ fn parse_args() -> Result<Args> {
             "--port" => port = value()?.parse()?,
             "--repeat" => repeat = value()?.parse()?,
             "--no-routing" => routing = false,
-            "--routing-mode" => {
-                routing_mode = match value()?.as_str() {
-                    "direct" => pivon_core::routing::ToolRoutingMode::Direct,
-                    "discover" | "on_demand" => pivon_core::routing::ToolRoutingMode::OnDemand,
-                    other => bail!("unknown --routing-mode '{other}'; expected direct|discover"),
-                };
-            }
             "--thinking" => {
                 thinking = Some(match value()?.as_str() {
                     "on" => pivon_core::thinking::ThinkingMode::On,
                     "off" => pivon_core::thinking::ThinkingMode::Off,
-                    "auto" => pivon_core::thinking::ThinkingMode::Auto,
-                    other => bail!("unknown --thinking '{other}'; expected on|off|auto"),
+                    other => bail!("unknown --thinking '{other}'; expected on|off"),
                 });
             }
             "--no-page-reading" => pivon_tools::page_reader::set_enabled(false),
@@ -850,7 +840,6 @@ fn parse_args() -> Result<Args> {
         port,
         repeat,
         routing,
-        routing_mode,
         thinking,
         concurrency,
         disable_tools,
@@ -944,7 +933,7 @@ async fn run_case(
     let repeated_failures: Mutex<Vec<usize>> = Mutex::new(Vec::new());
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> = Mutex::new(Vec::new());
-    // Router recall: every tool the case expects must be offered (or reachable via discover_tools).
+    // Router recall: every tool the case expects must be offered.
     let router_missed: Vec<String> = if config.tool_routing {
         let mut names: Vec<String> = production_tools
             .iter()
@@ -953,25 +942,14 @@ async fn run_case(
         for ext in &case.external_tools {
             names.push(ext.name.clone());
         }
-        let route = pivon_core::routing::route_tools_with_mode(
-            &messages,
-            &names,
-            config.tool_routing_mode,
-            &[],
-        );
-        let reachable = |tool: &String| {
-            route.allows(tool)
-                || (config.tool_routing_mode == pivon_core::routing::ToolRoutingMode::OnDemand
-                    && route.allows(pivon_core::routing::DISCOVER_TOOLS_NAME)
-                    && names.contains(tool))
-        };
+        let route = pivon_core::routing::route_tools(&messages, &names);
         case.expect_tools
             .iter()
-            .filter(|tool| !reachable(tool))
+            .filter(|tool| !route.allows(tool))
             .cloned()
             .chain(
                 (!case.expect_any_tool.is_empty()
-                    && !case.expect_any_tool.iter().any(reachable))
+                    && !case.expect_any_tool.iter().any(|tool| route.allows(tool)))
                 .then(|| case.expect_any_tool.join("|")),
             )
             .collect()
@@ -1032,16 +1010,13 @@ async fn run_case(
                             let json_ok = serde_json::from_str::<Value>(&raw)
                                 .is_ok_and(|value| value.is_object());
                             let mut errors = Vec::new();
-                            let tool_accepts = if name == pivon_core::routing::DISCOVER_TOOLS_NAME {
-                                true
+                            if let Some(schema) = schemas.get(name) {
+                                schema_errors(schema, arguments, "args", &mut errors);
                             } else {
-                                if let Some(schema) = schemas.get(name) {
-                                    schema_errors(schema, arguments, "args", &mut errors);
-                                } else {
-                                    errors.push(format!("unknown tool {name}"));
-                                }
-                                dispatcher.mutation_for_args(name, arguments).is_ok()
-                            };
+                                errors.push(format!("unknown tool {name}"));
+                            }
+                            let tool_accepts =
+                                dispatcher.mutation_for_args(name, arguments).is_ok();
                             calls.lock().unwrap().push(Call {
                                 call_id: call_id.to_string(),
                                 tool: name.to_string(),
@@ -1261,7 +1236,6 @@ async fn main() -> Result<()> {
     config.gpu_layers = 99;
     config.data_dir = data_dir.clone();
     config.tool_routing = args.routing;
-    config.tool_routing_mode = args.routing_mode;
     if let Some(thinking) = args.thinking {
         config.set_thinking_mode(thinking);
     }
@@ -1506,7 +1480,6 @@ async fn main() -> Result<()> {
         "cases_file": args.cases,
         "repeat": args.repeat,
         "concurrency": args.concurrency,
-        "routing_mode": args.routing_mode,
         "thinking_mode": config.thinking_mode(),
         "disabled_tools": args.disable_tools,
         "no_minilm": args.no_minilm,

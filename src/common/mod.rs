@@ -43,7 +43,6 @@ pub fn build_disposable_config(
     cfg.usage_journal_enabled = false;
     cfg.conversation_memory_learning_enabled = false;
     cfg.disable_thinking = false;
-    cfg.thinking_auto = false;
     let home_minilm = dirs::data_local_dir()
         .map(|d| d.join("pivon/models/paraphrase-multilingual-MiniLM-L12-v2"));
     if let Some(dir) = home_minilm.filter(|d| d.exists()) {

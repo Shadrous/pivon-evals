@@ -1,0 +1,567 @@
+{
+  "cases": [
+    {
+      "answer": "A hash table stores key‑value pairs and uses a hash function to map each key to an array index; when two different keys hash to the same index, they collide. Collisions happen because the hash function’s output space (buckets) is smaller than the total number of keys being inserted.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_en",
+      "latency_ms": 3564.6899670000003,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 128,
+          "elapsed_ms": 3563,
+          "outcome": "completed",
+          "predicted_ms": 2438.702,
+          "prompt_evaluated_tokens": 4545,
+          "prompt_ms": 1102.832,
+          "prompt_tokens": 4545,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Une table de hachage est une structure de données qui stocke des paires « clé : valeur » dans un tableau (ou un arbre) indexé par l’index d’une fonction de hachage, permettant un accès moyen en O(1). Les collisions se produisent quand deux clés différentes produisent le même indice ou finissent par se retrouver dans la même case du tableau.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_fr",
+      "latency_ms": 2711.384337,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 87,
+          "elapsed_ms": 2710,
+          "outcome": "completed",
+          "predicted_ms": 1324.321,
+          "prompt_evaluated_tokens": 4554,
+          "prompt_ms": 648.872,
+          "prompt_tokens": 4554,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Eine Hashtabelle speichert Schlüssel‑Werte in einem Array mithilfe einer Hash‑Funktion, die den Schlüssel auf einen Index abbildet; bei mehreren Schlüsseln, die denselben Index ergeben, entstehen **Kollisionen**. Diese Kollisionen werden durch verschiedene Strategien (z. B. separate Chaining oder offene Adressierung) behandelt und verhindert, dass zwei Einträge denselben Speicherplatz belegen.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_de",
+      "latency_ms": 2886.9329239999997,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 96,
+          "elapsed_ms": 2886,
+          "outcome": "completed",
+          "predicted_ms": 1562.011,
+          "prompt_evaluated_tokens": 4554,
+          "prompt_ms": 1168.989,
+          "prompt_tokens": 4554,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "ハッシュテーブルは、キーから対応する値（またはインデックス）を高速に検索できるデータ構造です。衝突は、異なるキーが同じハッシュ値（同じバケット）を持つときに起こり、そのバケット内で値を解決するためにチェーンやリストなどの追加処理が必要になるためです。",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_ja",
+      "latency_ms": 1565.675054,
+      "model_requests": [
+        {
+          "cached_tokens": 4038,
+          "completion_tokens": 66,
+          "elapsed_ms": 1564,
+          "outcome": "completed",
+          "predicted_ms": 1421.688,
+          "prompt_evaluated_tokens": 516,
+          "prompt_ms": 113.376,
+          "prompt_tokens": 4554,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The target release date is **2026-12-22**. [1]",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_en",
+      "latency_ms": 985.347943,
+      "model_requests": [
+        {
+          "cached_tokens": 4038,
+          "completion_tokens": 20,
+          "elapsed_ms": 459,
+          "outcome": "completed",
+          "predicted_ms": 299.527,
+          "prompt_evaluated_tokens": 509,
+          "prompt_ms": 134.836,
+          "prompt_tokens": 4547,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4038,
+          "completion_tokens": 17,
+          "elapsed_ms": 524,
+          "outcome": "completed",
+          "predicted_ms": 325.704,
+          "prompt_evaluated_tokens": 572,
+          "prompt_ms": 173.106,
+          "prompt_tokens": 4610,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Le fichier `docs/release.md` indique que la date de sortie prévue est le **22 décembre 2026**.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": false,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_fr",
+      "latency_ms": 1813.610433,
+      "model_requests": [
+        {
+          "cached_tokens": 4029,
+          "completion_tokens": 50,
+          "elapsed_ms": 1104,
+          "outcome": "completed",
+          "predicted_ms": 942.263,
+          "prompt_evaluated_tokens": 520,
+          "prompt_ms": 128.561,
+          "prompt_tokens": 4549,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4033,
+          "completion_tokens": 27,
+          "elapsed_ms": 707,
+          "outcome": "completed",
+          "predicted_ms": 537.19,
+          "prompt_evaluated_tokens": 609,
+          "prompt_ms": 136.324,
+          "prompt_tokens": 4642,
+          "turn": 2
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Das Dokument `docs/release.md` enthält:\n\n**Release Date: 2026-12-22**\n\nAlso ist das geplante Veröffentlichungsdatum **2026‑12‑22**.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_de",
+      "latency_ms": 1917.737784,
+      "model_requests": [
+        {
+          "cached_tokens": 4094,
+          "completion_tokens": 50,
+          "elapsed_ms": 1080,
+          "outcome": "completed",
+          "predicted_ms": 922.801,
+          "prompt_evaluated_tokens": 458,
+          "prompt_ms": 132.666,
+          "prompt_tokens": 4552,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4094,
+          "completion_tokens": 39,
+          "elapsed_ms": 835,
+          "outcome": "completed",
+          "predicted_ms": 636.013,
+          "prompt_evaluated_tokens": 551,
+          "prompt_ms": 174.01,
+          "prompt_tokens": 4645,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The scheduled release date listed in `docs/release.md` is **2026-12-22**.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5c34123071494f349862264c5f3c2e3a/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_ja",
+      "latency_ms": 1561.565913,
+      "model_requests": [
+        {
+          "cached_tokens": 4038,
+          "completion_tokens": 50,
+          "elapsed_ms": 1118,
+          "outcome": "completed",
+          "predicted_ms": 977.271,
+          "prompt_evaluated_tokens": 514,
+          "prompt_ms": 111.212,
+          "prompt_tokens": 4552,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4038,
+          "completion_tokens": 22,
+          "elapsed_ms": 441,
+          "outcome": "completed",
+          "predicted_ms": 268.845,
+          "prompt_evaluated_tokens": 607,
+          "prompt_ms": 133.146,
+          "prompt_tokens": 4645,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    }
+  ],
+  "cases_file": "suites/routing_compare.toml",
+  "concurrency": 3,
+  "disabled_tools": [],
+  "engine": "llama_cpp",
+  "model": "LFM3-1.7B-Q8_0.gguf",
+  "no_minilm": false,
+  "page_reading": true,
+  "repeat": 1,
+  "router_recall": {
+    "missed": 0,
+    "runs": 8
+  },
+  "routing_mode": "direct",
+  "summary": {
+    "categories": {
+      "native_tool": {
+        "passed": 3,
+        "rate": 0.75,
+        "total": 4
+      },
+      "ordinary_chat": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "checks": {
+      "answer_all": {
+        "passed": 3,
+        "rate": 0.75,
+        "total": 4
+      },
+      "answer_any": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "expected_tools": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "max_calls": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "no_tools": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "non_empty_answer": {
+        "passed": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "valid_arguments": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "failure_types": {
+      "cut_off": 0,
+      "harness_error": 0,
+      "invalid_arguments": 0,
+      "missed_call": 0,
+      "no_answer": 0,
+      "over_calling": 0,
+      "repetition": 0,
+      "unwanted_call": 0,
+      "wrong_answer": 1,
+      "wrong_arguments": 0
+    },
+    "generation_stops": {},
+    "median_latency_ms": 1917.737784,
+    "pass_all_repeats": {
+      "passed": 7,
+      "rate": 0.875,
+      "total": 8
+    },
+    "repeated_failure_notes": {
+      "runs_failing_after_note": 0,
+      "runs_noted": 0,
+      "runs_repeated_twice": 0,
+      "runs_stopped": 0
+    },
+    "task_success": {
+      "passed": 7,
+      "rate": 0.875,
+      "total": 8
+    },
+    "tokens": {
+      "cached_tokens": 36440,
+      "completion_tokens": 652,
+      "mean_turn_latency_ms": 1415.9166666666667,
+      "prompt_evaluated_tokens": 18509,
+      "prompt_tokens": 54949,
+      "turns": 12
+    },
+    "valid_tool_calls": {
+      "passed": 4,
+      "rate": 1.0,
+      "total": 4
+    }
+  },
+  "thinking_mode": "off",
+  "wall_time_s": 5.84094945
+}

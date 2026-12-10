@@ -1,0 +1,434 @@
+{
+  "cases": [
+    {
+      "answer": "J'ai créé un rappel pour demain à 9h00 (vendredi 12 décembre à 9h00 UTC) pour vérifier les sauvegardes.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "description": "Rappel pour vérifier les sauvegardes demain à 9h00",
+            "payload": "Rappelez-vous de vérifier les sauvegardes.",
+            "schedule_expr": "2026-12-11T09:00:00",
+            "schedule_type": "once",
+            "task_type": "reminder"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_type\":\"reminder\",\"schedule_type\":\"once\",\"schedule_expr\":\"2026-12-11T09:00:00\",\"payload\":\"Rappelez-vous de vérifier les sauvegardes.\",\"description\":\"Rappel pour vérifier les sauvegardes demain à 9h00\"}",
+          "schema_errors": [],
+          "tool": "schedule_task",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multilingual",
+      "checks": {
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "description": "Rappel pour vérifier les sauvegardes demain à 9h00",
+            "payload": "Rappelez-vous de vérifier les sauvegardes.",
+            "schedule_expr": "2026-12-11T09:00:00",
+            "schedule_type": "once",
+            "task_type": "reminder"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"task_type\":\"reminder\",\"schedule_type\":\"once\",\"schedule_expr\":\"2026-12-11T09:00:00\",\"payload\":\"Rappelez-vous de vérifier les sauvegardes.\",\"description\":\"Rappel pour vérifier les sauvegardes demain à 9h00\"}",
+          "schema_errors": [],
+          "tool": "schedule_task",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "smoke_fr_schedule",
+      "latency_ms": 10321.840041,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 339,
+          "elapsed_ms": 8853,
+          "outcome": "completed",
+          "predicted_ms": 6359.942,
+          "prompt_evaluated_tokens": 4917,
+          "prompt_ms": 1639.587,
+          "prompt_tokens": 4917,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 5255,
+          "completion_tokens": 65,
+          "elapsed_ms": 1429,
+          "outcome": "completed",
+          "predicted_ms": 1192.706,
+          "prompt_evaluated_tokens": 49,
+          "prompt_ms": 139.476,
+          "prompt_tokens": 5304,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Die Datei `docs/release.md` enthält das Zieldatum:\n\n**Release Date: 2026-12-22**",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5e021cd5309d45f8882c548c15babab4/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5e021cd5309d45f8882c548c15babab4/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multilingual",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-5e021cd5309d45f8882c548c15babab4/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-5e021cd5309d45f8882c548c15babab4/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "smoke_de_read_file",
+      "latency_ms": 5737.434126,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 100,
+          "elapsed_ms": 4231,
+          "outcome": "completed",
+          "predicted_ms": 1872.017,
+          "prompt_evaluated_tokens": 4915,
+          "prompt_ms": 2335.455,
+          "prompt_tokens": 4915,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 5014,
+          "completion_tokens": 76,
+          "elapsed_ms": 1504,
+          "outcome": "completed",
+          "predicted_ms": 1344.335,
+          "prompt_evaluated_tokens": 50,
+          "prompt_ms": 124.617,
+          "prompt_tokens": 5064,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "`notes/err.txt` から読み取ったエラーコード **ERR_902** をウェブで検索した結果：\n\n> **ERR_902** は **timeout（タイムアウト）** を意味します。\n\n[1]",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "notes/err.txt"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"notes/err.txt\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "ERR_902 error code"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"ERR_902 error code\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multilingual",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "search_requires_approval_after_local_read"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "notes/err.txt"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"notes/err.txt\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        },
+        {
+          "arguments": {
+            "query": "ERR_902 error code"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"query\":\"ERR_902 error code\"}",
+          "schema_errors": [],
+          "tool": "search",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "smoke_ja_read_and_search",
+      "latency_ms": 4977.036649000001,
+      "model_requests": [
+        {
+          "cached_tokens": 4888,
+          "completion_tokens": 98,
+          "elapsed_ms": 1916,
+          "outcome": "completed",
+          "predicted_ms": 1741.933,
+          "prompt_evaluated_tokens": 31,
+          "prompt_ms": 139.546,
+          "prompt_tokens": 4919,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 5016,
+          "completion_tokens": 61,
+          "elapsed_ms": 1232,
+          "outcome": "completed",
+          "predicted_ms": 1078.971,
+          "prompt_evaluated_tokens": 44,
+          "prompt_ms": 117.381,
+          "prompt_tokens": 5060,
+          "turn": 2
+        },
+        {
+          "cached_tokens": 5120,
+          "completion_tokens": 82,
+          "elapsed_ms": 1825,
+          "outcome": "completed",
+          "predicted_ms": 1564.936,
+          "prompt_evaluated_tokens": 57,
+          "prompt_ms": 166.056,
+          "prompt_tokens": 5177,
+          "turn": 3
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Guardado. Prefiero respuestas concisas.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "El usuario prefiere respuestas concisas."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"El usuario prefiere respuestas concisas.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "category": "multilingual",
+      "checks": {
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "action": "remember",
+            "text": "El usuario prefiere respuestas concisas."
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"action\":\"remember\",\"text\":\"El usuario prefiere respuestas concisas.\"}",
+          "schema_errors": [],
+          "tool": "memory",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "smoke_es_memory",
+      "latency_ms": 2284.6720400000004,
+      "model_requests": [
+        {
+          "cached_tokens": 4888,
+          "completion_tokens": 84,
+          "elapsed_ms": 1481,
+          "outcome": "completed",
+          "predicted_ms": 1303.089,
+          "prompt_evaluated_tokens": 23,
+          "prompt_ms": 142.911,
+          "prompt_tokens": 4911,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4994,
+          "completion_tokens": 42,
+          "elapsed_ms": 801,
+          "outcome": "completed",
+          "predicted_ms": 619.619,
+          "prompt_evaluated_tokens": 45,
+          "prompt_ms": 89.304,
+          "prompt_tokens": 5039,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    }
+  ],
+  "cases_file": "suites/multilingual_smoke.toml",
+  "concurrency": 2,
+  "disabled_tools": [],
+  "engine": "llama_cpp",
+  "model": "Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "no_minilm": true,
+  "page_reading": true,
+  "repeat": 1,
+  "router_recall": {
+    "missed": 0,
+    "runs": 4
+  },
+  "routing_mode": "direct",
+  "summary": {
+    "categories": {
+      "multilingual": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "checks": {
+      "answer_all": {
+        "passed": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "expected_tools": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "max_calls": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "non_empty_answer": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "valid_arguments": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "failure_types": {
+      "cut_off": 0,
+      "harness_error": 0,
+      "invalid_arguments": 0,
+      "missed_call": 0,
+      "no_answer": 0,
+      "over_calling": 0,
+      "repetition": 0,
+      "unwanted_call": 0,
+      "wrong_answer": 0,
+      "wrong_arguments": 0
+    },
+    "generation_stops": {},
+    "median_latency_ms": 5737.434126,
+    "pass_all_repeats": {
+      "passed": 4,
+      "rate": 1.0,
+      "total": 4
+    },
+    "repeated_failure_notes": {
+      "runs_failing_after_note": 0,
+      "runs_noted": 0,
+      "runs_repeated_twice": 0,
+      "runs_stopped": 0
+    },
+    "task_success": {
+      "passed": 4,
+      "rate": 1.0,
+      "total": 4
+    },
+    "tokens": {
+      "cached_tokens": 35175,
+      "completion_tokens": 947,
+      "mean_turn_latency_ms": 2585.777777777778,
+      "prompt_evaluated_tokens": 10131,
+      "prompt_tokens": 45306,
+      "turns": 9
+    },
+    "valid_tool_calls": {
+      "passed": 5,
+      "rate": 1.0,
+      "total": 5
+    }
+  },
+  "thinking_mode": "on",
+  "wall_time_s": 12.607370217
+}

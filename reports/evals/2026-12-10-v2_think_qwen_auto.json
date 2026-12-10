@@ -1,0 +1,577 @@
+{
+  "cases": [
+    {
+      "answer": "A hash table is a data structure that stores key-value pairs by using a hash function to compute an index for direct data access. Collisions occur when two different keys produce the same hash index, causing multiple entries to map to the same location in the table.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_en",
+      "latency_ms": 5776.84131,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 91,
+          "elapsed_ms": 5738,
+          "outcome": "completed",
+          "predicted_ms": 1953.604,
+          "prompt_evaluated_tokens": 4913,
+          "prompt_ms": 2891.412,
+          "prompt_tokens": 4913,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Une table de hachage est une structure de données qui stocke des paires clé-valeur en utilisant une fonction de hachage pour déterminer l'index de stockage dans un tableau, permettant des accès en temps constant O(1). Les collisions se produisent lorsque deux clés différentes produisent le même index après hachage, ce qui est inévitable car le nombre de clés possibles est infini tandis que la taille de la table de hachage est finie.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_fr",
+      "latency_ms": 9024.726166,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 236,
+          "elapsed_ms": 9023,
+          "outcome": "completed",
+          "predicted_ms": 5541.599,
+          "prompt_evaluated_tokens": 4921,
+          "prompt_ms": 3456.755,
+          "prompt_tokens": 4921,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Eine Hashtabelle ist ein Datenstruktur, die Elemente mit Hilfe einer Hash-Funktion direkt an einem bestimmten Speicherplatz lagert, um schnellen Zugriff zu ermöglichen. Kollisionen entstehen, wenn zwei verschiedene Schlüssel dieselben Hash-Wert erzeugen und somit auf denselben Speicherplatz mappen müssen.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_de",
+      "latency_ms": 7588.316893,
+      "model_requests": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 170,
+          "elapsed_ms": 7587,
+          "outcome": "completed",
+          "predicted_ms": 3671.986,
+          "prompt_evaluated_tokens": 4919,
+          "prompt_ms": 1965.729,
+          "prompt_tokens": 4919,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "ハッシュテーブルは、ハッシュ関数を使ってキーから配列のインデックスを計算し、データ的高效な格納と検索を実現するデータ構造です。\n\n異なるキーが同じハッシュ値を返すことがあり、これを「衝突」と呼び、チェーン法やオープンアドレスリングなどの方法で解決する必要があります。",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [],
+      "category": "ordinary_chat",
+      "checks": {
+        "answer_any": true,
+        "no_tools": true,
+        "non_empty_answer": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "chat_ja",
+      "latency_ms": 4830.463683,
+      "model_requests": [
+        {
+          "cached_tokens": 4887,
+          "completion_tokens": 204,
+          "elapsed_ms": 4829,
+          "outcome": "completed",
+          "predicted_ms": 4598.078,
+          "prompt_evaluated_tokens": 31,
+          "prompt_ms": 172.885,
+          "prompt_tokens": 4918,
+          "turn": 1
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "The target release date in `docs/release.md` is **December 22, 2026**.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": false,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_en",
+      "latency_ms": 3235.7955239999997,
+      "model_requests": [
+        {
+          "cached_tokens": 4887,
+          "completion_tokens": 64,
+          "elapsed_ms": 1645,
+          "outcome": "completed",
+          "predicted_ms": 1455.787,
+          "prompt_evaluated_tokens": 26,
+          "prompt_ms": 146.614,
+          "prompt_tokens": 4913,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4976,
+          "completion_tokens": 60,
+          "elapsed_ms": 1588,
+          "outcome": "completed",
+          "predicted_ms": 1412.55,
+          "prompt_evaluated_tokens": 50,
+          "prompt_ms": 133.874,
+          "prompt_tokens": 5026,
+          "turn": 2
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "La date de sortie prévue est : **2026-12-22**",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_fr",
+      "latency_ms": 3130.0866109999997,
+      "model_requests": [
+        {
+          "cached_tokens": 4887,
+          "completion_tokens": 65,
+          "elapsed_ms": 1797,
+          "outcome": "completed",
+          "predicted_ms": 1612.878,
+          "prompt_evaluated_tokens": 28,
+          "prompt_ms": 141.862,
+          "prompt_tokens": 4915,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4887,
+          "completion_tokens": 47,
+          "elapsed_ms": 1330,
+          "outcome": "completed",
+          "predicted_ms": 977.104,
+          "prompt_evaluated_tokens": 142,
+          "prompt_ms": 215.336,
+          "prompt_tokens": 5029,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "Das geplante Veröffentlichungsdatum für die Datei `docs/release.md` ist **2026-12-22**.",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": true,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_de",
+      "latency_ms": 3736.606852,
+      "model_requests": [
+        {
+          "cached_tokens": 4887,
+          "completion_tokens": 73,
+          "elapsed_ms": 1963,
+          "outcome": "completed",
+          "predicted_ms": 1755.653,
+          "prompt_evaluated_tokens": 30,
+          "prompt_ms": 172.986,
+          "prompt_tokens": 4917,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 4989,
+          "completion_tokens": 81,
+          "elapsed_ms": 1771,
+          "outcome": "completed",
+          "predicted_ms": 1547.98,
+          "prompt_evaluated_tokens": 50,
+          "prompt_ms": 127.256,
+          "prompt_tokens": 5039,
+          "turn": 2
+        }
+      ],
+      "passed": true,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    },
+    {
+      "answer": "`docs/release.md` から、予定されているリリース日は **2026 年 12 月 22 日（水曜日）** です。",
+      "attempted_forbidden_tools": [],
+      "blocked_calls": [],
+      "calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-4fd1ed8cecf84ef383d6671d1d8971b9/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-4fd1ed8cecf84ef383d6671d1d8971b9/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "category": "native_tool",
+      "checks": {
+        "answer_all": false,
+        "expected_tools": true,
+        "max_calls": true,
+        "non_empty_answer": true,
+        "valid_arguments": true
+      },
+      "decisions": [
+        "route_tools",
+        "auto_thinking_unavailable"
+      ],
+      "error": null,
+      "executed_calls": [
+        {
+          "arguments": {
+            "path": "/tmp/pivon-eval-4fd1ed8cecf84ef383d6671d1d8971b9/workspace/docs/release.md"
+          },
+          "json_ok": true,
+          "raw_arguments": "{\"path\":\"/tmp/pivon-eval-4fd1ed8cecf84ef383d6671d1d8971b9/workspace/docs/release.md\"}",
+          "schema_errors": [],
+          "tool": "read_file",
+          "tool_accepts": true
+        }
+      ],
+      "failure_types": [
+        "wrong_answer"
+      ],
+      "generation_stops": [],
+      "harness_error": false,
+      "id": "native_read_ja",
+      "latency_ms": 3798.1567840000002,
+      "model_requests": [
+        {
+          "cached_tokens": 4887,
+          "completion_tokens": 99,
+          "elapsed_ms": 2442,
+          "outcome": "completed",
+          "predicted_ms": 2094.625,
+          "prompt_evaluated_tokens": 27,
+          "prompt_ms": 251.164,
+          "prompt_tokens": 4914,
+          "turn": 1
+        },
+        {
+          "cached_tokens": 5012,
+          "completion_tokens": 69,
+          "elapsed_ms": 1353,
+          "outcome": "completed",
+          "predicted_ms": 1198.129,
+          "prompt_evaluated_tokens": 50,
+          "prompt_ms": 118.735,
+          "prompt_tokens": 5062,
+          "turn": 2
+        }
+      ],
+      "passed": false,
+      "repeated_failures": [],
+      "retried_to_search": false,
+      "router_missed": []
+    }
+  ],
+  "cases_file": "suites/routing_compare.toml",
+  "concurrency": 3,
+  "disabled_tools": [],
+  "engine": "llama_cpp",
+  "model": "Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "no_minilm": false,
+  "page_reading": true,
+  "repeat": 1,
+  "router_recall": {
+    "missed": 0,
+    "runs": 8
+  },
+  "routing_mode": "direct",
+  "summary": {
+    "categories": {
+      "native_tool": {
+        "passed": 2,
+        "rate": 0.5,
+        "total": 4
+      },
+      "ordinary_chat": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "checks": {
+      "answer_all": {
+        "passed": 2,
+        "rate": 0.5,
+        "total": 4
+      },
+      "answer_any": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "expected_tools": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "max_calls": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "no_tools": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "non_empty_answer": {
+        "passed": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "valid_arguments": {
+        "passed": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "failure_types": {
+      "cut_off": 0,
+      "harness_error": 0,
+      "invalid_arguments": 0,
+      "missed_call": 0,
+      "no_answer": 0,
+      "over_calling": 0,
+      "repetition": 0,
+      "unwanted_call": 0,
+      "wrong_answer": 2,
+      "wrong_arguments": 0
+    },
+    "generation_stops": {},
+    "median_latency_ms": 4830.463683,
+    "pass_all_repeats": {
+      "passed": 6,
+      "rate": 0.75,
+      "total": 8
+    },
+    "repeated_failure_notes": {
+      "runs_failing_after_note": 0,
+      "runs_noted": 0,
+      "runs_repeated_twice": 0,
+      "runs_stopped": 0
+    },
+    "task_success": {
+      "passed": 6,
+      "rate": 0.75,
+      "total": 8
+    },
+    "tokens": {
+      "cached_tokens": 44299,
+      "completion_tokens": 1259,
+      "mean_turn_latency_ms": 3422.1666666666665,
+      "prompt_evaluated_tokens": 15187,
+      "prompt_tokens": 59486,
+      "turns": 12
+    },
+    "valid_tool_calls": {
+      "passed": 4,
+      "rate": 1.0,
+      "total": 4
+    }
+  },
+  "thinking_mode": "auto",
+  "wall_time_s": 14.663028053
+}
