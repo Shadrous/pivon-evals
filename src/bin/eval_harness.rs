@@ -11,7 +11,7 @@
 //! cargo run --release --bin eval_harness -- \
 //!   --engine llama_cpp --model ~/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf \
 //!   --server ../pivon/bin/llama-macos-arm64-b12387/llama-server \
-//!   --cases suites/cases.toml [--only id1,id2] [--repeat 3] [--no-routing] [--extra MODULE] \
+//!   --cases suites/cases.toml [--only id1,id2] [--repeat 3] [--no-routing] [--extra MODULE] [--extras-dir DIR] \
 //!   [--concurrency 3] [--no-page-reading]
 //! ```
 //! `--no-page-reading` leaves search fixtures as snippets only, as before
@@ -789,6 +789,7 @@ struct Args {
     repeat: usize,
     routing: bool,
     extras: std::collections::BTreeSet<String>,
+    extras_dir: Option<PathBuf>,
     thinking: Option<pivon_core::thinking::ThinkingMode>,
     concurrency: usize,
     disable_tools: Vec<String>,
@@ -805,6 +806,7 @@ fn parse_args() -> Result<Args> {
     let mut repeat = 1;
     let mut routing = true;
     let mut extras = std::collections::BTreeSet::new();
+    let mut extras_dir = None;
     let mut thinking = None;
     let mut concurrency = 1;
     let mut disable_tools = Vec::new();
@@ -831,6 +833,7 @@ fn parse_args() -> Result<Args> {
                 }
                 extras.insert(id);
             }
+            "--extras-dir" => extras_dir = Some(PathBuf::from(value()?)),
             "--thinking" => {
                 thinking = Some(match value()?.as_str() {
                     "on" => pivon_core::thinking::ThinkingMode::On,
@@ -858,6 +861,7 @@ fn parse_args() -> Result<Args> {
         repeat,
         routing,
         extras,
+        extras_dir,
         thinking,
         concurrency,
         disable_tools,
@@ -913,11 +917,18 @@ async fn run_case(
     for tool in production_tools {
         if tool.name() == "compute" && !case.tools.contains_key("compute") {
             // Real compute tool, confined to this case's isolated workspace.
+            let module = pivon_core::extras::Module::TurkishDates;
+            let weekday_rules = if local_config.enabled_extras.contains(module.id()) {
+                module
+                    .load(&local_config.resolve_data_dir())
+                    .ok()
+                    .map(Arc::new)
+            } else {
+                None
+            };
             dispatcher.register(Arc::new(
                 pivon_tools::ComputeTool::with_policy(local_config.effective_path_policy())
-                    .with_turkish_weekdays(
-                        local_config.extra_enabled(pivon_core::extras::Module::TurkishDates),
-                    ),
+                    .with_weekday_rules(weekday_rules),
             ));
             continue;
         }
@@ -1268,6 +1279,21 @@ async fn main() -> Result<()> {
     config.server_port = args.port;
     config.context_length = 16384;
     config.gpu_layers = 99;
+    let packs = args
+        .extras_dir
+        .unwrap_or_else(|| config.resolve_data_dir().join("extras"));
+    for info in pivon_core::extras::MODULES {
+        let module = info.module;
+        if args.extras.contains(module.id()) {
+            let path = packs.join(format!("{}.json", module.id()));
+            let bytes = module
+                .read_pack(&path)
+                .with_context(|| format!("read a verified extra from {}", path.display()))?;
+            let destination = module.installed_path(&data_dir);
+            std::fs::create_dir_all(destination.parent().context("extras folder")?)?;
+            std::fs::write(destination, bytes)?;
+        }
+    }
     config.data_dir = data_dir.clone();
     config.tool_routing = args.routing;
     config.enabled_extras = args.extras;
