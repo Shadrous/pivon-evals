@@ -1484,6 +1484,7 @@ dependencies = [
  "futures-util",
  "libc",
  "nvml-wrapper",
+ "pivon-extra",
  "pivon-mcp-client",
  "pivon-memory",
  "pivon-tools",
@@ -1542,6 +1543,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "pivon-extra"
+version = "0.1.0"
+source = "git+https://github.com/Shadrous/pivon-extra.git?rev=ab9b474e9d85237f628f9afd06bfb739952b0745#ab9b474e9d85237f628f9afd06bfb739952b0745"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "pivon-mcp-client"
 version = "0.1.0"
 dependencies = [
@@ -1590,6 +1599,7 @@ dependencies = [
  "futures-util",
  "iana-time-zone",
  "libc",
+ "pivon-extra",
  "pivon-memory",
  "regex",
  "reqwest",

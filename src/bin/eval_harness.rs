@@ -11,7 +11,7 @@
 //! cargo run --release --bin eval_harness -- \
 //!   --engine llama_cpp --model ~/Projects/local-model-storage/gguf/Qwen3.5-4B-UD-Q4_K_XL.gguf \
 //!   --server ../pivon/bin/llama-macos-arm64-b12387/llama-server \
-//!   --cases suites/cases.toml [--only id1,id2] [--repeat 3] [--no-routing] \
+//!   --cases suites/cases.toml [--only id1,id2] [--repeat 3] [--no-routing] [--extra MODULE] \
 //!   [--concurrency 3] [--no-page-reading]
 //! ```
 //! `--no-page-reading` leaves search fixtures as snippets only, as before
@@ -788,6 +788,7 @@ struct Args {
     port: u16,
     repeat: usize,
     routing: bool,
+    extras: std::collections::BTreeSet<String>,
     thinking: Option<pivon_core::thinking::ThinkingMode>,
     concurrency: usize,
     disable_tools: Vec<String>,
@@ -803,6 +804,7 @@ fn parse_args() -> Result<Args> {
     let mut port = 8096;
     let mut repeat = 1;
     let mut routing = true;
+    let mut extras = std::collections::BTreeSet::new();
     let mut thinking = None;
     let mut concurrency = 1;
     let mut disable_tools = Vec::new();
@@ -819,6 +821,16 @@ fn parse_args() -> Result<Args> {
             "--port" => port = value()?.parse()?,
             "--repeat" => repeat = value()?.parse()?,
             "--no-routing" => routing = false,
+            "--extra" => {
+                let id = value()?;
+                if !pivon_core::extras::MODULES
+                    .iter()
+                    .any(|info| info.module.id() == id)
+                {
+                    bail!("unknown Pivon extra '{id}'");
+                }
+                extras.insert(id);
+            }
             "--thinking" => {
                 thinking = Some(match value()?.as_str() {
                     "on" => pivon_core::thinking::ThinkingMode::On,
@@ -845,6 +857,7 @@ fn parse_args() -> Result<Args> {
         port,
         repeat,
         routing,
+        extras,
         thinking,
         concurrency,
         disable_tools,
@@ -900,9 +913,12 @@ async fn run_case(
     for tool in production_tools {
         if tool.name() == "compute" && !case.tools.contains_key("compute") {
             // Real compute tool, confined to this case's isolated workspace.
-            dispatcher.register(Arc::new(pivon_tools::ComputeTool::with_policy(
-                local_config.effective_path_policy(),
-            )));
+            dispatcher.register(Arc::new(
+                pivon_tools::ComputeTool::with_policy(local_config.effective_path_policy())
+                    .with_turkish_weekdays(
+                        local_config.extra_enabled(pivon_core::extras::Module::TurkishDates),
+                    ),
+            ));
             continue;
         }
         let outputs = case
@@ -969,12 +985,13 @@ async fn run_case(
     let repeated_failures: Mutex<Vec<usize>> = Mutex::new(Vec::new());
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> = Mutex::new(Vec::new());
-    // Router recall: structural routing verifies tool availability /
-    // registration \u2014 every tool the case expects must be offered in the
-    // routed schemas. Missing names are recorded per tool (no pipe-joined
-    // pseudo-names for any-of expectations).
-    let router_missed: Vec<String> = if local_config.tool_routing {
-        let route = pivon_core::routing::route_tools(&messages, &dispatcher.list_tools());
+    // Each expected tool must be present in the initial routed schemas.
+    let router_missed: Vec<String> = if local_config.routes_tools() {
+        let route = pivon_core::routing::route_tools_for_config(
+            &local_config,
+            &messages,
+            &dispatcher.list_tools(),
+        );
         let mut missed: Vec<String> = case
             .expect_tools
             .iter()
@@ -1253,6 +1270,7 @@ async fn main() -> Result<()> {
     config.gpu_layers = 99;
     config.data_dir = data_dir.clone();
     config.tool_routing = args.routing;
+    config.enabled_extras = args.extras;
     if let Some(thinking) = args.thinking {
         config.set_thinking_mode(thinking);
     }
@@ -1508,7 +1526,7 @@ async fn main() -> Result<()> {
     } else {
         total_turn_elapsed_ms as f64 / total_turns as f64
     };
-    let router_recall_json = if config.tool_routing {
+    let router_recall_json = if config.routes_tools() {
         json!({
             "runs": routed.len(),
             "missed": outcomes.iter().filter(|o| !o.router_missed.is_empty()).count(),
@@ -1524,6 +1542,7 @@ async fn main() -> Result<()> {
         "concurrency": args.concurrency,
         "thinking_mode": config.thinking_mode(),
         "disabled_tools": args.disable_tools,
+        "enabled_extras": config.enabled_extras,
         "no_minilm": args.no_minilm,
         "router_recall": router_recall_json,
         "page_reading": pivon_tools::page_reader::enabled(),

@@ -27,6 +27,10 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
 
 ## Running Evals (expects `../pivon` next to this repo)
 
+All Pivon Extras default to off in `eval_harness`. To measure a module, run with and without its `--extra` flag and keep the model, cases and run settings fixed. Repeat the flag for multiple modules. The JSON report records `enabled_extras`. Use `--only case1,case2` to select a focused set of cases.
+
+Supported module IDs are `en-tr-tool-routing`, `en-tr-action-notes`, `en-tr-citations` and `turkish-dates`. Explicitly enabling `en-tr-tool-routing` activates focused routing even with `--no-routing`. For a structural baseline, omit both flags. [Pivon Extras](https://github.com/Shadrous/pivon-extra)
+
 ```sh
 # Hard SLM stress-test suite (batch concurrency 3, 3 repeats)
 cargo run --release --bin eval_harness -- \
