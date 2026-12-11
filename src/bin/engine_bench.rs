@@ -69,23 +69,24 @@ fn parse_args() -> Result<Args> {
     })
 }
 
-fn tools() -> Value {
-    json!([
+fn tools() -> Result<Value> {
+    // Production schemas from pivon_tools (never hand-written copies, which
+    // drift: the old stub carried a stale search(effort) parameter and a
+    // minimal memory shape).
+    use pivon_tools::Tool as _;
+    let search = pivon_tools::SearchTool::default();
+    let memory_store = pivon_memory::MetadataStore::open_in_memory()?;
+    let memory = pivon_tools::MemoryTool::new(memory_store);
+    Ok(json!([
         {"type": "function", "function": {
-            "name": "search",
-            "description": "Search the web for current information.",
-            "parameters": {"type": "object", "properties": {
-                "query": {"type": "string", "description": "Search query"},
-                "effort": {"type": "string", "enum": ["quick", "deep"]}
-            }, "required": ["query"]}}},
+            "name": search.name(),
+            "description": search.description(),
+            "parameters": search.parameters_schema()}},
         {"type": "function", "function": {
-            "name": "memory",
-            "description": "Manage the user's saved memories.",
-            "parameters": {"type": "object", "properties": {
-                "action": {"type": "string", "enum": ["list", "remember", "update", "forget"]},
-                "text": {"type": "string"}
-            }, "required": ["action"]}}}
-    ])
+            "name": memory.name(),
+            "description": memory.description(),
+            "parameters": memory.parameters_schema()}}
+    ]))
 }
 
 fn long_document() -> String {
@@ -196,7 +197,7 @@ async fn run_prompt(ctx: &RequestContext<'_>, prompt: &Prompt) -> Result<Sample>
         "chat_template_kwargs": ctx.chat_template_kwargs,
     });
     if prompt.tools {
-        body["tools"] = tools();
+        body["tools"] = tools()?;
     }
     let started = Instant::now();
     let response = client
@@ -311,7 +312,12 @@ async fn main() -> Result<()> {
         .to_string_lossy()
         .into_owned();
     if let Some(server) = &args.server {
-        config.server_path = server.canonicalize().context("server path")?;
+        let canonical = server.canonicalize().context("server path")?;
+        if args.engine == EngineKind::BonsaiLlama {
+            config.engine.bonsai_server_path = Some(canonical);
+        } else {
+            config.server_path = canonical;
+        }
     }
     config.server_port = args.port;
     config.context_length = args.context;

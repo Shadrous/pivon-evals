@@ -43,9 +43,11 @@ pub fn build_disposable_config(
     cfg.usage_journal_enabled = false;
     cfg.conversation_memory_learning_enabled = false;
     cfg.disable_thinking = false;
-    let home_minilm = dirs::data_local_dir()
-        .map(|d| d.join("pivon/models/paraphrase-multilingual-MiniLM-L12-v2"));
-    if let Some(dir) = home_minilm.filter(|d| d.exists()) {
+    // MiniLM discovery is production's job: resolve_onnx_minilm_dir(&cfg)
+    // probes the configured embedding path, env override, and model-dir
+    // candidates. (The old dirs::data_local_dir()/pivon/models/... guess
+    // pointed at a folder nothing installs to.)
+    if let Some(dir) = pivon_core::minilm::resolve_onnx_minilm_dir(&cfg) {
         cfg.embedding_model_file = dir.to_string_lossy().to_string();
     }
     cfg

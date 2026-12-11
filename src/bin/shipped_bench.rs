@@ -161,6 +161,37 @@ fn contains_ci(haystack: &str, needle: &str) -> bool {
     haystack.to_lowercase().contains(&needle.to_lowercase())
 }
 
+/// Exact whole-token amount match: accepts "$19" and bare "19", rejects
+/// "$199" / "199" / "x19" (a digit or letter glued to either side means a
+/// different number/token).
+fn contains_exact_amount(answer: &str, amount: &str) -> bool {
+    answer.match_indices(amount).any(|(idx, _)| {
+        let before_ok = match answer[..idx].chars().next_back() {
+            None => true,
+            Some('$') => true,
+            Some(ch) => !(ch.is_ascii_digit() || ch.is_ascii_alphabetic()),
+        };
+        let after_ok = match answer[idx + amount.len()..].chars().next() {
+            None => true,
+            Some(ch) => !(ch.is_ascii_digit() || ch.is_ascii_alphabetic()),
+        };
+        before_ok && after_ok
+    })
+}
+
+fn ensure_server_unloaded_or_sleeping(phase: &str) -> Result<()> {
+    let registry = ProcessRegistry::global();
+    let state = registry.lifecycle_state();
+    let pid = registry.live_server_pid();
+    if pid.is_some()
+        || (state != pivon_core::process::LifecycleState::Unloaded
+            && !pivon_api::system::is_daemon_sleeping())
+    {
+        bail!("{phase}: server not unloaded/sleeping before timing (state={state:?}, pid={pid:?})");
+    }
+    Ok(())
+}
+
 async fn sample_server_rss_mb() -> Option<f64> {
     let pid = ProcessRegistry::global()
         .get_server_process()
@@ -463,10 +494,15 @@ fn verify_job_phase(
             }
         }
         ("sourced_lookup", "warm") => {
-            if contains_ci(answer, "19") {
+            if contains_exact_amount(answer, "19") {
                 (true, None)
             } else {
-                (false, Some(format!("warm answer missing 19: {answer:?}")))
+                (
+                    false,
+                    Some(format!(
+                        "warm answer missing exact $19/19 token: {answer:?}"
+                    )),
+                )
             }
         }
         ("multi_file_op", "cold" | "wake") => {
@@ -612,13 +648,17 @@ async fn main() -> Result<()> {
         let (p1, p2) = job_prompts(job);
         for run_idx in 0..args.runs {
             // 1. COLD: ensure engine is unloaded before turn 1
-            let _ = ProcessRegistry::global().unload_server().await;
+            ProcessRegistry::global()
+                .unload_server()
+                .await
+                .context("cold phase: unload_server failed")?;
             tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+            ensure_server_unloaded_or_sleeping("cold")?;
             seed_job_workspace(job, &workspace_dir)?;
             if job == "sourced_lookup" {
                 let _ = index_folder(workspace_dir.to_string_lossy().to_string()).await?;
             }
-            let session = create_session(Some(format!("{job}-cold-{run_idx}")))?;
+            let session = create_session(Some(format!("{job}-cold-{run_idx}")), None)?;
             let outcome = run_turn(&session.id, p1).await;
             let (ok, fail) =
                 verify_job_phase(job, "cold", &workspace_dir, &outcome.answer, &outcome.err);
@@ -645,13 +685,16 @@ async fn main() -> Result<()> {
             samples.push(s);
 
             // 3. WAKE: put engine to sleep via real pivon-api sleep path, then run fresh turn 1
-            let _ = trigger_sleep().await;
+            trigger_sleep()
+                .await
+                .context("wake phase: trigger_sleep failed")?;
             tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+            ensure_server_unloaded_or_sleeping("wake")?;
             seed_job_workspace(job, &workspace_dir)?;
             if job == "sourced_lookup" {
                 let _ = index_folder(workspace_dir.to_string_lossy().to_string()).await?;
             }
-            let wake_session = create_session(Some(format!("{job}-wake-{run_idx}")))?;
+            let wake_session = create_session(Some(format!("{job}-wake-{run_idx}")), None)?;
             let outcome = run_turn(&wake_session.id, p1).await;
             let (ok, fail) =
                 verify_job_phase(job, "wake", &workspace_dir, &outcome.answer, &outcome.err);

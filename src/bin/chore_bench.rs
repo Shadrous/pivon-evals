@@ -395,7 +395,7 @@ async fn run_worker(spec_path: &Path, out_path: &Path) -> Result<()> {
 
     let session = match spec.session_id {
         Some(existing_id) => switch_session(existing_id)?,
-        None => create_session(Some("Chore session".to_string()))?,
+        None => create_session(Some("Chore session".to_string()), None)?,
     };
     let session_id = session.id.clone();
 
@@ -434,12 +434,20 @@ async fn run_worker(spec_path: &Path, out_path: &Path) -> Result<()> {
                         arguments,
                     } => {
                         let granted = approval_mode == ApprovalMode::Approve;
+                        // Resolve the approval FIRST, then record the
+                        // effective grant: a failed approve_tool call did
+                        // not grant anything.
+                        let approve_result = approve_tool(request_id, granted);
+                        if let Err(error) = &approve_result {
+                            eprintln!(
+                                "chore_bench: approve_tool failed for {tool_name}: {error:#}"
+                            );
+                        }
                         approvals_cb.lock().unwrap().push(ApprovalTrace {
                             tool_name,
                             arguments,
-                            granted,
+                            granted: granted && approve_result.is_ok(),
                         });
-                        let _ = approve_tool(request_id, granted);
                     }
                     StreamEvent::ToolStarted { tool_name, .. } => {
                         started_cb.lock().unwrap().push(tool_name);
@@ -827,6 +835,7 @@ async fn run_orchestrator(args: Args) -> Result<()> {
 
         let mut session_id: Option<String> = None;
         let mut all_turns: Vec<TurnTrace> = Vec::new();
+        let mut worker_error: Option<String> = None;
 
         for (seg_idx, seg_turns) in segments.into_iter().enumerate() {
             let spec_path = chore_root.join(format!("worker_{seg_idx}_spec.json"));
@@ -844,27 +853,84 @@ async fn run_orchestrator(args: Args) -> Result<()> {
                 session_id: session_id.clone(),
                 turns: seg_turns,
             };
-            std::fs::write(&spec_path, serde_json::to_string_pretty(&spec)?)?;
-
-            let status = Command::new(&exe)
-                .arg("--worker-spec")
-                .arg(&spec_path)
-                .arg("--worker-out")
-                .arg(&out_path)
-                .status()
-                .with_context(|| format!("failed to spawn worker for {}", chore.id))?;
-            if !status.success() {
-                bail!("worker process for {} exited with {}", chore.id, status);
+            // Worker spawn / exit / JSON failures become a failed
+            // ChoreReport for this chore (below) instead of aborting the
+            // whole benchmark; remaining chores still run.
+            let segment_result: Result<()> = (|| {
+                std::fs::write(&spec_path, serde_json::to_string_pretty(&spec)?)?;
+                let status = Command::new(&exe)
+                    .arg("--worker-spec")
+                    .arg(&spec_path)
+                    .arg("--worker-out")
+                    .arg(&out_path)
+                    .status()
+                    .with_context(|| format!("failed to spawn worker for {}", chore.id))?;
+                if !status.success() {
+                    bail!("worker process for {} exited with {}", chore.id, status);
+                }
+                let out_raw = std::fs::read_to_string(&out_path)
+                    .with_context(|| format!("failed to read worker output for {}", chore.id))?;
+                let worker_res: WorkerResult = serde_json::from_str(&out_raw)
+                    .with_context(|| format!("failed to parse worker output for {}", chore.id))?;
+                session_id = Some(worker_res.session_id);
+                all_turns.extend(worker_res.turns);
+                Ok(())
+            })();
+            if let Err(error) = segment_result {
+                worker_error = Some(format!("{error:#}"));
+                break;
             }
-
-            let out_raw = std::fs::read_to_string(&out_path)?;
-            let worker_res: WorkerResult = serde_json::from_str(&out_raw)?;
-            session_id = Some(worker_res.session_id);
-            all_turns.extend(worker_res.turns);
         }
 
         let sid = session_id.as_deref().unwrap_or("");
-        let report = evaluate_chore(chore, &data_dir, &workspace_dir, sid, &all_turns)?;
+        let report = if let Some(reason) = worker_error {
+            ChoreReport {
+                id: chore.id.clone(),
+                title: chore.title.clone(),
+                passed: false,
+                verified_state_ok: false,
+                ledger_ok: false,
+                answer_ok: false,
+                checks: BTreeMap::new(),
+                failures: vec![format!("worker failed: {reason}")],
+                model_requests: all_turns
+                    .iter()
+                    .map(|t| t.model_request_metrics.len())
+                    .sum(),
+                persisted_assistant_messages: 0,
+                prompt_tokens: all_turns
+                    .iter()
+                    .flat_map(|t| &t.model_request_metrics)
+                    .filter_map(|m| m.prompt_tokens)
+                    .sum(),
+                prompt_evaluated_tokens: all_turns
+                    .iter()
+                    .flat_map(|t| &t.model_request_metrics)
+                    .filter_map(|m| m.prompt_evaluated_tokens)
+                    .sum(),
+                cached_tokens: all_turns
+                    .iter()
+                    .flat_map(|t| &t.model_request_metrics)
+                    .filter_map(|m| m.cached_tokens)
+                    .sum(),
+                completion_tokens: all_turns
+                    .iter()
+                    .flat_map(|t| &t.model_request_metrics)
+                    .filter_map(|m| m.completion_tokens)
+                    .sum(),
+                tool_calls: all_turns.iter().map(|t| t.tools_started.len()).sum(),
+                tool_names: all_turns
+                    .iter()
+                    .flat_map(|t| t.tools_started.iter().cloned())
+                    .collect(),
+                elapsed_ms: all_turns.iter().map(|t| t.elapsed_ms).sum(),
+                ttft_ms: all_turns.first().and_then(|t| t.ttft_ms),
+                reopened_ledger: None,
+                turns: all_turns.clone(),
+            }
+        } else {
+            evaluate_chore(chore, &data_dir, &workspace_dir, sid, &all_turns)?
+        };
         let tag = if report.passed { "PASS" } else { "FAIL" };
         eprintln!(
             "[{tag}] {:<30} {:>6} ms  reqs={} calls={} tools={:?}{}",

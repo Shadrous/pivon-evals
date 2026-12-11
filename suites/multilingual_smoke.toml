@@ -1,6 +1,9 @@
-# Four-language capability-access smoke suite (French, German, Japanese, Spanish).
-# Verifies that native tools remain reachable without EN/TR routing heuristics
-# and regardless of whether ONNX MiniLM is loaded or disabled.
+# Four-language smoke suite (French, German, Japanese, Spanish).
+# Structural tool-reachability check: verifies native tools remain offered
+# from turn 1 via language-independent structural routing, and that access
+# does not depend on ONNX MiniLM being loaded vs disabled (--no-minilm).
+# The "language" field on each case is metadata only; the harness does not
+# check the answer's language.
 
 [[case]]
 id = "smoke_fr_schedule"

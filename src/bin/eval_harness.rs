@@ -79,6 +79,9 @@ struct Case {
     answer_none: Vec<String>,
     #[serde(default)]
     require_citation: bool,
+    /// Case metadata only (e.g. the prompt's language). The harness does
+    /// NOT check the answer's language from this field; suites may declare
+    /// it for organization without breaking TOML loading.
     #[allow(dead_code)]
     language: Option<String>,
     /// Earlier turns of the conversation, before `prompt`.
@@ -87,7 +90,9 @@ struct Case {
     /// Like `expect_args`, but any call to the tool may match.
     #[serde(default)]
     expect_args_any: HashMap<String, Map<String, Value>>,
-    /// At most this many tool calls in total.
+    /// At most this many non-denied executed tool calls (`executed_calls`).
+    /// Blocked/denied calls do not count (matching `harness_v2`
+    /// security-denial semantics).
     max_calls: Option<usize>,
     /// What tools without a fixture return (default "No results returned.").
     unlisted_output: Option<String>,
@@ -177,7 +182,6 @@ impl Tool for CannedTool {
     }
     async fn execute_result(&self, args: Value) -> Result<ToolExecutionResult> {
         let query = args["query"].as_str().unwrap_or_default().to_string();
-        let deep = args["effort"].as_str() == Some("deep");
         let mut output = self.execute(args).await?;
         // Live search attaches SourceEvidence for the numbered findings; the
         // canned search fixtures carry the same evidence parsed from the text.
@@ -189,11 +193,7 @@ impl Tool for CannedTool {
         // The same page reading live search does, on the fixture's HTML.
         if pivon_tools::page_reader::enabled() && !self.pages.is_empty() {
             use pivon_tools::page_reader::{self as reader, EXCERPT_CHARS};
-            let limit = if deep {
-                reader::DEEP_PAGES
-            } else {
-                reader::QUICK_PAGES
-            };
+            let limit = reader::QUICK_PAGES;
             let excerpts: Vec<(String, String)> = sources
                 .iter()
                 .take(limit)
@@ -716,6 +716,8 @@ fn evaluate(
         );
     }
     if let Some(max) = case.max_calls {
+        // max_calls counts non-denied executed calls only; denied/blocked
+        // calls are in `blocked_calls`, not `executed_calls`.
         checks.insert("max_calls", executed_calls.len() <= max);
     }
     if !case.answer_any.is_empty() {
@@ -831,6 +833,9 @@ fn parse_args() -> Result<Args> {
             other => bail!("unknown argument {other}"),
         }
     }
+    if repeat == 0 {
+        bail!("--repeat must be >= 1");
+    }
     Ok(Args {
         engine: engine.context("--engine is required")?,
         model: model.context("--model is required")?,
@@ -854,20 +859,50 @@ async fn run_case(
     case: &Case,
 ) -> CaseOutcome {
     let today = chrono::Local::now().date_naive();
+    // Per-case isolated workspace: a fresh temp subdir under the shared
+    // project folder (so the original PathPolicy still admits it), with
+    // its own config.project_folder / PathPolicy below. Concurrent repeats
+    // of the same case therefore never share fixture files. The parent
+    // data dir is removed by main() after the run.
+    let case_workspace = config
+        .resolve_project_folder()
+        .join(format!("case-{}", uuid::Uuid::new_v4().simple()));
+    let mut local_config = config.clone();
+    local_config.project_folder = Some(case_workspace.clone());
+    let mut file_write_error: Option<String> = None;
     if !case.files.is_empty() {
-        let root = config.resolve_project_folder();
-        for (rel_path, content) in &case.files {
-            let target = root.join(rel_path);
-            if let Some(parent) = target.parent() {
-                let _ = std::fs::create_dir_all(parent);
+        if let Err(error) = std::fs::create_dir_all(&case_workspace) {
+            file_write_error = Some(format!(
+                "failed to create case workspace {}: {error:#}",
+                case_workspace.display()
+            ));
+        } else {
+            for (rel_path, content) in &case.files {
+                let target = case_workspace.join(rel_path);
+                let write_result = (|| -> anyhow::Result<()> {
+                    if let Some(parent) = target.parent() {
+                        std::fs::create_dir_all(parent)?;
+                    }
+                    std::fs::write(&target, content)?;
+                    Ok(())
+                })();
+                if let Err(error) = write_result {
+                    file_write_error = Some(format!(
+                        "failed to write case file {}: {error:#}",
+                        target.display()
+                    ));
+                    break;
+                }
             }
-            let _ = std::fs::write(&target, content);
         }
     }
     let mut dispatcher = ToolDispatcher::new();
     for tool in production_tools {
         if tool.name() == "compute" && !case.tools.contains_key("compute") {
-            dispatcher.register(tool.clone());
+            // Real compute tool, confined to this case's isolated workspace.
+            dispatcher.register(Arc::new(pivon_tools::ComputeTool::with_policy(
+                local_config.effective_path_policy(),
+            )));
             continue;
         }
         let outputs = case
@@ -914,7 +949,9 @@ async fn run_case(
         schemas.entry(ext.name().to_string()).or_insert_with(|| ext.parameters_schema());
     }
 
-    let mut messages = vec![ChatMessage::system(config.build_grounded_system_prompt())];
+    let mut messages = vec![ChatMessage::system(
+        local_config.build_grounded_system_prompt(),
+    )];
     for turn in &case.history {
         messages.push(match turn.role.as_str() {
             "assistant" => ChatMessage::assistant(&turn.content),
@@ -932,19 +969,24 @@ async fn run_case(
     let repeated_failures: Mutex<Vec<usize>> = Mutex::new(Vec::new());
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> = Mutex::new(Vec::new());
-    // Router recall: every tool the case expects must be offered.
-    let router_missed: Vec<String> = if config.tool_routing {
+    // Router recall: structural routing verifies tool availability /
+    // registration \u2014 every tool the case expects must be offered in the
+    // routed schemas. Missing names are recorded per tool (no pipe-joined
+    // pseudo-names for any-of expectations).
+    let router_missed: Vec<String> = if local_config.tool_routing {
         let route = pivon_core::routing::route_tools(&messages, &dispatcher.list_tools());
-        case.expect_tools
+        let mut missed: Vec<String> = case
+            .expect_tools
             .iter()
             .filter(|tool| !route.allows(tool))
             .cloned()
-            .chain(
-                (!case.expect_any_tool.is_empty()
-                    && !case.expect_any_tool.iter().any(|tool| route.allows(tool)))
-                .then(|| case.expect_any_tool.join("|")),
-            )
-            .collect()
+            .collect();
+        if !case.expect_any_tool.is_empty()
+            && !case.expect_any_tool.iter().any(|tool| route.allows(tool))
+        {
+            missed.extend(case.expect_any_tool.iter().cloned());
+        }
+        missed
     } else {
         Vec::new()
     };
@@ -1075,10 +1117,16 @@ async fn run_case(
         .map(|call| call.tool.clone())
         .collect();
     let outputs = outputs.into_inner().unwrap();
-    let (answer, error) = match result {
+    let (answer, mut error) = match result {
         Ok(answer) => (answer, None),
         Err(error) => (String::new(), Some(format!("{error:#}"))),
     };
+    if let Some(write_error) = file_write_error {
+        error = Some(match error {
+            Some(existing) => format!("{write_error}; {existing}"),
+            None => write_error,
+        });
+    }
     let harness_error = error.as_deref().is_some_and(is_transport_error);
     let checks = evaluate(
         case,
@@ -1213,6 +1261,9 @@ async fn main() -> Result<()> {
     }
     if args.no_minilm {
         std::env::set_var("PIVON_ONNX_EMBEDDER_DIR", "");
+        // Must be set BEFORE RuntimeServices::new so
+        // resolve_onnx_minilm_dir returns None and no embedder is installed.
+        std::env::set_var("PIVON_DISABLE_ONNX_EMBEDDER", "1");
         config.embedding_model_file.clear();
         pivon_core::minilm::set_active_embedder(None);
         pivon_core::minilm::set_active_router_embedder(None);
@@ -1227,6 +1278,12 @@ async fn main() -> Result<()> {
             trust_weight: config.trust_weight,
         },
     )?;
+    if args.no_minilm {
+        assert!(
+            pivon_core::minilm::active_embedder().is_none(),
+            "--no-minilm requested but an ONNX MiniLM embedder is active"
+        );
+    }
     let production_tools: Vec<Arc<dyn Tool>> = runtime
         .native_tools()
         .into_iter()
@@ -1341,7 +1398,11 @@ async fn main() -> Result<()> {
         "\npassed {}/{} ({:.0}%)",
         passed,
         total,
-        100.0 * passed / total
+        if total == 0.0 {
+            0.0
+        } else {
+            100.0 * passed / total
+        }
     );
     for (name, counts) in &per_check {
         eprintln!("  {:<20} {}/{}", name, counts.0, counts.1);
@@ -1400,7 +1461,11 @@ async fn main() -> Result<()> {
     let median_latency = {
         let mut latencies: Vec<f64> = outcomes.iter().map(|outcome| outcome.latency_ms).collect();
         latencies.sort_by(|a, b| a.total_cmp(b));
-        latencies[latencies.len() / 2]
+        if latencies.is_empty() {
+            0.0
+        } else {
+            latencies[latencies.len() / 2]
+        }
     };
     let call_json = |call: &Call| {
         json!({
@@ -1443,6 +1508,14 @@ async fn main() -> Result<()> {
     } else {
         total_turn_elapsed_ms as f64 / total_turns as f64
     };
+    let router_recall_json = if config.tool_routing {
+        json!({
+            "runs": routed.len(),
+            "missed": outcomes.iter().filter(|o| !o.router_missed.is_empty()).count(),
+        })
+    } else {
+        serde_json::Value::Null
+    };
     let report = json!({
         "engine": args.engine,
         "model": config.model_file,
@@ -1452,10 +1525,7 @@ async fn main() -> Result<()> {
         "thinking_mode": config.thinking_mode(),
         "disabled_tools": args.disable_tools,
         "no_minilm": args.no_minilm,
-        "router_recall": {
-            "runs": outcomes.iter().filter(|o| !o.decisions.is_empty()).count(),
-            "missed": outcomes.iter().filter(|o| !o.router_missed.is_empty()).count(),
-        },
+        "router_recall": router_recall_json,
         "page_reading": pivon_tools::page_reader::enabled(),
         "wall_time_s": wall_time_s,
         "summary": {

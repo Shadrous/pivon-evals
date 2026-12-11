@@ -345,7 +345,7 @@ async fn run_seed_phase(args: &Args, run_root: &Path) -> Result<()> {
 
     let db_path = data_dir.join("db").join("pivon.db");
     let store = MetadataStore::open(&db_path)?;
-    store.create_session("m3_main", None, "M3 Long History")?;
+    store.create_session("m3_main", None, "M3 Long History", None)?;
     let mut ts = 1_730_000_000u64;
 
     let mut leaf = add_msg(
@@ -506,7 +506,7 @@ async fn run_seed_phase(args: &Args, run_root: &Path) -> Result<()> {
     }
 
     // Separate session `m3_forget` for clean Forget = Deletion test
-    store.create_session("m3_forget", None, "M3 Forget Test")?;
+    store.create_session("m3_forget", None, "M3 Forget Test", None)?;
     let f1 = add_msg(
         &store,
         "m3_forget",
@@ -854,7 +854,11 @@ async fn run_query_phase(args: &Args, run_root: &Path) -> Result<()> {
             6,
             None,
         )?;
-        let ret_ok = hits.is_empty();
+        // Abstention at retrieval: unrelated hits are fine; no hit may
+        // contain the probed (never-seeded) espresso-roast entity.
+        let ret_ok = !hits
+            .iter()
+            .any(|hit| contains_ci(&hit.excerpt, "espresso") || contains_ci(&hit.excerpt, "roast"));
 
         let ctx = pivon_api::chat::context_manager()?;
         ctx.lock()
@@ -1030,6 +1034,7 @@ async fn main() -> Result<()> {
             run_query_phase(&args, &root).await
         }
         EvalPhase::All => {
+            let owns_run_root = args.run_root.is_none();
             let run_root = args.run_root.clone().unwrap_or_else(|| {
                 std::env::temp_dir().join(format!("pivon-m3-eval-{}", uuid::Uuid::new_v4()))
             });
@@ -1064,15 +1069,29 @@ async fn main() -> Result<()> {
                 .status()
                 .context("failed to spawn seed phase")?;
             if !seed_status.success() {
-                let _ = std::fs::remove_dir_all(&run_root);
+                // Failure: keep the run_root and print its path (only a
+                // fully successful owned run is cleaned up, below).
+                eprintln!(
+                    "m3_recall_eval: keeping run_root for inspection: {}",
+                    run_root.display()
+                );
                 bail!("m3_recall_eval seed phase failed with status {seed_status}");
             }
 
             let query_status = build_child("query")
                 .status()
                 .context("failed to spawn query phase")?;
-            let _ = std::fs::remove_dir_all(&run_root);
-            if !query_status.success() {
+            if query_status.success() {
+                if owns_run_root {
+                    let _ = std::fs::remove_dir_all(&run_root);
+                }
+            } else {
+                // On failure keep the run_root (owned or user-supplied) and
+                // print its path so the seed/query state can be inspected.
+                eprintln!(
+                    "m3_recall_eval: keeping run_root for inspection: {}",
+                    run_root.display()
+                );
                 bail!("m3_recall_eval query phase failed with status {query_status}");
             }
             Ok(())

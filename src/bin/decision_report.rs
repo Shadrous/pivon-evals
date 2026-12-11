@@ -23,15 +23,52 @@ struct Row {
 
 fn main() -> Result<()> {
     let file: File = toml::from_str(include_str!("../../suites/decisions.toml"))?;
-    let mut available: Vec<_> = pivon_tools::default_native_tools()
+    // Production inventory: build RuntimeServices on a throwaway temp
+    // profile and take its native_tools() names (the exact set the app
+    // offers). No external MCP stub is added: suites/decisions.toml
+    // declares no MCP tools (rows carry only text / previous /
+    // read_result), so a stub would invent inventory the app may not have.
+    let temp_root =
+        std::env::temp_dir().join(format!("pivon-decision-report-{}", uuid::Uuid::new_v4()));
+    let available: Vec<String> = {
+        std::fs::create_dir_all(temp_root.join("db"))?;
+        let mut config = pivon_core::config::PivonConfig::default();
+        config.data_dir = temp_root.clone();
+        let store = pivon_memory::MetadataStore::open(&temp_root.join("db").join("pivon.db"))?;
+        let runtime = pivon_core::RuntimeServices::new(
+            &config,
+            store,
+            pivon_core::RuntimePolicy {
+                trust_weight: config.trust_weight,
+            },
+        )?;
+        let names: Vec<String> = runtime
+            .native_tools()
+            .iter()
+            .map(|tool| tool.name().to_owned())
+            .collect();
+        runtime.shutdown_now();
+        drop(runtime);
+        let _ = std::fs::remove_dir_all(&temp_root);
+        names
+    };
+    // read_result is part of the production inventory but structurally
+    // gated: the baseline (no handle in messages) must offer every other
+    // native tool and not read_result.
+    let mut expected: Vec<String> = available
         .iter()
-        .map(|tool| tool.name().to_owned())
-        .chain(["memory", "recall_history", "file_batch", "mcp_calendar"].map(String::from))
+        .filter(|name| name.as_str() != "read_result")
+        .cloned()
         .collect();
+    expected.sort();
+    expected.dedup();
+    ensure!(
+        available.contains(&"read_result".to_string()),
+        "production native_tools() must include read_result"
+    );
+    let mut available = available.clone();
     available.sort();
     available.dedup();
-    let expected = available.clone();
-    available.push("read_result".into());
     let baseline = route_tools(&[], &available);
     ensure!(
         baseline.tools.iter().eq(expected.iter()),

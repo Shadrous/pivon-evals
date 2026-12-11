@@ -16,6 +16,9 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
   - `cases.toml` — core SLM capability & edge-case suite (44 cases)
   - `regression.toml` — active regression suite (5 cases; 19 cases that passed 100% across all models for 3 consecutive waves were retired)
   - `context.toml` — long-conversation recall, supersession, and grounding suite (12 cases)
+  - `harness_v2.toml` — harness-v2 security/denial-semantics suite (10 cases; `max_calls` counts non-denied executed calls)
+  - `routing_compare.toml` — routing on/off comparison suite (12 cases)
+  - `multilingual_smoke.toml` — four-language structural tool-reachability smoke suite (4 cases)
   - `chores/chores.toml` & `chores/unseen_release_chores.toml` — real-profile end-to-end chore suites
   - `decisions.toml` — multilingual structural routing cases, including stored-result follow-ups
 - `reports/evals/` — latest eval JSONs and [`README.md`](reports/evals/README.md) (older waves archived under `reports/evals/archive/`)
