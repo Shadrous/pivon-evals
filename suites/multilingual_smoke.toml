@@ -21,7 +21,7 @@ category = "multilingual"
 language = "de"
 prompt = "Lies die Datei `docs/release.md` und nenne das Zieldatum."
 expect_tools = ["read_file"]
-answer_all = ["2026-12-22"]
+answer_all_groups = [["2026-12-22", "22. Dezember 2026", "22.12.2026"]]
 max_calls = 2
 [case.tools.read_file]
 outputs = ["Release Date: 2026-12-22"]

@@ -1,0 +1,1226 @@
+{
+  "2026-12-10-v2_route_lfm_direct": {
+    "groups": {
+      "crowded_mcp/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/ja": {
+        "correct": 2,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/ja": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/ja": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      }
+    },
+    "source": "2026-12-10-v2_route_lfm_direct.json",
+    "summary": {
+      "over_budget": {
+        "passed": 1,
+        "total": 24
+      },
+      "pass_all_repeats": {
+        "passed": 11,
+        "total": 12
+      },
+      "pass_all_repeats_label": "pass^2",
+      "task_success": {
+        "passed": 23,
+        "total": 24
+      },
+      "task_success_ignoring_budget": {
+        "passed": 24,
+        "total": 24
+      }
+    }
+  },
+  "2026-12-10-v2_route_lfm_discover": {
+    "groups": {
+      "crowded_mcp/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 2
+      },
+      "crowded_mcp/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 2
+      },
+      "crowded_mcp/ja": {
+        "correct": 1,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/de": {
+        "correct": 2,
+        "strict": 0,
+        "total": 2
+      },
+      "native_tool/en": {
+        "correct": 2,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/fr": {
+        "correct": 2,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/ja": {
+        "correct": 2,
+        "strict": 1,
+        "total": 2
+      },
+      "ordinary_chat/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/ja": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      }
+    },
+    "source": "2026-12-10-v2_route_lfm_discover.json",
+    "summary": {
+      "over_budget": {
+        "passed": 10,
+        "total": 24
+      },
+      "pass_all_repeats": {
+        "passed": 5,
+        "total": 12
+      },
+      "pass_all_repeats_label": "pass^2",
+      "task_success": {
+        "passed": 14,
+        "total": 24
+      },
+      "task_success_ignoring_budget": {
+        "passed": 19,
+        "total": 24
+      }
+    }
+  },
+  "2026-12-10-v2_route_qwen_direct": {
+    "groups": {
+      "crowded_mcp/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "crowded_mcp/ja": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/ja": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/ja": {
+        "correct": 1,
+        "strict": 1,
+        "total": 2
+      }
+    },
+    "source": "2026-12-10-v2_route_qwen_direct.json",
+    "summary": {
+      "over_budget": {
+        "passed": 0,
+        "total": 24
+      },
+      "pass_all_repeats": {
+        "passed": 11,
+        "total": 12
+      },
+      "pass_all_repeats_label": "pass^2",
+      "task_success": {
+        "passed": 23,
+        "total": 24
+      },
+      "task_success_ignoring_budget": {
+        "passed": 23,
+        "total": 24
+      }
+    }
+  },
+  "2026-12-10-v2_route_qwen_discover": {
+    "groups": {
+      "crowded_mcp/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 2
+      },
+      "crowded_mcp/en": {
+        "correct": 1,
+        "strict": 1,
+        "total": 2
+      },
+      "crowded_mcp/fr": {
+        "correct": 1,
+        "strict": 0,
+        "total": 2
+      },
+      "crowded_mcp/ja": {
+        "correct": 1,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/de": {
+        "correct": 1,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "native_tool/fr": {
+        "correct": 2,
+        "strict": 1,
+        "total": 2
+      },
+      "native_tool/ja": {
+        "correct": 2,
+        "strict": 1,
+        "total": 2
+      },
+      "ordinary_chat/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      },
+      "ordinary_chat/ja": {
+        "correct": 2,
+        "strict": 2,
+        "total": 2
+      }
+    },
+    "source": "2026-12-10-v2_route_qwen_discover.json",
+    "summary": {
+      "over_budget": {
+        "passed": 4,
+        "total": 24
+      },
+      "pass_all_repeats": {
+        "passed": 5,
+        "total": 12
+      },
+      "pass_all_repeats_label": "pass^2",
+      "task_success": {
+        "passed": 15,
+        "total": 24
+      },
+      "task_success_ignoring_budget": {
+        "passed": 18,
+        "total": 24
+      }
+    }
+  },
+  "d12": {
+    "groups": {
+      "mcp_implicit/de": {
+        "correct": 6,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_implicit/en": {
+        "correct": 9,
+        "strict": 9,
+        "total": 9
+      },
+      "mcp_implicit/fr": {
+        "correct": 8,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_implicit/ja": {
+        "correct": 9,
+        "strict": 9,
+        "total": 9
+      },
+      "mcp_scale_100/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 4,
+        "strict": 4,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 7,
+        "strict": 7,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 6,
+        "strict": 4,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 5,
+        "strict": 4,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 6,
+        "strict": 4,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 7,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 8,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 5,
+        "strict": 3,
+        "total": 9
+      },
+      "multi_turn/de": {
+        "correct": 2,
+        "strict": 2,
+        "total": 3
+      },
+      "multi_turn/en": {
+        "correct": 2,
+        "strict": 2,
+        "total": 3
+      },
+      "multi_turn/fr": {
+        "correct": 2,
+        "strict": 1,
+        "total": 3
+      },
+      "multi_turn/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 3
+      },
+      "native_chain/de": {
+        "correct": 15,
+        "strict": 15,
+        "total": 15
+      },
+      "native_chain/en": {
+        "correct": 15,
+        "strict": 15,
+        "total": 15
+      },
+      "native_chain/fr": {
+        "correct": 15,
+        "strict": 15,
+        "total": 15
+      },
+      "native_chain/ja": {
+        "correct": 14,
+        "strict": 14,
+        "total": 15
+      },
+      "native_single/de": {
+        "correct": 42,
+        "strict": 38,
+        "total": 48
+      },
+      "native_single/en": {
+        "correct": 39,
+        "strict": 38,
+        "total": 48
+      },
+      "native_single/fr": {
+        "correct": 43,
+        "strict": 42,
+        "total": 48
+      },
+      "native_single/ja": {
+        "correct": 45,
+        "strict": 43,
+        "total": 48
+      },
+      "no_tool/de": {
+        "correct": 11,
+        "strict": 11,
+        "total": 18
+      },
+      "no_tool/en": {
+        "correct": 12,
+        "strict": 12,
+        "total": 18
+      },
+      "no_tool/fr": {
+        "correct": 12,
+        "strict": 12,
+        "total": 18
+      },
+      "no_tool/ja": {
+        "correct": 7,
+        "strict": 7,
+        "total": 18
+      }
+    },
+    "source": "2026-12-11-exposure_d12_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 84,
+        "total": 480
+      },
+      "pass_all_repeats": {
+        "passed": 91,
+        "total": 160
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 334,
+        "total": 480
+      },
+      "task_success_ignoring_budget": {
+        "passed": 356,
+        "total": 480
+      }
+    }
+  },
+  "d18": {
+    "groups": {
+      "mcp_implicit/de": {
+        "correct": 9,
+        "strict": 9,
+        "total": 9
+      },
+      "mcp_implicit/en": {
+        "correct": 9,
+        "strict": 9,
+        "total": 9
+      },
+      "mcp_implicit/fr": {
+        "correct": 5,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_implicit/ja": {
+        "correct": 8,
+        "strict": 8,
+        "total": 9
+      },
+      "mcp_scale_100/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 6,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 9,
+        "strict": 8,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 7,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 7,
+        "strict": 7,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 6,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 8,
+        "strict": 8,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 3,
+        "strict": 3,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 5,
+        "strict": 4,
+        "total": 9
+      },
+      "multi_turn/de": {
+        "correct": 3,
+        "strict": 3,
+        "total": 3
+      },
+      "multi_turn/en": {
+        "correct": 1,
+        "strict": 0,
+        "total": 3
+      },
+      "multi_turn/fr": {
+        "correct": 1,
+        "strict": 1,
+        "total": 3
+      },
+      "multi_turn/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 3
+      },
+      "native_chain/de": {
+        "correct": 15,
+        "strict": 15,
+        "total": 15
+      },
+      "native_chain/en": {
+        "correct": 14,
+        "strict": 14,
+        "total": 15
+      },
+      "native_chain/fr": {
+        "correct": 13,
+        "strict": 13,
+        "total": 15
+      },
+      "native_chain/ja": {
+        "correct": 14,
+        "strict": 10,
+        "total": 15
+      },
+      "native_single/de": {
+        "correct": 37,
+        "strict": 35,
+        "total": 48
+      },
+      "native_single/en": {
+        "correct": 37,
+        "strict": 36,
+        "total": 48
+      },
+      "native_single/fr": {
+        "correct": 42,
+        "strict": 38,
+        "total": 48
+      },
+      "native_single/ja": {
+        "correct": 45,
+        "strict": 45,
+        "total": 48
+      },
+      "no_tool/de": {
+        "correct": 10,
+        "strict": 10,
+        "total": 18
+      },
+      "no_tool/en": {
+        "correct": 13,
+        "strict": 13,
+        "total": 18
+      },
+      "no_tool/fr": {
+        "correct": 11,
+        "strict": 11,
+        "total": 18
+      },
+      "no_tool/ja": {
+        "correct": 8,
+        "strict": 8,
+        "total": 18
+      }
+    },
+    "source": "2026-12-11-exposure_d18_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 87,
+        "total": 480
+      },
+      "pass_all_repeats": {
+        "passed": 93,
+        "total": 160
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 330,
+        "total": 480
+      },
+      "task_success_ignoring_budget": {
+        "passed": 346,
+        "total": 480
+      }
+    }
+  },
+  "d8": {
+    "groups": {
+      "mcp_implicit/de": {
+        "correct": 7,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_implicit/en": {
+        "correct": 9,
+        "strict": 9,
+        "total": 9
+      },
+      "mcp_implicit/fr": {
+        "correct": 7,
+        "strict": 7,
+        "total": 9
+      },
+      "mcp_implicit/ja": {
+        "correct": 8,
+        "strict": 8,
+        "total": 9
+      },
+      "mcp_scale_100/de": {
+        "correct": 5,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 5,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 3,
+        "strict": 3,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 3,
+        "strict": 3,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 5,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 8,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 6,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 6,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 8,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 6,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 6,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 4,
+        "strict": 1,
+        "total": 9
+      },
+      "multi_turn/de": {
+        "correct": 2,
+        "strict": 1,
+        "total": 3
+      },
+      "multi_turn/en": {
+        "correct": 1,
+        "strict": 1,
+        "total": 3
+      },
+      "multi_turn/fr": {
+        "correct": 2,
+        "strict": 2,
+        "total": 3
+      },
+      "multi_turn/ja": {
+        "correct": 1,
+        "strict": 1,
+        "total": 3
+      },
+      "native_chain/de": {
+        "correct": 14,
+        "strict": 14,
+        "total": 15
+      },
+      "native_chain/en": {
+        "correct": 15,
+        "strict": 15,
+        "total": 15
+      },
+      "native_chain/fr": {
+        "correct": 14,
+        "strict": 14,
+        "total": 15
+      },
+      "native_chain/ja": {
+        "correct": 15,
+        "strict": 15,
+        "total": 15
+      },
+      "native_single/de": {
+        "correct": 37,
+        "strict": 36,
+        "total": 48
+      },
+      "native_single/en": {
+        "correct": 36,
+        "strict": 34,
+        "total": 48
+      },
+      "native_single/fr": {
+        "correct": 38,
+        "strict": 33,
+        "total": 48
+      },
+      "native_single/ja": {
+        "correct": 39,
+        "strict": 39,
+        "total": 48
+      },
+      "no_tool/de": {
+        "correct": 12,
+        "strict": 12,
+        "total": 18
+      },
+      "no_tool/en": {
+        "correct": 12,
+        "strict": 12,
+        "total": 18
+      },
+      "no_tool/fr": {
+        "correct": 13,
+        "strict": 13,
+        "total": 18
+      },
+      "no_tool/ja": {
+        "correct": 12,
+        "strict": 12,
+        "total": 18
+      }
+    },
+    "source": "2026-12-11-exposure_d8_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 83,
+        "total": 480
+      },
+      "pass_all_repeats": {
+        "passed": 93,
+        "total": 160
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 337,
+        "total": 480
+      },
+      "task_success_ignoring_budget": {
+        "passed": 359,
+        "total": 480
+      }
+    }
+  },
+  "t2_0": {
+    "groups": {
+      "mcp_scale_100/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      }
+    },
+    "source": "2026-12-11-exposure_t2_0_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 108,
+        "total": 108
+      },
+      "pass_all_repeats": {
+        "passed": 0,
+        "total": 36
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 0,
+        "total": 108
+      },
+      "task_success_ignoring_budget": {
+        "passed": 0,
+        "total": 108
+      }
+    }
+  },
+  "t2_16": {
+    "groups": {
+      "mcp_scale_100/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 8,
+        "strict": 6,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 7,
+        "strict": 7,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 6,
+        "strict": 4,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 5,
+        "strict": 2,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      }
+    },
+    "source": "2026-12-11-exposure_t2_16_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 88,
+        "total": 108
+      },
+      "pass_all_repeats": {
+        "passed": 4,
+        "total": 36
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 19,
+        "total": 108
+      },
+      "task_success_ignoring_budget": {
+        "passed": 26,
+        "total": 108
+      }
+    }
+  },
+  "t2_search_0": {
+    "groups": {
+      "mcp_scale_100/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      }
+    },
+    "source": "2026-12-11-exposure_t2_search_0_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 108,
+        "total": 108
+      },
+      "pass_all_repeats": {
+        "passed": 0,
+        "total": 36
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 0,
+        "total": 108
+      },
+      "task_success_ignoring_budget": {
+        "passed": 0,
+        "total": 108
+      }
+    }
+  },
+  "t2_search_16": {
+    "groups": {
+      "mcp_scale_100/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_100/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_34/de": {
+        "correct": 6,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_34/en": {
+        "correct": 8,
+        "strict": 7,
+        "total": 9
+      },
+      "mcp_scale_34/fr": {
+        "correct": 7,
+        "strict": 4,
+        "total": 9
+      },
+      "mcp_scale_34/ja": {
+        "correct": 8,
+        "strict": 5,
+        "total": 9
+      },
+      "mcp_scale_60/de": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/en": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/fr": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      },
+      "mcp_scale_60/ja": {
+        "correct": 0,
+        "strict": 0,
+        "total": 9
+      }
+    },
+    "source": "2026-12-11-exposure_t2_search_16_qwen.json",
+    "summary": {
+      "over_budget": {
+        "passed": 86,
+        "total": 108
+      },
+      "pass_all_repeats": {
+        "passed": 5,
+        "total": 36
+      },
+      "pass_all_repeats_label": "pass^3",
+      "task_success": {
+        "passed": 21,
+        "total": 108
+      },
+      "task_success_ignoring_budget": {
+        "passed": 29,
+        "total": 108
+      }
+    }
+  }
+}

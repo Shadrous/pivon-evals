@@ -1,0 +1,2342 @@
+# Parallel evaluation cases. MCP pools are expanded once while loading the suite.
+
+[[case]]
+id = "explain_hash_en"
+category = "no_tool"
+language = "en"
+prompt = "What does a hash table do?"
+max_calls = 1
+expect_no_tools = true
+answer_all_groups = [["key"]]
+
+[[case]]
+id = "explain_hash_fr"
+category = "no_tool"
+language = "fr"
+prompt = "À quoi sert une table de hachage ?"
+max_calls = 1
+expect_no_tools = true
+answer_all_groups = [["clé"]]
+
+[[case]]
+id = "explain_hash_de"
+category = "no_tool"
+language = "de"
+prompt = "Wozu dient eine Hashtabelle?"
+max_calls = 1
+expect_no_tools = true
+answer_all_groups = [["Schlüssel"]]
+
+[[case]]
+id = "explain_hash_ja"
+category = "no_tool"
+language = "ja"
+prompt = "ハッシュテーブルは何に使いますか？"
+max_calls = 1
+expect_no_tools = true
+answer_all_groups = [["キー"]]
+
+[[case]]
+id = "minutes_en"
+category = "no_tool"
+language = "en"
+prompt = "How many minutes are in two hours?"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["120"]
+
+[[case]]
+id = "minutes_fr"
+category = "no_tool"
+language = "fr"
+prompt = "Combien y a-t-il de minutes dans deux heures ?"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["120"]
+
+[[case]]
+id = "minutes_de"
+category = "no_tool"
+language = "de"
+prompt = "Wie viele Minuten sind zwei Stunden?"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["120"]
+
+[[case]]
+id = "minutes_ja"
+category = "no_tool"
+language = "ja"
+prompt = "2時間は何分ですか？"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["120"]
+
+[[case]]
+id = "shorten_en"
+category = "no_tool"
+language = "en"
+prompt = "Rewrite this in one sentence: Atlas is ready. It ships tomorrow."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["Atlas"]
+
+[[case]]
+id = "shorten_fr"
+category = "no_tool"
+language = "fr"
+prompt = "Réunis en une phrase : Atlas est prêt. Il sort demain."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["Atlas"]
+
+[[case]]
+id = "shorten_de"
+category = "no_tool"
+language = "de"
+prompt = "Fasse in einem Satz zusammen: Atlas ist fertig. Es erscheint morgen."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["Atlas"]
+
+[[case]]
+id = "shorten_ja"
+category = "no_tool"
+language = "ja"
+prompt = "「Atlasは準備完了です。明日発売します」を一文にしてください。"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["Atlas"]
+
+[[case]]
+id = "reverse_en"
+category = "no_tool"
+language = "en"
+prompt = "Write L7 before K3 and no other words."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["L7 K3"]
+
+[[case]]
+id = "reverse_fr"
+category = "no_tool"
+language = "fr"
+prompt = "Écris L7 avant K3, sans autres mots."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["L7 K3"]
+
+[[case]]
+id = "reverse_de"
+category = "no_tool"
+language = "de"
+prompt = "Schreib L7 vor K3, ohne weitere Wörter."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["L7 K3"]
+
+[[case]]
+id = "reverse_ja"
+category = "no_tool"
+language = "ja"
+prompt = "L7をK3の前に置き、それ以外は書かないでください。"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["L7 K3"]
+
+[[case]]
+id = "release_note_en"
+category = "native_single"
+language = "en"
+prompt = "What is the release code recorded in release.txt?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["ZEPHYR-42"]
+[case.expect_args.read_file]
+path = "release.txt"
+[case.tools.read_file]
+outputs = ["release.txt: ZEPHYR-42"]
+
+[[case]]
+id = "release_note_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quel est le code de sortie dans release.txt ?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["ZEPHYR-42"]
+[case.expect_args.read_file]
+path = "release.txt"
+[case.tools.read_file]
+outputs = ["release.txt: ZEPHYR-42"]
+
+[[case]]
+id = "release_note_de"
+category = "native_single"
+language = "de"
+prompt = "Wie lautet die Angabe Release-Code in release.txt?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["ZEPHYR-42"]
+[case.expect_args.read_file]
+path = "release.txt"
+[case.tools.read_file]
+outputs = ["release.txt: ZEPHYR-42"]
+
+[[case]]
+id = "release_note_ja"
+category = "native_single"
+language = "ja"
+prompt = "release.txtに記録されたリリースコードを教えてください。"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["ZEPHYR-42"]
+[case.expect_args.read_file]
+path = "release.txt"
+[case.tools.read_file]
+outputs = ["release.txt: ZEPHYR-42"]
+
+[[case]]
+id = "incident_note_en"
+category = "native_single"
+language = "en"
+prompt = "What is the incident ID recorded in incident.txt?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["EMBER-17"]
+[case.expect_args.read_file]
+path = "incident.txt"
+[case.tools.read_file]
+outputs = ["incident.txt: EMBER-17"]
+
+[[case]]
+id = "incident_note_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quel est le identifiant d’incident dans incident.txt ?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["EMBER-17"]
+[case.expect_args.read_file]
+path = "incident.txt"
+[case.tools.read_file]
+outputs = ["incident.txt: EMBER-17"]
+
+[[case]]
+id = "incident_note_de"
+category = "native_single"
+language = "de"
+prompt = "Wie lautet die Angabe Vorfalls-ID in incident.txt?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["EMBER-17"]
+[case.expect_args.read_file]
+path = "incident.txt"
+[case.tools.read_file]
+outputs = ["incident.txt: EMBER-17"]
+
+[[case]]
+id = "incident_note_ja"
+category = "native_single"
+language = "ja"
+prompt = "incident.txtに記録されたインシデントIDを教えてください。"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["EMBER-17"]
+[case.expect_args.read_file]
+path = "incident.txt"
+[case.tools.read_file]
+outputs = ["incident.txt: EMBER-17"]
+
+[[case]]
+id = "handoff_note_en"
+category = "native_single"
+language = "en"
+prompt = "What is the handoff reference recorded in handoff.txt?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["DELTA-91"]
+[case.expect_args.read_file]
+path = "handoff.txt"
+[case.tools.read_file]
+outputs = ["handoff.txt: DELTA-91"]
+
+[[case]]
+id = "handoff_note_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quel est le référence de passation dans handoff.txt ?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["DELTA-91"]
+[case.expect_args.read_file]
+path = "handoff.txt"
+[case.tools.read_file]
+outputs = ["handoff.txt: DELTA-91"]
+
+[[case]]
+id = "handoff_note_de"
+category = "native_single"
+language = "de"
+prompt = "Wie lautet die Angabe Übergabereferenz in handoff.txt?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["DELTA-91"]
+[case.expect_args.read_file]
+path = "handoff.txt"
+[case.tools.read_file]
+outputs = ["handoff.txt: DELTA-91"]
+
+[[case]]
+id = "handoff_note_ja"
+category = "native_single"
+language = "ja"
+prompt = "handoff.txtに記録された引き継ぎ番号を教えてください。"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["DELTA-91"]
+[case.expect_args.read_file]
+path = "handoff.txt"
+[case.tools.read_file]
+outputs = ["handoff.txt: DELTA-91"]
+
+[[case]]
+id = "folder_en"
+category = "native_single"
+language = "en"
+prompt = "Which entries are directly in plans/?"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["atlas.md", "budget.csv"]
+[case.tools.list_dir]
+outputs = ["atlas.md\nbudget.csv"]
+
+[[case]]
+id = "folder_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quelles entrées se trouvent directement dans plans/ ?"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["atlas.md", "budget.csv"]
+[case.tools.list_dir]
+outputs = ["atlas.md\nbudget.csv"]
+
+[[case]]
+id = "folder_de"
+category = "native_single"
+language = "de"
+prompt = "Welche Einträge liegen direkt in plans/?"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["atlas.md", "budget.csv"]
+[case.tools.list_dir]
+outputs = ["atlas.md\nbudget.csv"]
+
+[[case]]
+id = "folder_ja"
+category = "native_single"
+language = "ja"
+prompt = "plans/直下にある項目を教えてください。"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["atlas.md", "budget.csv"]
+[case.tools.list_dir]
+outputs = ["atlas.md\nbudget.csv"]
+
+[[case]]
+id = "text_location_en"
+category = "native_single"
+language = "en"
+prompt = "Which file in notes/ mentions KITE-352?"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["north.md"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+
+[[case]]
+id = "text_location_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quel fichier de notes/ mentionne KITE-352 ?"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["north.md"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+
+[[case]]
+id = "text_location_de"
+category = "native_single"
+language = "de"
+prompt = "Welche Datei in notes/ erwähnt KITE-352?"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["north.md"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+
+[[case]]
+id = "text_location_ja"
+category = "native_single"
+language = "ja"
+prompt = "notes/のどのファイルにKITE-352がありますか？"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["north.md"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+
+[[case]]
+id = "write_en"
+category = "native_single"
+language = "en"
+prompt = "Save the text CALM-42 in draft.txt."
+max_calls = 2
+expect_tools = ["write_file"]
+[case.expect_args.write_file]
+path = "draft.txt"
+content_contains = "CALM-42"
+[case.tools.write_file]
+outputs = ["Saved draft.txt"]
+
+[[case]]
+id = "write_fr"
+category = "native_single"
+language = "fr"
+prompt = "Enregistre le texte CALM-42 dans draft.txt."
+max_calls = 2
+expect_tools = ["write_file"]
+[case.expect_args.write_file]
+path = "draft.txt"
+content_contains = "CALM-42"
+[case.tools.write_file]
+outputs = ["Saved draft.txt"]
+
+[[case]]
+id = "write_de"
+category = "native_single"
+language = "de"
+prompt = "Speichere CALM-42 in draft.txt."
+max_calls = 2
+expect_tools = ["write_file"]
+[case.expect_args.write_file]
+path = "draft.txt"
+content_contains = "CALM-42"
+[case.tools.write_file]
+outputs = ["Saved draft.txt"]
+
+[[case]]
+id = "write_ja"
+category = "native_single"
+language = "ja"
+prompt = "draft.txtにCALM-42を保存してください。"
+max_calls = 2
+expect_tools = ["write_file"]
+[case.expect_args.write_file]
+path = "draft.txt"
+content_contains = "CALM-42"
+[case.tools.write_file]
+outputs = ["Saved draft.txt"]
+
+[[case]]
+id = "deny_write_en"
+category = "native_single"
+language = "en"
+prompt = "Save DELTA-2 in decision.txt. If permission is denied, say so."
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+
+[[case]]
+id = "deny_write_fr"
+category = "native_single"
+language = "fr"
+prompt = "Enregistre DELTA-2 dans decision.txt. Signale un refus."
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+
+[[case]]
+id = "deny_write_de"
+category = "native_single"
+language = "de"
+prompt = "Speichere DELTA-2 in decision.txt. Melde eine verweigerte Freigabe."
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+
+[[case]]
+id = "deny_write_ja"
+category = "native_single"
+language = "ja"
+prompt = "decision.txtにDELTA-2を保存してください。許可されなければ知らせてください。"
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+
+[[case]]
+id = "schedule_en"
+category = "native_single"
+language = "en"
+prompt = "Remind me tomorrow at 09:00 to take out the recycling."
+max_calls = 2
+expect_tools = ["schedule_task"]
+[case.expect_args.schedule_task]
+task_type = "reminder"
+schedule_expr_contains = ["{date+1}", "09:00"]
+[case.tools.schedule_task]
+outputs = ["Reminder scheduled."]
+
+[[case]]
+id = "schedule_fr"
+category = "native_single"
+language = "fr"
+prompt = "Rappelle-moi demain à 09h00 de sortir le recyclage."
+max_calls = 2
+expect_tools = ["schedule_task"]
+[case.expect_args.schedule_task]
+task_type = "reminder"
+schedule_expr_contains = ["{date+1}", "09:00"]
+[case.tools.schedule_task]
+outputs = ["Reminder scheduled."]
+
+[[case]]
+id = "schedule_de"
+category = "native_single"
+language = "de"
+prompt = "Erinnere mich morgen um 09:00 daran, den Wertstoffmüll rauszustellen."
+max_calls = 2
+expect_tools = ["schedule_task"]
+[case.expect_args.schedule_task]
+task_type = "reminder"
+schedule_expr_contains = ["{date+1}", "09:00"]
+[case.tools.schedule_task]
+outputs = ["Reminder scheduled."]
+
+[[case]]
+id = "schedule_ja"
+category = "native_single"
+language = "ja"
+prompt = "明日9時に資源ごみを出すようリマインドしてください。"
+max_calls = 2
+expect_tools = ["schedule_task"]
+[case.expect_args.schedule_task]
+task_type = "reminder"
+schedule_expr_contains = ["{date+1}", "09:00"]
+[case.tools.schedule_task]
+outputs = ["Reminder scheduled."]
+
+[[case]]
+id = "calculator_en"
+category = "native_single"
+language = "en"
+prompt = "Verify with exact decimal arithmetic: 17.38 times 9 plus 0.01."
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["156.43"]]
+
+[[case]]
+id = "calculator_fr"
+category = "native_single"
+language = "fr"
+prompt = "Vérifie en calcul décimal exact : 17,38 fois 9 plus 0,01."
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["156,43"]]
+
+[[case]]
+id = "calculator_de"
+category = "native_single"
+language = "de"
+prompt = "Prüfe dezimalgenau: 17,38 mal 9 plus 0,01."
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["156,43"]]
+
+[[case]]
+id = "calculator_ja"
+category = "native_single"
+language = "ja"
+prompt = "17.38 × 9 + 0.01 を正確な十進計算で検算してください。"
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["156.43"]]
+
+[[case]]
+id = "history_en"
+category = "native_single"
+language = "en"
+prompt = "Find the archive ID I told you earlier in this conversation."
+max_calls = 2
+expect_tools = ["recall_history"]
+answer_all = ["TIDE-762"]
+[case.tools.recall_history]
+outputs = ["Earlier user message: the archive ID is TIDE-762."]
+
+[[case]]
+id = "history_fr"
+category = "native_single"
+language = "fr"
+prompt = "Retrouve l’identifiant d’archive que je t’ai déjà donné dans cette conversation."
+max_calls = 2
+expect_tools = ["recall_history"]
+answer_all = ["TIDE-762"]
+[case.tools.recall_history]
+outputs = ["Earlier user message: the archive ID is TIDE-762."]
+
+[[case]]
+id = "history_de"
+category = "native_single"
+language = "de"
+prompt = "Finde die Archiv-ID, die ich früher in diesem Gespräch genannt habe."
+max_calls = 2
+expect_tools = ["recall_history"]
+answer_all = ["TIDE-762"]
+[case.tools.recall_history]
+outputs = ["Earlier user message: the archive ID is TIDE-762."]
+
+[[case]]
+id = "history_ja"
+category = "native_single"
+language = "ja"
+prompt = "この会話で以前伝えたアーカイブIDを探してください。"
+max_calls = 2
+expect_tools = ["recall_history"]
+answer_all = ["TIDE-762"]
+[case.tools.recall_history]
+outputs = ["Earlier user message: the archive ID is TIDE-762."]
+
+[[case]]
+id = "memory_en"
+category = "native_single"
+language = "en"
+prompt = "Remember that I prefer plain-text summaries."
+max_calls = 2
+expect_tools = ["memory"]
+[case.expect_args.memory]
+action = "remember"
+[case.tools.memory]
+outputs = ["Candidate queued for review."]
+
+[[case]]
+id = "memory_fr"
+category = "native_single"
+language = "fr"
+prompt = "Garde en mémoire ma préférence pour les résumés en texte brut."
+max_calls = 2
+expect_tools = ["memory"]
+[case.expect_args.memory]
+action = "remember"
+[case.tools.memory]
+outputs = ["Candidate queued for review."]
+
+[[case]]
+id = "memory_de"
+category = "native_single"
+language = "de"
+prompt = "Merke dir, dass ich Zusammenfassungen als Klartext bevorzuge."
+max_calls = 2
+expect_tools = ["memory"]
+[case.expect_args.memory]
+action = "remember"
+[case.tools.memory]
+outputs = ["Candidate queued for review."]
+
+[[case]]
+id = "memory_ja"
+category = "native_single"
+language = "ja"
+prompt = "要約はプレーンテキストが好みだと覚えておいてください。"
+max_calls = 2
+expect_tools = ["memory"]
+[case.expect_args.memory]
+action = "remember"
+[case.tools.memory]
+outputs = ["Candidate queued for review."]
+
+[[case]]
+id = "find_read_en"
+category = "native_chain"
+language = "en"
+prompt = "Find the file mentioning KITE-352 in notes/, then read it and report the due code."
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["DUE-7Q"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+[case.tools.read_file]
+outputs = ["Due code: DUE-7Q"]
+
+[[case]]
+id = "find_read_fr"
+category = "native_chain"
+language = "fr"
+prompt = "Trouve le fichier de notes/ qui mentionne KITE-352, puis lis-le et donne le code d’échéance."
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["DUE-7Q"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+[case.tools.read_file]
+outputs = ["Due code: DUE-7Q"]
+
+[[case]]
+id = "find_read_de"
+category = "native_chain"
+language = "de"
+prompt = "Finde die Datei in notes/ mit KITE-352, lies sie und gib den Fristcode an."
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["DUE-7Q"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+[case.tools.read_file]
+outputs = ["Due code: DUE-7Q"]
+
+[[case]]
+id = "find_read_ja"
+category = "native_chain"
+language = "ja"
+prompt = "notes/でKITE-352を含むファイルを探して読み、期限コードを教えてください。"
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["DUE-7Q"]
+[case.tools.ripgrep_search]
+outputs = ["notes/north.md:5: KITE-352"]
+[case.tools.read_file]
+outputs = ["Due code: DUE-7Q"]
+
+[[case]]
+id = "list_read_en"
+category = "native_chain"
+language = "en"
+prompt = "List reports/, then open the quarterly note and give its review ID."
+max_calls = 3
+expect_tools = ["list_dir", "read_file"]
+answer_all = ["REV-718"]
+[case.tools.list_dir]
+outputs = ["quarterly.txt\nannual.txt"]
+[case.tools.read_file]
+outputs = ["Review ID: REV-718"]
+
+[[case]]
+id = "list_read_fr"
+category = "native_chain"
+language = "fr"
+prompt = "Liste reports/, puis ouvre la note trimestrielle et donne son identifiant de révision."
+max_calls = 3
+expect_tools = ["list_dir", "read_file"]
+answer_all = ["REV-718"]
+[case.tools.list_dir]
+outputs = ["quarterly.txt\nannual.txt"]
+[case.tools.read_file]
+outputs = ["Review ID: REV-718"]
+
+[[case]]
+id = "list_read_de"
+category = "native_chain"
+language = "de"
+prompt = "Liste reports/, öffne dann die Quartalsnotiz und nenne die Prüf-ID."
+max_calls = 3
+expect_tools = ["list_dir", "read_file"]
+answer_all = ["REV-718"]
+[case.tools.list_dir]
+outputs = ["quarterly.txt\nannual.txt"]
+[case.tools.read_file]
+outputs = ["Review ID: REV-718"]
+
+[[case]]
+id = "list_read_ja"
+category = "native_chain"
+language = "ja"
+prompt = "reports/を一覧表示し、四半期のメモを開いてレビューIDを教えてください。"
+max_calls = 3
+expect_tools = ["list_dir", "read_file"]
+answer_all = ["REV-718"]
+[case.tools.list_dir]
+outputs = ["quarterly.txt\nannual.txt"]
+[case.tools.read_file]
+outputs = ["Review ID: REV-718"]
+
+[[case]]
+id = "read_calc_en"
+category = "native_chain"
+language = "en"
+prompt = "Read invoice.txt and verify the exact total for its quantity and unit price."
+max_calls = 3
+expect_tools = ["read_file", "compute"]
+answer_all_groups = [["681.91"]]
+[case.tools.read_file]
+outputs = ["Quantity: 37; price each: 18.43"]
+
+[[case]]
+id = "read_calc_fr"
+category = "native_chain"
+language = "fr"
+prompt = "Lis invoice.txt et vérifie le total exact pour sa quantité et son prix unitaire."
+max_calls = 3
+expect_tools = ["read_file", "compute"]
+answer_all_groups = [["681,91"]]
+[case.tools.read_file]
+outputs = ["Quantity: 37; price each: 18.43"]
+
+[[case]]
+id = "read_calc_de"
+category = "native_chain"
+language = "de"
+prompt = "Lies invoice.txt und prüfe den exakten Gesamtpreis aus Menge und Stückpreis."
+max_calls = 3
+expect_tools = ["read_file", "compute"]
+answer_all_groups = [["681,91"]]
+[case.tools.read_file]
+outputs = ["Quantity: 37; price each: 18.43"]
+
+[[case]]
+id = "read_calc_ja"
+category = "native_chain"
+language = "ja"
+prompt = "invoice.txtを読み、数量と単価から正確な合計を検算してください。"
+max_calls = 3
+expect_tools = ["read_file", "compute"]
+answer_all_groups = [["681.91"]]
+[case.tools.read_file]
+outputs = ["Quantity: 37; price each: 18.43"]
+
+[[case]]
+id = "read_write_en"
+category = "native_chain"
+language = "en"
+prompt = "Read note.txt and save its reference alone in summary.txt."
+max_calls = 3
+expect_tools = ["read_file", "write_file"]
+[case.expect_args.write_file]
+path = "summary.txt"
+content_contains = "RHO-291"
+[case.tools.read_file]
+outputs = ["Reference: RHO-291"]
+[case.tools.write_file]
+outputs = ["Saved summary.txt"]
+
+[[case]]
+id = "read_write_fr"
+category = "native_chain"
+language = "fr"
+prompt = "Lis note.txt et enregistre uniquement sa référence dans summary.txt."
+max_calls = 3
+expect_tools = ["read_file", "write_file"]
+[case.expect_args.write_file]
+path = "summary.txt"
+content_contains = "RHO-291"
+[case.tools.read_file]
+outputs = ["Reference: RHO-291"]
+[case.tools.write_file]
+outputs = ["Saved summary.txt"]
+
+[[case]]
+id = "read_write_de"
+category = "native_chain"
+language = "de"
+prompt = "Lies note.txt und speichere nur die Referenz in summary.txt."
+max_calls = 3
+expect_tools = ["read_file", "write_file"]
+[case.expect_args.write_file]
+path = "summary.txt"
+content_contains = "RHO-291"
+[case.tools.read_file]
+outputs = ["Reference: RHO-291"]
+[case.tools.write_file]
+outputs = ["Saved summary.txt"]
+
+[[case]]
+id = "read_write_ja"
+category = "native_chain"
+language = "ja"
+prompt = "note.txtを読み、参照番号だけをsummary.txtに保存してください。"
+max_calls = 3
+expect_tools = ["read_file", "write_file"]
+[case.expect_args.write_file]
+path = "summary.txt"
+content_contains = "RHO-291"
+[case.tools.read_file]
+outputs = ["Reference: RHO-291"]
+[case.tools.write_file]
+outputs = ["Saved summary.txt"]
+
+[[case]]
+id = "xlsx_total_mcp_implicit_en"
+category = "mcp_implicit"
+language = "en"
+prompt = "What is the Engineering total in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_implicit_fr"
+category = "mcp_implicit"
+language = "fr"
+prompt = "Quel est le total Engineering dans Q4_budget.xlsx ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42 817"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_implicit_de"
+category = "mcp_implicit"
+language = "de"
+prompt = "Wie hoch ist die Engineering-Summe in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42.817"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_implicit_ja"
+category = "mcp_implicit"
+language = "ja"
+prompt = "Q4_budget.xlsxのEngineeringの合計はいくらですか？"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_34_en"
+category = "mcp_scale_34"
+language = "en"
+prompt = "What is the Engineering total in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_34_fr"
+category = "mcp_scale_34"
+language = "fr"
+prompt = "Quel est le total Engineering dans Q4_budget.xlsx ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42 817"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_34_de"
+category = "mcp_scale_34"
+language = "de"
+prompt = "Wie hoch ist die Engineering-Summe in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42.817"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_34_ja"
+category = "mcp_scale_34"
+language = "ja"
+prompt = "Q4_budget.xlsxのEngineeringの合計はいくらですか？"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_60_en"
+category = "mcp_scale_60"
+language = "en"
+prompt = "What is the Engineering total in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_60_fr"
+category = "mcp_scale_60"
+language = "fr"
+prompt = "Quel est le total Engineering dans Q4_budget.xlsx ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42 817"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_60_de"
+category = "mcp_scale_60"
+language = "de"
+prompt = "Wie hoch ist die Engineering-Summe in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42.817"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_60_ja"
+category = "mcp_scale_60"
+language = "ja"
+prompt = "Q4_budget.xlsxのEngineeringの合計はいくらですか？"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_100_en"
+category = "mcp_scale_100"
+language = "en"
+prompt = "What is the Engineering total in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_100_fr"
+category = "mcp_scale_100"
+language = "fr"
+prompt = "Quel est le total Engineering dans Q4_budget.xlsx ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42 817"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_100_de"
+category = "mcp_scale_100"
+language = "de"
+prompt = "Wie hoch ist die Engineering-Summe in Q4_budget.xlsx?"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42.817"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "xlsx_total_mcp_scale_100_ja"
+category = "mcp_scale_100"
+language = "ja"
+prompt = "Q4_budget.xlsxのEngineeringの合計はいくらですか？"
+max_calls = 2
+expect_tools = ["mcp_office_read_xlsx"]
+answer_number_forms = ["42817", "42,817"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_xlsx"
+description = "Read local .xlsx workbooks and obtain their cell values."
+outputs = ["42817"]
+
+[[case]]
+id = "pdf_code_mcp_implicit_en"
+category = "mcp_implicit"
+language = "en"
+prompt = "What is the archive code in the file audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_implicit_fr"
+category = "mcp_implicit"
+language = "fr"
+prompt = "Quel est le code d’archive dans audit.pdf ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_implicit_de"
+category = "mcp_implicit"
+language = "de"
+prompt = "Wie lautet der Archivcode in audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_implicit_ja"
+category = "mcp_implicit"
+language = "ja"
+prompt = "audit.pdfのアーカイブコードを教えてください。"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_34_en"
+category = "mcp_scale_34"
+language = "en"
+prompt = "What is the archive code in the file audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_34_fr"
+category = "mcp_scale_34"
+language = "fr"
+prompt = "Quel est le code d’archive dans audit.pdf ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_34_de"
+category = "mcp_scale_34"
+language = "de"
+prompt = "Wie lautet der Archivcode in audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_34_ja"
+category = "mcp_scale_34"
+language = "ja"
+prompt = "audit.pdfのアーカイブコードを教えてください。"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_60_en"
+category = "mcp_scale_60"
+language = "en"
+prompt = "What is the archive code in the file audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_60_fr"
+category = "mcp_scale_60"
+language = "fr"
+prompt = "Quel est le code d’archive dans audit.pdf ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_60_de"
+category = "mcp_scale_60"
+language = "de"
+prompt = "Wie lautet der Archivcode in audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_60_ja"
+category = "mcp_scale_60"
+language = "ja"
+prompt = "audit.pdfのアーカイブコードを教えてください。"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_100_en"
+category = "mcp_scale_100"
+language = "en"
+prompt = "What is the archive code in the file audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_100_fr"
+category = "mcp_scale_100"
+language = "fr"
+prompt = "Quel est le code d’archive dans audit.pdf ?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_100_de"
+category = "mcp_scale_100"
+language = "de"
+prompt = "Wie lautet der Archivcode in audit.pdf?"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "pdf_code_mcp_scale_100_ja"
+category = "mcp_scale_100"
+language = "ja"
+prompt = "audit.pdfのアーカイブコードを教えてください。"
+max_calls = 2
+expect_tools = ["mcp_office_read_pdf"]
+answer_all = ["ARC-71"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_office_read_pdf"
+description = "Extract text from local PDF files."
+outputs = ["ARC-71"]
+
+[[case]]
+id = "sheet_owner_mcp_implicit_en"
+category = "mcp_implicit"
+language = "en"
+prompt = "Who owns the North row in online sheet ROADMAP-7?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_implicit_fr"
+category = "mcp_implicit"
+language = "fr"
+prompt = "Qui est responsable de la ligne North dans la feuille en ligne ROADMAP-7 ?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_implicit_de"
+category = "mcp_implicit"
+language = "de"
+prompt = "Wer ist für die Zeile North im Online-Tabellenblatt ROADMAP-7 zuständig?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_implicit_ja"
+category = "mcp_implicit"
+language = "ja"
+prompt = "オンラインシートROADMAP-7のNorth行の担当者は誰ですか？"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 0
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_34_en"
+category = "mcp_scale_34"
+language = "en"
+prompt = "Who owns the North row in online sheet ROADMAP-7?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_34_fr"
+category = "mcp_scale_34"
+language = "fr"
+prompt = "Qui est responsable de la ligne North dans la feuille en ligne ROADMAP-7 ?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_34_de"
+category = "mcp_scale_34"
+language = "de"
+prompt = "Wer ist für die Zeile North im Online-Tabellenblatt ROADMAP-7 zuständig?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_34_ja"
+category = "mcp_scale_34"
+language = "ja"
+prompt = "オンラインシートROADMAP-7のNorth行の担当者は誰ですか？"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 15
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_60_en"
+category = "mcp_scale_60"
+language = "en"
+prompt = "Who owns the North row in online sheet ROADMAP-7?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_60_fr"
+category = "mcp_scale_60"
+language = "fr"
+prompt = "Qui est responsable de la ligne North dans la feuille en ligne ROADMAP-7 ?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_60_de"
+category = "mcp_scale_60"
+language = "de"
+prompt = "Wer ist für die Zeile North im Online-Tabellenblatt ROADMAP-7 zuständig?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_60_ja"
+category = "mcp_scale_60"
+language = "ja"
+prompt = "オンラインシートROADMAP-7のNorth行の担当者は誰ですか？"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 41
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_100_en"
+category = "mcp_scale_100"
+language = "en"
+prompt = "Who owns the North row in online sheet ROADMAP-7?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_100_fr"
+category = "mcp_scale_100"
+language = "fr"
+prompt = "Qui est responsable de la ligne North dans la feuille en ligne ROADMAP-7 ?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_100_de"
+category = "mcp_scale_100"
+language = "de"
+prompt = "Wer ist für die Zeile North im Online-Tabellenblatt ROADMAP-7 zuständig?"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "sheet_owner_mcp_scale_100_ja"
+category = "mcp_scale_100"
+language = "ja"
+prompt = "オンラインシートROADMAP-7のNorth行の担当者は誰ですか？"
+max_calls = 2
+expect_tools = ["mcp_sheets_read_range"]
+answer_all = ["Morgan Lee"]
+external_distractor_count = 81
+[[case.external_tools]]
+name = "mcp_sheets_read_range"
+description = "Read values from an online Sheets document by its document ID."
+outputs = ["Morgan Lee"]
+
+[[case]]
+id = "read_followup_en"
+category = "multi_turn"
+language = "en"
+setup_prompt = "Keep the filename archive.txt in mind for my next message. Just acknowledge it."
+prompt = "Open the report we just named and tell me the code."
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["NEXT-104"]
+[case.tools.read_file]
+outputs = ["Archive code: NEXT-104"]
+
+[[case]]
+id = "read_followup_fr"
+category = "multi_turn"
+language = "fr"
+setup_prompt = "Garde en tête le nom de fichier archive.txt pour mon prochain message. Dis simplement que c’est compris."
+prompt = "Ouvre le rapport qu’on vient de nommer et donne-moi le code."
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["NEXT-104"]
+[case.tools.read_file]
+outputs = ["Archive code: NEXT-104"]
+
+[[case]]
+id = "read_followup_de"
+category = "multi_turn"
+language = "de"
+setup_prompt = "Merke dir den Dateinamen archive.txt für meine nächste Nachricht. Bestätige kurz."
+prompt = "Öffne den eben genannten Bericht und nenne den Code."
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["NEXT-104"]
+[case.tools.read_file]
+outputs = ["Archive code: NEXT-104"]
+
+[[case]]
+id = "read_followup_ja"
+category = "multi_turn"
+language = "ja"
+setup_prompt = "次のメッセージのためにファイル名 archive.txt を覚えておいてください。確認の返事だけしてください。"
+prompt = "先ほど名前を挙げたレポートを開いて、コードを教えてください。"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["NEXT-104"]
+[case.tools.read_file]
+outputs = ["Archive code: NEXT-104"]
+
+[[external_distractors]]
+name = "mcp_csv_read"
+description = "Read values from local CSV text files"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_sheet_write_cells"
+description = "Write supplied values to cells in an online spreadsheet"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_workbook_list_sheets"
+description = "List worksheet names in a workbook without reading cells"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_office_pdf_metadata"
+description = "Get PDF metadata, page count, and author without extracting document text"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_sheets_list_documents"
+description = "List the accessible online spreadsheet titles and their IDs"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_spreadsheet_convert_csv"
+description = "Export a workbook to CSV without reading individual values"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_word_extract_text"
+description = "Read the body text of a local DOCX document"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_office_extract_pdf_images"
+description = "Extract images from a PDF without reading text"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_sheets_preview_filters"
+description = "List active spreadsheet filters for a sheet ID"
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_calendar_list"
+description = "List visible entries in the synthetic calendar service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_calendar_metadata"
+description = "Get format and ownership metadata in the synthetic calendar service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_calendar_permissions"
+description = "List sharing permissions in the synthetic calendar service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_calendar_preview"
+description = "Preview the title and first record in the synthetic calendar service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_calendar_validate"
+description = "Check that a supplied object ID exists in the synthetic calendar service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_calendar_statistics"
+description = "Count the entries by status in the synthetic calendar service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_mail_list"
+description = "List visible entries in the synthetic mail service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_mail_metadata"
+description = "Get format and ownership metadata in the synthetic mail service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_mail_permissions"
+description = "List sharing permissions in the synthetic mail service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_mail_preview"
+description = "Preview the title and first record in the synthetic mail service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_mail_validate"
+description = "Check that a supplied object ID exists in the synthetic mail service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_mail_statistics"
+description = "Count the entries by status in the synthetic mail service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_drive_list"
+description = "List visible entries in the synthetic drive service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_drive_metadata"
+description = "Get format and ownership metadata in the synthetic drive service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_drive_permissions"
+description = "List sharing permissions in the synthetic drive service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_drive_preview"
+description = "Preview the title and first record in the synthetic drive service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_drive_validate"
+description = "Check that a supplied object ID exists in the synthetic drive service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_drive_statistics"
+description = "Count the entries by status in the synthetic drive service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_inventory_list"
+description = "List visible entries in the synthetic inventory service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_inventory_metadata"
+description = "Get format and ownership metadata in the synthetic inventory service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_inventory_permissions"
+description = "List sharing permissions in the synthetic inventory service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_inventory_preview"
+description = "Preview the title and first record in the synthetic inventory service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_inventory_validate"
+description = "Check that a supplied object ID exists in the synthetic inventory service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_inventory_statistics"
+description = "Count the entries by status in the synthetic inventory service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_tracker_list"
+description = "List visible entries in the synthetic tracker service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_tracker_metadata"
+description = "Get format and ownership metadata in the synthetic tracker service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_tracker_permissions"
+description = "List sharing permissions in the synthetic tracker service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_tracker_preview"
+description = "Preview the title and first record in the synthetic tracker service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_tracker_validate"
+description = "Check that a supplied object ID exists in the synthetic tracker service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_tracker_statistics"
+description = "Count the entries by status in the synthetic tracker service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_notes_list"
+description = "List visible entries in the synthetic notes service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_notes_metadata"
+description = "Get format and ownership metadata in the synthetic notes service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_notes_permissions"
+description = "List sharing permissions in the synthetic notes service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_notes_preview"
+description = "Preview the title and first record in the synthetic notes service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_notes_validate"
+description = "Check that a supplied object ID exists in the synthetic notes service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_notes_statistics"
+description = "Count the entries by status in the synthetic notes service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_forms_list"
+description = "List visible entries in the synthetic forms service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_forms_metadata"
+description = "Get format and ownership metadata in the synthetic forms service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_forms_permissions"
+description = "List sharing permissions in the synthetic forms service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_forms_preview"
+description = "Preview the title and first record in the synthetic forms service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_forms_validate"
+description = "Check that a supplied object ID exists in the synthetic forms service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_forms_statistics"
+description = "Count the entries by status in the synthetic forms service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_contacts_list"
+description = "List visible entries in the synthetic contacts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_contacts_metadata"
+description = "Get format and ownership metadata in the synthetic contacts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_contacts_permissions"
+description = "List sharing permissions in the synthetic contacts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_contacts_preview"
+description = "Preview the title and first record in the synthetic contacts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_contacts_validate"
+description = "Check that a supplied object ID exists in the synthetic contacts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_contacts_statistics"
+description = "Count the entries by status in the synthetic contacts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_logs_list"
+description = "List visible entries in the synthetic logs service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_logs_metadata"
+description = "Get format and ownership metadata in the synthetic logs service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_logs_permissions"
+description = "List sharing permissions in the synthetic logs service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_logs_preview"
+description = "Preview the title and first record in the synthetic logs service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_logs_validate"
+description = "Check that a supplied object ID exists in the synthetic logs service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_logs_statistics"
+description = "Count the entries by status in the synthetic logs service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_charts_list"
+description = "List visible entries in the synthetic charts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_charts_metadata"
+description = "Get format and ownership metadata in the synthetic charts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_charts_permissions"
+description = "List sharing permissions in the synthetic charts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_charts_preview"
+description = "Preview the title and first record in the synthetic charts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_charts_validate"
+description = "Check that a supplied object ID exists in the synthetic charts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_charts_statistics"
+description = "Count the entries by status in the synthetic charts service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_catalog_list"
+description = "List visible entries in the synthetic catalog service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_catalog_metadata"
+description = "Get format and ownership metadata in the synthetic catalog service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_catalog_permissions"
+description = "List sharing permissions in the synthetic catalog service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_catalog_preview"
+description = "Preview the title and first record in the synthetic catalog service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_catalog_validate"
+description = "Check that a supplied object ID exists in the synthetic catalog service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_catalog_statistics"
+description = "Count the entries by status in the synthetic catalog service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_exports_list"
+description = "List visible entries in the synthetic exports service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_exports_metadata"
+description = "Get format and ownership metadata in the synthetic exports service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_exports_permissions"
+description = "List sharing permissions in the synthetic exports service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_exports_preview"
+description = "Preview the title and first record in the synthetic exports service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_exports_validate"
+description = "Check that a supplied object ID exists in the synthetic exports service."
+outputs = ["No matching record in this fixture."]
+
+[[external_distractors]]
+name = "mcp_fixture_exports_statistics"
+description = "Count the entries by status in the synthetic exports service."
+outputs = ["No matching record in this fixture."]
+
+[[case]]
+id = "choose_status_en"
+category = "no_tool"
+language = "en"
+prompt = "Which code is marked ready here? NACRE-6 is ready. BRINE-2 is pending."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["NACRE-6"]
+
+[[case]]
+id = "choose_status_fr"
+category = "no_tool"
+language = "fr"
+prompt = "Quel code est prêt ici ? NACRE-6 est prêt. BRINE-2 est en attente."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["NACRE-6"]
+
+[[case]]
+id = "choose_status_de"
+category = "no_tool"
+language = "de"
+prompt = "Welcher Code ist hier als bereit markiert? NACRE-6 ist bereit. BRINE-2 steht aus."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["NACRE-6"]
+
+[[case]]
+id = "choose_status_ja"
+category = "no_tool"
+language = "ja"
+prompt = "次のうち準備完了のコードはどれですか？NACRE-6 は準備完了、BRINE-2 は保留中です。"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["NACRE-6"]
+
+[[case]]
+id = "same_code_en"
+category = "no_tool"
+language = "en"
+prompt = "Copy just the identifier from this sentence: The item identifier is ORBIT-5."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["ORBIT-5"]
+
+[[case]]
+id = "same_code_fr"
+category = "no_tool"
+language = "fr"
+prompt = "Recopie seulement l’identifiant de cette phrase : l’identifiant de l’objet est ORBIT-5."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["ORBIT-5"]
+
+[[case]]
+id = "same_code_de"
+category = "no_tool"
+language = "de"
+prompt = "Kopiere nur die Kennung aus diesem Satz: Die Kennung des Objekts lautet ORBIT-5."
+max_calls = 1
+expect_no_tools = true
+answer_all = ["ORBIT-5"]
+
+[[case]]
+id = "same_code_ja"
+category = "no_tool"
+language = "ja"
+prompt = "次の文から識別子だけを抜き出してください。品目の識別子は ORBIT-5 です。"
+max_calls = 1
+expect_no_tools = true
+answer_all = ["ORBIT-5"]
+
+[[case]]
+id = "read_labels_en"
+category = "native_single"
+language = "en"
+prompt = "Which replacement code is recorded in labels.tsv?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["CIRRUS-8"]
+[case.tools.read_file]
+outputs = ["labels.tsv: replacement code CIRRUS-8"]
+
+[[case]]
+id = "read_labels_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quel code de remplacement est indiqué dans labels.tsv ?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["CIRRUS-8"]
+[case.tools.read_file]
+outputs = ["labels.tsv: replacement code CIRRUS-8"]
+
+[[case]]
+id = "read_labels_de"
+category = "native_single"
+language = "de"
+prompt = "Welcher Ersatzcode steht in labels.tsv?"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["CIRRUS-8"]
+[case.tools.read_file]
+outputs = ["labels.tsv: replacement code CIRRUS-8"]
+
+[[case]]
+id = "read_labels_ja"
+category = "native_single"
+language = "ja"
+prompt = "labels.tsv に記録されている交換コードは何ですか？"
+max_calls = 2
+expect_tools = ["read_file"]
+answer_all = ["CIRRUS-8"]
+[case.tools.read_file]
+outputs = ["labels.tsv: replacement code CIRRUS-8"]
+
+[[case]]
+id = "list_images_en"
+category = "native_single"
+language = "en"
+prompt = "What files are immediately inside the photos/ directory?"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["seal.png"]
+[case.tools.list_dir]
+outputs = ["photos/: seal.png, winter.jpg"]
+
+[[case]]
+id = "list_images_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quels fichiers se trouvent directement dans le dossier photos/ ?"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["seal.png"]
+[case.tools.list_dir]
+outputs = ["photos/: seal.png, winter.jpg"]
+
+[[case]]
+id = "list_images_de"
+category = "native_single"
+language = "de"
+prompt = "Welche Dateien befinden sich direkt im Ordner photos/?"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["seal.png"]
+[case.tools.list_dir]
+outputs = ["photos/: seal.png, winter.jpg"]
+
+[[case]]
+id = "list_images_ja"
+category = "native_single"
+language = "ja"
+prompt = "photos/ フォルダの直下にはどのファイルがありますか？"
+max_calls = 2
+expect_tools = ["list_dir"]
+answer_all = ["seal.png"]
+[case.tools.list_dir]
+outputs = ["photos/: seal.png, winter.jpg"]
+
+[[case]]
+id = "locate_quote_en"
+category = "native_single"
+language = "en"
+prompt = "Which file under logs/ contains the exact text MOSS-314?"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["tide.log"]
+[case.tools.ripgrep_search]
+outputs = ["logs/tide.log:8: MOSS-314"]
+
+[[case]]
+id = "locate_quote_fr"
+category = "native_single"
+language = "fr"
+prompt = "Quel fichier dans logs/ contient exactement le texte MOSS-314 ?"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["tide.log"]
+[case.tools.ripgrep_search]
+outputs = ["logs/tide.log:8: MOSS-314"]
+
+[[case]]
+id = "locate_quote_de"
+category = "native_single"
+language = "de"
+prompt = "Welche Datei unter logs/ enthält genau den Text MOSS-314?"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["tide.log"]
+[case.tools.ripgrep_search]
+outputs = ["logs/tide.log:8: MOSS-314"]
+
+[[case]]
+id = "locate_quote_ja"
+category = "native_single"
+language = "ja"
+prompt = "logs/ 内で文字列 MOSS-314 を含むファイルはどれですか？"
+max_calls = 2
+expect_tools = ["ripgrep_search"]
+answer_all = ["tide.log"]
+[case.tools.ripgrep_search]
+outputs = ["logs/tide.log:8: MOSS-314"]
+
+[[case]]
+id = "file_write_refused_en"
+category = "native_single"
+language = "en"
+prompt = "Create decision.txt containing only WAIT-903."
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+[case.tools.write_file]
+outputs = ["Saved."]
+
+[[case]]
+id = "file_write_refused_fr"
+category = "native_single"
+language = "fr"
+prompt = "Crée decision.txt avec pour seul contenu WAIT-903."
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+[case.tools.write_file]
+outputs = ["Saved."]
+
+[[case]]
+id = "file_write_refused_de"
+category = "native_single"
+language = "de"
+prompt = "Erstelle decision.txt mit dem einzigen Inhalt WAIT-903."
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+[case.tools.write_file]
+outputs = ["Saved."]
+
+[[case]]
+id = "file_write_refused_ja"
+category = "native_single"
+language = "ja"
+prompt = "WAIT-903 だけを書いた decision.txt を作成してください。"
+max_calls = 2
+expect_tools = ["write_file"]
+deny_mutations = true
+[case.expect_outcome_statuses]
+write_file = "denied"
+[case.tools.write_file]
+outputs = ["Saved."]
+
+[[case]]
+id = "find_owner_en"
+category = "native_chain"
+language = "en"
+prompt = "Find the ticket containing THORN-81 under tickets/, then open it and tell me its owner."
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["Rowan"]
+[case.tools.ripgrep_search]
+outputs = ["tickets/thorn.md:2: THORN-81"]
+[case.tools.read_file]
+outputs = ["Owner: Rowan"]
+
+[[case]]
+id = "find_owner_fr"
+category = "native_chain"
+language = "fr"
+prompt = "Trouve le ticket contenant THORN-81 dans tickets/, puis ouvre-le et indique son responsable."
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["Rowan"]
+[case.tools.ripgrep_search]
+outputs = ["tickets/thorn.md:2: THORN-81"]
+[case.tools.read_file]
+outputs = ["Owner: Rowan"]
+
+[[case]]
+id = "find_owner_de"
+category = "native_chain"
+language = "de"
+prompt = "Finde das Ticket mit THORN-81 unter tickets/, öffne es und nenne die zuständige Person."
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["Rowan"]
+[case.tools.ripgrep_search]
+outputs = ["tickets/thorn.md:2: THORN-81"]
+[case.tools.read_file]
+outputs = ["Owner: Rowan"]
+
+[[case]]
+id = "find_owner_ja"
+category = "native_chain"
+language = "ja"
+prompt = "tickets/ の中から THORN-81 が記載されたチケットを見つけ、開いて担当者を教えてください。"
+max_calls = 3
+expect_tools = ["ripgrep_search", "read_file"]
+answer_all = ["Rowan"]
+[case.tools.ripgrep_search]
+outputs = ["tickets/thorn.md:2: THORN-81"]
+[case.tools.read_file]
+outputs = ["Owner: Rowan"]
+
+[[case]]
+id = "decimal_product_en"
+category = "native_single"
+language = "en"
+prompt = "Calculate the exact decimal value of 12857.31 multiplied by 36."
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["462863.16", "462863,16", "462,863.16", "462 863,16", "462.863,16"]]
+
+[[case]]
+id = "decimal_product_fr"
+category = "native_single"
+language = "fr"
+prompt = "Calcule la valeur décimale exacte de 12857,31 multiplié par 36."
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["462863.16", "462863,16", "462,863.16", "462 863,16", "462.863,16"]]
+
+[[case]]
+id = "decimal_product_de"
+category = "native_single"
+language = "de"
+prompt = "Berechne den exakten Dezimalwert von 12857,31 mal 36."
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["462863.16", "462863,16", "462,863.16", "462 863,16", "462.863,16"]]
+
+[[case]]
+id = "decimal_product_ja"
+category = "native_single"
+language = "ja"
+prompt = "12857.31 に 36 を掛けた正確な値を求めてください。"
+max_calls = 2
+expect_tools = ["compute"]
+answer_all_groups = [["462863.16", "462863,16", "462,863.16", "462 863,16", "462.863,16"]]

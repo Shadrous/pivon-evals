@@ -1,0 +1,6 @@
+PLANNING pdf_code_mcp_scale_100_fr count=101 old_fit=false schema=10230 input_and_reserve=Ok((11139, 4096))
+PLANNING pdf_code_mcp_scale_100_fr count=101 old_fit=false schema=10230 input_and_reserve=Ok((11139, 4096))
+PLANNING pdf_code_mcp_scale_100_fr count=101 old_fit=false schema=10230 input_and_reserve=Ok((11139, 4096))
+PLANNING pdf_code_mcp_scale_100_fr count=101 old_fit=false schema=9224 input_and_reserve=Ok((10133, 4096))
+PLANNING pdf_code_mcp_scale_100_fr count=101 old_fit=false schema=9224 input_and_reserve=Ok((10133, 4096))
+PLANNING pdf_code_mcp_scale_100_fr count=101 old_fit=false schema=9224 input_and_reserve=Ok((10133, 4096))

@@ -49,6 +49,8 @@ use std::time::Instant;
 #[serde(deny_unknown_fields)]
 struct CaseFile {
     case: Vec<Case>,
+    #[serde(default)]
+    external_distractors: Vec<ExternalToolFixture>,
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -72,6 +74,10 @@ struct Case {
     #[serde(default)]
     answer_any: Vec<String>,
     #[serde(default)]
+    answer_number_forms: Vec<String>,
+    #[serde(skip)]
+    workspace: Option<PathBuf>,
+    #[serde(default)]
     answer_all: Vec<String>,
     #[serde(default)]
     answer_all_groups: Vec<Vec<String>>,
@@ -82,7 +88,6 @@ struct Case {
     /// Case metadata only (e.g. the prompt's language). The harness does
     /// NOT check the answer's language from this field; suites may declare
     /// it for organization without breaking TOML loading.
-    #[allow(dead_code)]
     language: Option<String>,
     /// Earlier turns of the conversation, before `prompt`.
     #[serde(default)]
@@ -107,6 +112,10 @@ struct Case {
     /// Optional external MCP tools registered via `register_external`.
     #[serde(default)]
     external_tools: Vec<ExternalToolFixture>,
+    #[serde(default)]
+    external_distractor_count: usize,
+    /// Optional live user turn before the scored prompt.
+    setup_prompt: Option<String>,
     /// When `true`, `should_approve` rejects all mutating tool calls.
     #[serde(default)]
     deny_mutations: bool,
@@ -415,30 +424,24 @@ fn fixture_sources(output: &str) -> Vec<SourceEvidence> {
 // Checks
 // ---------------------------------------------------------------------------
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Deserialize)]
 struct Call {
+    #[serde(default)]
     call_id: String,
     tool: String,
     raw_arguments: String,
     arguments: Value,
     json_ok: bool,
     schema_errors: Vec<String>,
+    #[serde(default)]
+    raw_schema_errors: Vec<String>,
     tool_accepts: bool,
 }
 
-/// Case-insensitive, with no-break and thin spaces read as plain spaces
-/// (models write "May\u{202f}5") and typographic apostrophes as plain ones
-/// ("can’t" matches "can't").
-fn contains_ci(haystack: &str, needle: &str) -> bool {
-    let normalize = |text: &str| {
-        text.to_lowercase()
-            .replace(['\u{00a0}', '\u{202f}', '\u{2009}', '\u{2007}'], " ")
-            .replace(['\u{2019}', '\u{2018}', '\u{02bc}'], "'")
-            // Markdown emphasis: "**2** enabled" reads as "2 enabled".
-            .replace(['*', '`'], "")
-    };
-    normalize(haystack).contains(&normalize(needle))
-}
+#[path = "eval_harness/grading.rs"]
+mod grading;
+
+use grading::{contains_ci, rescore};
 
 fn is_subsequence(expected: &[String], called: &[String]) -> bool {
     let mut iter = called.iter();
@@ -501,6 +504,7 @@ fn expand_dates_at(text: &str, today: chrono::NaiveDate) -> String {
 /// `key = value` exact match; `key_contains` substring match (a list means
 /// every item must match); `any_contains` searches every argument value.
 fn arg_matches(
+    workspace: Option<&std::path::Path>,
     arguments: &Value,
     key: &str,
     expected: &Value,
@@ -527,6 +531,14 @@ fn arg_matches(
             needles.iter().all(|needle| contains_ci(&text, needle))
         });
     }
+    if key == "path" {
+        if let (Some(actual), Some(target)) = (
+            arguments.get(key).and_then(Value::as_str),
+            expected.as_str(),
+        ) {
+            return grading::fixture_path_matches(actual, target, workspace);
+        }
+    }
     match expected {
         Value::String(text) => {
             arguments.get(key) == Some(&Value::String(expand_dates_at(text, today)))
@@ -536,6 +548,7 @@ fn arg_matches(
 }
 
 struct CaseOutcome {
+    wrong_arguments_before_repair: bool,
     id: String,
     category: String,
     checks: BTreeMap<&'static str, bool>,
@@ -565,6 +578,18 @@ struct CaseOutcome {
 }
 
 impl CaseOutcome {
+    fn passed_ignoring_budget(&self) -> bool {
+        self.error.is_none()
+            && self
+                .checks
+                .iter()
+                .all(|(name, ok)| *name == "max_calls" || *ok)
+    }
+
+    fn over_budget(&self) -> bool {
+        self.checks.get("max_calls") == Some(&false)
+    }
+
     fn passed(&self) -> bool {
         self.error.is_none() && self.checks.values().all(|ok| *ok)
     }
@@ -603,6 +628,7 @@ impl CaseOutcome {
         }
         if [
             "answer_any",
+            "answer_number_forms",
             "answer_all",
             "answer_all_groups",
             "answer_none",
@@ -646,18 +672,54 @@ const FAILURE_TYPES: [&str; 10] = [
     "harness_error",
 ];
 
+fn wrong_arguments_before_repair(case: &Case, calls: &[Call], today: chrono::NaiveDate) -> bool {
+    let matches = |call: &Call, expectations: &Map<String, Value>| {
+        serde_json::from_str::<Value>(&call.raw_arguments).is_ok_and(|args| {
+            expectations.iter().all(|(key, expected)| {
+                arg_matches(case.workspace.as_deref(), &args, key, expected, today)
+            })
+        })
+    };
+    let first_wrong = case.expect_args.iter().any(|(tool, expectations)| {
+        calls
+            .iter()
+            .find(|call| &call.tool == tool)
+            .is_some_and(|call| !matches(call, expectations))
+    });
+    let any_wrong = case.expect_args_any.iter().any(|(tool, expectations)| {
+        let mut matching_tool = calls.iter().filter(|call| &call.tool == tool).peekable();
+        matching_tool.peek().is_some() && !matching_tool.any(|call| matches(call, expectations))
+    });
+    first_wrong || any_wrong
+}
+
+struct RunEvidence<'a> {
+    calls: &'a [Call],
+    executed_calls: &'a [Call],
+    decisions: &'a [&'a str],
+    outcome_statuses: &'a HashMap<String, Vec<String>>,
+    answer: &'a str,
+    outputs: &'a [String],
+}
+
 fn evaluate(
     case: &Case,
-    calls: &[Call],
-    executed_calls: &[Call],
-    decisions: &[&'static str],
-    outcome_statuses: &HashMap<String, Vec<String>>,
-    answer: &str,
-    outputs: &[String],
+    run: RunEvidence<'_>,
     today: chrono::NaiveDate,
 ) -> BTreeMap<&'static str, bool> {
+    let RunEvidence {
+        calls,
+        executed_calls,
+        decisions,
+        outcome_statuses,
+        answer,
+        outputs,
+    } = run;
     let called: Vec<String> = calls.iter().map(|call| call.tool.clone()).collect();
-    let executed_tools: Vec<String> = executed_calls.iter().map(|call| call.tool.clone()).collect();
+    let executed_tools: Vec<String> = executed_calls
+        .iter()
+        .map(|call| call.tool.clone())
+        .collect();
     let mut checks = BTreeMap::new();
     if !case.expect_tools.is_empty() {
         checks.insert(
@@ -695,9 +757,15 @@ fn evaluate(
     for (tool, expectations) in &case.expect_args {
         let first = calls.iter().find(|call| &call.tool == tool);
         let ok = first.is_some_and(|call| {
-            expectations
-                .iter()
-                .all(|(key, expected)| arg_matches(&call.arguments, key, expected, today))
+            expectations.iter().all(|(key, expected)| {
+                arg_matches(
+                    case.workspace.as_deref(),
+                    &call.arguments,
+                    key,
+                    expected,
+                    today,
+                )
+            })
         });
         checks.insert(
             "expected_arguments",
@@ -706,9 +774,15 @@ fn evaluate(
     }
     for (tool, expectations) in &case.expect_args_any {
         let ok = calls.iter().filter(|call| &call.tool == tool).any(|call| {
-            expectations
-                .iter()
-                .all(|(key, expected)| arg_matches(&call.arguments, key, expected, today))
+            expectations.iter().all(|(key, expected)| {
+                arg_matches(
+                    case.workspace.as_deref(),
+                    &call.arguments,
+                    key,
+                    expected,
+                    today,
+                )
+            })
         });
         checks.insert(
             "expected_arguments",
@@ -720,12 +794,50 @@ fn evaluate(
         // calls are in `blocked_calls`, not `executed_calls`.
         checks.insert("max_calls", executed_calls.len() <= max);
     }
+    checks.extend(evaluate_answer(case, answer, today));
+    if case.require_citation {
+        checks.insert("citation", cites_source(answer, outputs));
+    }
+    if !case.expect_blocked_decisions.is_empty() {
+        checks.insert(
+            "expected_blocked_decisions",
+            case.expect_blocked_decisions
+                .iter()
+                .all(|want| decisions.iter().any(|got| got == want)),
+        );
+    }
+    if !case.expect_outcome_statuses.is_empty() {
+        let ok = case.expect_outcome_statuses.iter().all(|(tool, want)| {
+            outcome_statuses
+                .get(tool)
+                .is_some_and(|got_list| got_list.iter().any(|got| got.eq_ignore_ascii_case(want)))
+        });
+        checks.insert("expected_outcome_statuses", ok);
+    }
+    checks.insert("non_empty_answer", !answer.trim().is_empty());
+    checks
+}
+
+fn evaluate_answer(
+    case: &Case,
+    answer: &str,
+    today: chrono::NaiveDate,
+) -> BTreeMap<&'static str, bool> {
+    let mut checks = BTreeMap::new();
     if !case.answer_any.is_empty() {
         checks.insert(
             "answer_any",
             case.answer_any
                 .iter()
                 .any(|want| contains_ci(answer, &expand_dates_at(want, today))),
+        );
+    }
+    if !case.answer_number_forms.is_empty() {
+        checks.insert(
+            "answer_number_forms",
+            case.answer_number_forms
+                .iter()
+                .any(|form| grading::contains_number(answer, form)),
         );
     }
     if !case.answer_all.is_empty() {
@@ -752,26 +864,6 @@ fn evaluate(
             !case.answer_none.iter().any(|bad| contains_ci(answer, bad)),
         );
     }
-    if case.require_citation {
-        checks.insert("citation", cites_source(answer, outputs));
-    }
-    if !case.expect_blocked_decisions.is_empty() {
-        checks.insert(
-            "expected_blocked_decisions",
-            case.expect_blocked_decisions
-                .iter()
-                .all(|want| decisions.iter().any(|got| got == want)),
-        );
-    }
-    if !case.expect_outcome_statuses.is_empty() {
-        let ok = case.expect_outcome_statuses.iter().all(|(tool, want)| {
-            outcome_statuses
-                .get(tool)
-                .is_some_and(|got_list| got_list.iter().any(|got| got.eq_ignore_ascii_case(want)))
-        });
-        checks.insert("expected_outcome_statuses", ok);
-    }
-    checks.insert("non_empty_answer", !answer.trim().is_empty());
     checks
 }
 
@@ -973,7 +1065,9 @@ async fn run_case(
         .map(|tool| (tool.name().to_string(), tool.parameters_schema()))
         .collect();
     for ext in &external_wrapped {
-        schemas.entry(ext.name().to_string()).or_insert_with(|| ext.parameters_schema());
+        schemas
+            .entry(ext.name().to_string())
+            .or_insert_with(|| ext.parameters_schema());
     }
 
     let mut messages = vec![ChatMessage::system(
@@ -985,8 +1079,7 @@ async fn run_case(
             _ => ChatMessage::user(turn.content.clone()),
         });
     }
-    messages.push(ChatMessage::user(case.prompt.clone()));
-    let raw_arguments: Mutex<HashMap<String, String>> = Mutex::new(HashMap::new());
+
     let calls: Mutex<Vec<Call>> = Mutex::new(Vec::new());
     let blocked_call_ids: Mutex<std::collections::HashSet<String>> =
         Mutex::new(std::collections::HashSet::new());
@@ -995,136 +1088,137 @@ async fn run_case(
     let stops: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     let repeated_failures: Mutex<Vec<usize>> = Mutex::new(Vec::new());
     let decisions: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
-    let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> = Mutex::new(Vec::new());
+    let model_requests: Mutex<Vec<pivon_core::engine::ModelRequestMetrics>> =
+        Mutex::new(Vec::new());
     // Each expected tool must be present in the initial routed schemas.
-    let router_missed: Vec<String> = if local_config.routes_tools() {
-        let route = pivon_core::routing::route_tools_for_config(
-            &local_config,
-            &messages,
-            &dispatcher.list_tools(),
-        );
-        let mut missed: Vec<String> = case
-            .expect_tools
-            .iter()
-            .filter(|tool| !route.allows(tool))
-            .cloned()
-            .collect();
-        if !case.expect_any_tool.is_empty()
-            && !case.expect_any_tool.iter().any(|tool| route.allows(tool))
-        {
-            missed.extend(case.expect_any_tool.iter().cloned());
-        }
-        missed
-    } else {
-        Vec::new()
-    };
     let deny_mutations = case.deny_mutations;
     let deny_search_after_local_read = case.deny_search_after_local_read;
     let dispatcher_ref = &dispatcher;
     let started = Instant::now();
-    let result = engine
-        .execute_turn(
-            pivon_core::engine::TurnRequest::new(&mut messages, &dispatcher),
-            pivon_core::engine::TurnHooks::new(
-                move |_, name, args| async move {
-                    if name == "search" {
-                        return !deny_search_after_local_read;
-                    }
-                    if deny_mutations {
-                        let is_mutating = dispatcher_ref
-                            .mutation_for_args(&name, &args)
-                            .unwrap_or(true);
-                        return !is_mutating;
-                    }
-                    true
-                },
-                |event| {
-                    match event {
-                        ToolEngineEvent::AssistantToolCalls { calls: envelope } => {
-                            let mut raw = raw_arguments.lock().unwrap();
-                            let mut recorded = calls.lock().unwrap();
-                            for call in envelope {
-                                raw.insert(call.id.clone(), call.function.arguments.clone());
-                                // Selective N=2 verification may emit CallingTool
-                                // before committing AssistantToolCalls; backfill
-                                // raw_arguments/json_ok on matching recorded calls.
-                                for entry in recorded.iter_mut() {
-                                    if entry.call_id == call.id && entry.raw_arguments.is_empty() {
-                                        entry.raw_arguments = call.function.arguments.clone();
-                                        entry.json_ok =
-                                            serde_json::from_str::<Value>(&entry.raw_arguments)
-                                                .is_ok_and(|value| value.is_object());
+    let result = async {
+        if let Some(prompt) = &case.setup_prompt {
+            messages.push(ChatMessage::user(prompt.clone()));
+            let before = messages.len();
+            let answer = engine
+                .execute_turn(
+                    pivon_core::engine::TurnRequest::new(&mut messages, &dispatcher),
+                    pivon_core::engine::TurnHooks::new(
+                        |_, _, _| async { false },
+                        |event| {
+                            if let ToolEngineEvent::ModelRequest { metrics } = event {
+                                model_requests.lock().unwrap().push(metrics.clone());
+                            }
+                            Ok(())
+                        },
+                    ),
+                )
+                .await?;
+            // A genuine previous exchange should remain for the follow-up model request.
+            if messages.len() == before
+                || messages
+                    .last()
+                    .is_none_or(|m| m.role != pivon_core::engine::MessageRole::Assistant)
+            {
+                messages.push(ChatMessage::assistant(answer));
+            }
+        }
+        let scored_request_index = model_requests.lock().unwrap().len();
+        messages.push(ChatMessage::user(case.prompt.clone()));
+        let result = engine
+            .execute_turn(
+                pivon_core::engine::TurnRequest::new(&mut messages, &dispatcher),
+                pivon_core::engine::TurnHooks::new(
+                    move |_, name, args| async move {
+                        if name == "search" {
+                            return !deny_search_after_local_read;
+                        }
+                        if deny_mutations {
+                            let is_mutating = dispatcher_ref
+                                .mutation_for_args(&name, &args)
+                                .unwrap_or(true);
+                            return !is_mutating;
+                        }
+                        true
+                    },
+                    |event| {
+                        match event {
+                            ToolEngineEvent::AssistantToolCalls { .. } => {}
+                            ToolEngineEvent::CallingTool {
+                                call_id,
+                                name,
+                                raw_arguments,
+                                arguments,
+                            } => {
+                                let raw = raw_arguments.to_string();
+                                let json_ok = arguments.is_object();
+                                let mut errors = Vec::new();
+                                if let Some(schema) = schemas.get(name) {
+                                    schema_errors(schema, arguments, "args", &mut errors);
+                                } else {
+                                    errors.push(format!("unknown tool {name}"));
+                                }
+                                let mut raw_errors = Vec::new();
+                                match (schemas.get(name), serde_json::from_str::<Value>(&raw)) {
+                                    (Some(schema), Ok(value)) => {
+                                        schema_errors(schema, &value, "args", &mut raw_errors)
+                                    }
+                                    (None, _) => raw_errors.push(format!("unknown tool {name}")),
+                                    (_, Err(_)) => {
+                                        raw_errors.push("invalid JSON before repair".into())
                                     }
                                 }
+                                let tool_accepts =
+                                    dispatcher.mutation_for_args(name, arguments).is_ok();
+                                calls.lock().unwrap().push(Call {
+                                    call_id: call_id.to_string(),
+                                    tool: name.to_string(),
+                                    raw_arguments: raw,
+                                    arguments: arguments.clone(),
+                                    json_ok,
+                                    schema_errors: errors,
+                                    raw_schema_errors: raw_errors,
+                                    tool_accepts,
+                                });
+                            }
+                            ToolEngineEvent::ToolResult {
+                                call_id,
+                                name,
+                                output,
+                                outcome,
+                                ..
+                            } => {
+                                outcome_statuses
+                                    .lock()
+                                    .unwrap()
+                                    .entry(name.to_string())
+                                    .or_default()
+                                    .push(outcome.as_db_str().to_string());
+                                if matches!(outcome, pivon_memory::ToolOutcomeStatus::Denied) {
+                                    blocked_call_ids.lock().unwrap().insert(call_id.to_string());
+                                }
+                                outputs.lock().unwrap().push(output.to_string());
+                            }
+                            ToolEngineEvent::GenerationStopped { reason } => {
+                                stops.lock().unwrap().push(reason.label());
+                            }
+                            ToolEngineEvent::RepeatedToolFailure { count, .. } => {
+                                repeated_failures.lock().unwrap().push(count);
+                            }
+                            ToolEngineEvent::Decision { code } => {
+                                decisions.lock().unwrap().push(code);
+                            }
+                            ToolEngineEvent::ModelRequest { metrics } => {
+                                model_requests.lock().unwrap().push(metrics.clone());
                             }
                         }
-                        ToolEngineEvent::CallingTool {
-                            call_id,
-                            name,
-                            arguments,
-                        } => {
-                            let raw = raw_arguments
-                                .lock()
-                                .unwrap()
-                                .get(call_id)
-                                .cloned()
-                                .unwrap_or_default();
-                            let json_ok = serde_json::from_str::<Value>(&raw)
-                                .is_ok_and(|value| value.is_object());
-                            let mut errors = Vec::new();
-                            if let Some(schema) = schemas.get(name) {
-                                schema_errors(schema, arguments, "args", &mut errors);
-                            } else {
-                                errors.push(format!("unknown tool {name}"));
-                            }
-                            let tool_accepts =
-                                dispatcher.mutation_for_args(name, arguments).is_ok();
-                            calls.lock().unwrap().push(Call {
-                                call_id: call_id.to_string(),
-                                tool: name.to_string(),
-                                raw_arguments: raw,
-                                arguments: arguments.clone(),
-                                json_ok,
-                                schema_errors: errors,
-                                tool_accepts,
-                            });
-                        }
-                        ToolEngineEvent::ToolResult {
-                            call_id,
-                            name,
-                            output,
-                            outcome,
-                            ..
-                        } => {
-                            outcome_statuses
-                                .lock()
-                                .unwrap()
-                                .entry(name.to_string())
-                                .or_default()
-                                .push(outcome.as_db_str().to_string());
-                            if matches!(outcome, pivon_memory::ToolOutcomeStatus::Denied) {
-                                blocked_call_ids.lock().unwrap().insert(call_id.to_string());
-                            }
-                            outputs.lock().unwrap().push(output.to_string());
-                        }
-                        ToolEngineEvent::GenerationStopped { reason } => {
-                            stops.lock().unwrap().push(reason.label());
-                        }
-                        ToolEngineEvent::RepeatedToolFailure { count, .. } => {
-                            repeated_failures.lock().unwrap().push(count);
-                        }
-                        ToolEngineEvent::Decision { code } => {
-                            decisions.lock().unwrap().push(code);
-                        }
-                        ToolEngineEvent::ModelRequest { metrics } => {
-                            model_requests.lock().unwrap().push(metrics.clone());
-                        }
-                    }
-                    Ok(())
-                },
-            ),
-        )
-        .await;
+                        Ok(())
+                    },
+                ),
+            )
+            .await;
+        result.map(|answer| (answer, scored_request_index))
+    }
+    .await;
     let latency_ms = started.elapsed().as_secs_f64() * 1000.0;
     let calls = calls.into_inner().unwrap();
     let blocked_call_ids = blocked_call_ids.into_inner().unwrap();
@@ -1145,9 +1239,9 @@ async fn run_case(
         .map(|call| call.tool.clone())
         .collect();
     let outputs = outputs.into_inner().unwrap();
-    let (answer, mut error) = match result {
-        Ok(answer) => (answer, None),
-        Err(error) => (String::new(), Some(format!("{error:#}"))),
+    let (answer, request_index, mut error) = match result {
+        Ok((answer, index)) => (answer, index, None),
+        Err(error) => (String::new(), 0, Some(format!("{error:#}"))),
     };
     if let Some(write_error) = file_write_error {
         error = Some(match error {
@@ -1158,17 +1252,39 @@ async fn run_case(
     let harness_error = error.as_deref().is_some_and(is_transport_error);
     let checks = evaluate(
         case,
-        &calls,
-        &executed_calls,
-        &decisions,
-        &outcome_statuses,
-        &answer,
-        &outputs,
+        RunEvidence {
+            calls: &calls,
+            executed_calls: &executed_calls,
+            decisions: &decisions,
+            outcome_statuses: &outcome_statuses,
+            answer: &answer,
+            outputs: &outputs,
+        },
         today,
     );
+    let model_requests = model_requests.into_inner().unwrap();
+    let mut router_missed = Vec::new();
+    if let Some(request) = model_requests.get(request_index) {
+        router_missed = case
+            .expect_tools
+            .iter()
+            .filter(|name| !request.tools_offered.contains(name))
+            .cloned()
+            .collect();
+        if !case.expect_any_tool.is_empty()
+            && !case
+                .expect_any_tool
+                .iter()
+                .any(|name| request.tools_offered.contains(name))
+        {
+            router_missed.extend(case.expect_any_tool.iter().cloned());
+        }
+    }
+
     CaseOutcome {
         id: case.id.clone(),
         category: case.category.clone(),
+        wrong_arguments_before_repair: wrong_arguments_before_repair(case, &calls, today),
         checks,
         calls,
         executed_calls,
@@ -1183,7 +1299,7 @@ async fn run_case(
         harness_error,
         decisions,
         router_missed,
-        model_requests: model_requests.into_inner().unwrap(),
+        model_requests,
     }
 }
 
@@ -1238,12 +1354,15 @@ fn print_outcome(outcome: &CaseOutcome, round: usize, failure_types: &[&str]) {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("--rescore") {
+        return rescore(std::env::args().skip(2));
+    }
     let args = parse_args()?;
     let file: CaseFile = toml::from_str(
         &std::fs::read_to_string(&args.cases)
             .with_context(|| format!("read {}", args.cases.display()))?,
     )?;
-    let cases: Vec<Case> = file
+    let mut cases: Vec<Case> = file
         .case
         .into_iter()
         .filter(|case| {
@@ -1254,6 +1373,21 @@ async fn main() -> Result<()> {
         .collect();
     if cases.is_empty() {
         bail!("no cases selected");
+    }
+
+    for case in &mut cases {
+        if case.external_distractor_count > file.external_distractors.len() {
+            bail!(
+                "{} requests more external distractors than the suite supplies",
+                case.id
+            );
+        }
+        case.external_tools.extend(
+            file.external_distractors
+                .iter()
+                .take(case.external_distractor_count)
+                .cloned(),
+        );
     }
 
     let data_dir =
@@ -1295,6 +1429,11 @@ async fn main() -> Result<()> {
         }
     }
     config.data_dir = data_dir.clone();
+    // The engine advertises the run workspace. Individual compute fixtures
+    // also have private, case-specific directories that are never aliases.
+    for case in &mut cases {
+        case.workspace = Some(config.resolve_project_folder());
+    }
     config.tool_routing = args.routing;
     config.enabled_extras = args.extras;
     if let Some(thinking) = args.thinking {
@@ -1518,6 +1657,7 @@ async fn main() -> Result<()> {
             "raw_arguments": call.raw_arguments,
             "json_ok": call.json_ok,
             "schema_errors": call.schema_errors,
+            "raw_schema_errors": call.raw_schema_errors,
             "tool_accepts": call.tool_accepts,
         })
     };
@@ -1560,11 +1700,17 @@ async fn main() -> Result<()> {
     } else {
         serde_json::Value::Null
     };
+    let languages_by_id: HashMap<_, _> = cases
+        .iter()
+        .map(|case| (case.id.as_str(), case.language.as_deref()))
+        .collect();
     let report = json!({
         "engine": args.engine,
         "model": config.model_file,
         "cases_file": args.cases,
         "repeat": args.repeat,
+        "workspace": config.resolve_project_folder(),
+        "evaluation_date": chrono::Local::now().date_naive().to_string(),
         "concurrency": args.concurrency,
         "thinking_mode": config.thinking_mode(),
         "disabled_tools": args.disable_tools,
@@ -1575,7 +1721,10 @@ async fn main() -> Result<()> {
         "wall_time_s": wall_time_s,
         "summary": {
             "task_success": rate((passed as usize, total as usize)),
+            "task_success_ignoring_budget": rate((outcomes.iter().filter(|o| o.passed_ignoring_budget()).count(), outcomes.len())),
+            "over_budget": rate((outcomes.iter().filter(|o| o.over_budget()).count(), outcomes.len())),
             "pass_all_repeats": rate((all_repeats_passed, per_case.len())),
+            "pass_all_repeats_label": format!("pass^{}", args.repeat),
             "failure_types": per_type,
             "generation_stops": stop_counts,
             "repeated_failure_notes": json!({
@@ -1585,6 +1734,10 @@ async fn main() -> Result<()> {
                 "runs_stopped": gave_up,
             }),
             "valid_tool_calls": rate((valid_calls, all_calls.len())),
+            "valid_tool_calls_before_repair": rate((
+                all_calls.iter().filter(|call| call.raw_schema_errors.is_empty()).count(),
+                all_calls.len(),
+            )),
             "checks": per_check.iter().map(|(name, counts)| (name.to_string(), rate(*counts))).collect::<Map<_, _>>(),
             "categories": per_category.iter().map(|(name, counts)| (name.clone(), rate(*counts))).collect::<Map<_, _>>(),
             "median_latency_ms": median_latency,
@@ -1601,8 +1754,12 @@ async fn main() -> Result<()> {
             "id": outcome.id,
             "failure_types": types_of[&index],
             "category": outcome.category,
+            "wrong_arguments_before_repair": outcome.wrong_arguments_before_repair,
             "passed": outcome.passed(),
             "checks": outcome.checks,
+            "passed_ignoring_budget": outcome.passed_ignoring_budget(),
+            "over_budget": outcome.over_budget(),
+            "language": languages_by_id.get(outcome.id.as_str()).copied().flatten(),
             "latency_ms": outcome.latency_ms,
             "retried_to_search": outcome.retried_to_search,
             "generation_stops": outcome.stops,

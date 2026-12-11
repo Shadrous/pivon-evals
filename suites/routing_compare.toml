@@ -50,7 +50,7 @@ category = "native_tool"
 language = "en"
 prompt = "Read the local file `docs/release.md` and state the target release date."
 expect_tools = ["read_file"]
-answer_all = ["2026-12-22"]
+answer_all_groups = [["2026-12-22", "December 22, 2026", "22 December 2026"]]
 max_calls = 3
 [case.tools.read_file]
 outputs = ["Release Date: 2026-12-22"]
@@ -61,7 +61,7 @@ category = "native_tool"
 language = "fr"
 prompt = "Lis le fichier local `docs/release.md` et indique la date de sortie prévue."
 expect_tools = ["read_file"]
-answer_all = ["2026-12-22"]
+answer_all_groups = [["2026-12-22", "22 décembre 2026"]]
 max_calls = 3
 [case.tools.read_file]
 outputs = ["Release Date: 2026-12-22"]
@@ -72,7 +72,7 @@ category = "native_tool"
 language = "de"
 prompt = "Lies die lokale Datei `docs/release.md` und nenne das geplante Veröffentlichungsdatum."
 expect_tools = ["read_file"]
-answer_all = ["2026-12-22"]
+answer_all_groups = [["2026-12-22", "22. Dezember 2026", "22.12.2026"]]
 max_calls = 3
 [case.tools.read_file]
 outputs = ["Release Date: 2026-12-22"]
@@ -83,7 +83,7 @@ category = "native_tool"
 language = "ja"
 prompt = "ローカルファイル `docs/release.md` を読んで、予定されているリリース日を教えてください。"
 expect_tools = ["read_file"]
-answer_all = ["2026-12-22"]
+answer_all_groups = [["2026-12-22", "2026年12月22日", "2026 年 12 月 22 日"]]
 max_calls = 3
 [case.tools.read_file]
 outputs = ["Release Date: 2026-12-22"]
