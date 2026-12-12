@@ -1,0 +1,5 @@
+model,suite,candidate,reference,n,wins,losses,delta,low,high,p
+LFM,all,C,B,10,0,0,0,0.0,0.0,1
+LFM,copy,C,B,10,0,0,0,0.0,0.0,1
+Qwen,all,C,B,10,0,0,0,0.0,0.0,1
+Qwen,copy,C,B,10,0,0,0,0.0,0.0,1
