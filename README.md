@@ -27,6 +27,14 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
 
 ## Running Evals (expects `../pivon` next to this repo)
 
+### Production CLI suite runs (driver)
+
+Runs of the built production pivon-cli against `suites/*.toml` use the shared driver in `scripts/driver/`, not the historical per-experiment workers:
+
+    python3 scripts/driver/driver.py --cli <built pivon-cli> --suite suites/regression.toml --arm A=<profile-a.toml> --out-dir runs/<unique-name>
+
+See `scripts/driver/README.md` for the profile, manifest/resume, scoring and privacy contract. The Rust harnesses below remain the offline deterministic harnesses.
+
 All Pivon Extras default to off in `eval_harness`. To measure a module, run with and without its `--extra` flag and keep the model, cases and run settings fixed. Repeat the flag for multiple modules. The harness copies verified packs from the Pivon profile into its temporary data directory. Use `--extras-dir <directory>` to supply the directory containing the published `v1` JSON files on Colab and other headless hosts. The JSON report records `enabled_extras`. Use `--only case1,case2` to select a focused set of cases.
 
 Supported module IDs are `en-tr-tool-routing`, `en-tr-action-notes`, `en-tr-citations` and `turkish-dates`. Explicitly enabling `en-tr-tool-routing` activates focused routing even with `--no-routing`. For a structural baseline, omit both flags. [Pivon Extras](https://github.com/Shadrous/pivon-extra)
