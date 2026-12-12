@@ -387,7 +387,7 @@ async fn run_worker(spec_path: &Path, out_path: &Path) -> Result<()> {
         &spec.workspace_dir,
         spec.internet_enabled,
     );
-    seed_config(cfg);
+    seed_config(cfg)?;
 
     if spec.index_workspace {
         let _ = index_folder(spec.workspace_dir.to_string_lossy().to_string()).await?;

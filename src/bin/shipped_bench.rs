@@ -621,7 +621,7 @@ async fn main() -> Result<()> {
     std::fs::create_dir_all(&workspace_dir)?;
 
     let cfg = build_config(&args, &data_dir, &workspace_dir);
-    seed_config(cfg);
+    seed_config(cfg)?;
 
     let engine_name = match args.engine {
         EngineKind::Omlx => "omlx",

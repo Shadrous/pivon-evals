@@ -338,7 +338,7 @@ async fn run_seed_phase(args: &Args, run_root: &Path) -> Result<()> {
     std::fs::create_dir_all(&workspace_dir)?;
 
     let cfg = build_config(args, &data_dir, &workspace_dir);
-    seed_config(cfg.clone());
+    seed_config(cfg.clone())?;
     // Ensure the real inference engine is running so production Summarizer
     // performs genuine model-backed compaction (never fake `save_summary`).
     let _engine = InferenceEngine::load(&cfg).await?;
@@ -582,7 +582,7 @@ async fn run_query_phase(args: &Args, run_root: &Path) -> Result<()> {
 
     let cfg = build_config(args, &data_dir, &workspace_dir);
     let minilm = ensure_active_embedder(&cfg);
-    seed_config(cfg.clone());
+    seed_config(cfg.clone())?;
     eprintln!(
         "m3_recall_eval [query pid={} seed_pid={} real_restart={}]: model={} minilm_loaded={}",
         query_pid,
