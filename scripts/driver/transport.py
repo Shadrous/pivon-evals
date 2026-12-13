@@ -84,6 +84,8 @@ def _process_line(line, outcome, state):
         outcome.tools_finished.append(
             {
                 "tool": event.get("finished"),
+                "call_id": event.get("call_id"),
+                "outcome": event.get("outcome"),
                 "success": success if isinstance(success, bool) else None,
             }
         )

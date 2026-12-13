@@ -184,6 +184,7 @@ class DriverTests(unittest.TestCase):
             "--suite", str(self.suite),
             "--out-dir", str(out),
             "--commit", "testcommit",
+            "--model-sha256", "a" * 64,
         ]
         for arm in arms:
             argv += ["--arm", arm + "=" + str(self.profiles[arm])]
@@ -311,6 +312,10 @@ class DriverTests(unittest.TestCase):
         before = (out / "attempts.jsonl").read_text(encoding="utf-8")
         code_again, _ = self.run_driver("run4", extra=["--only", "synth_weather"])
         self.assertEqual(code_again, 2)
+        code, _ = self.run_driver("run4", extra=[
+            "--only", "synth_weather", "--resume", "--model-sha256", "b" * 64,
+        ])
+        self.assertEqual(code, 2)
         bad_profile = self.tmp / "profile_bad.toml"
         bad_profile.write_text(PROFILE_SOURCE % 21999, encoding="utf-8")
         argv = [
@@ -318,6 +323,7 @@ class DriverTests(unittest.TestCase):
             "--suite", str(self.suite),
             "--out-dir", str(out),
             "--commit", "testcommit",
+            "--model-sha256", "a" * 64,
             "--arm", "A=" + str(bad_profile),
             "--only", "synth_weather",
             "--resume",
@@ -373,6 +379,7 @@ class DriverTests(unittest.TestCase):
             "--suite", str(self.suite),
             "--out-dir", str(out),
             "--commit", "testcommit",
+            "--model-sha256", "a" * 64,
             "--arm", "A=" + str(self.profiles["A"]),
             "--only", "synth_weather,hang_case",
             "--timeout-s", "120",

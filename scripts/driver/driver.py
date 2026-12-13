@@ -64,12 +64,13 @@ def _now():
     return transport.utc_now_iso()
 
 
-def _manifest_key(suite_sha256, cli_sha256, arm_profile_sha256):
+def _manifest_key(suite_sha256, cli_sha256, arm_profile_sha256, models):
     canonical = json.dumps(
         {
             "suite_sha256": suite_sha256,
             "cli_sha256": cli_sha256,
             "arms": dict(sorted(arm_profile_sha256.items())),
+            "models": models,
         },
         sort_keys=True,
         separators=(",", ":"),
@@ -381,7 +382,7 @@ def _load_manifest(manifest_path):
 def _check_manifest_key(manifest, key):
     if manifest.get("manifest_key") != key:
         raise _UserError(
-            "manifest mismatch: suite/arm/profile/binary key differs; "
+            "manifest mismatch: suite/arm/profile/binary/model identity differs; "
             "refusing to use this run directory with different inputs"
         )
 
@@ -405,7 +406,7 @@ def _run(args):
     planned_cases = _select_cases(suite, args.only)
     planned_ids = [case["id"] for case in planned_cases]
 
-    cli_path = Path(args.cli)
+    cli_path = Path(args.cli).resolve()
     if not cli_path.is_file():
         raise _UserError("pivon-cli binary not found: %s" % args.cli)
     if not os.access(cli_path, os.X_OK):
@@ -422,7 +423,6 @@ def _run(args):
         }
     except OSError as exc:
         raise _UserError("cannot hash arm profile: %s" % exc)
-    key = _manifest_key(suite["sha256"], cli_sha256, arm_sha256)
     commit = _git_commit(args.commit)
     raw_requested = Path(args.raw_dir).resolve() if args.raw_dir else None
 
@@ -437,7 +437,23 @@ def _run(args):
             raise _UserError("arm %s profile unusable: %s" % (name, exc))
         arm_templates[name] = (template_text, profiles.profile_summary(template_data))
 
-    out_dir = Path(args.out_dir)
+    models = {}
+    supplied = args.model_sha256.lower() if args.model_sha256 else None
+    if supplied and not re.fullmatch("[0-9a-f]{64}", supplied):
+        raise _UserError("--model-sha256 must be a 64-digit hexadecimal digest")
+    for arm, (_, cfg) in arm_templates.items():
+        model = Path(cfg["model_path"] or "") / (cfg["model_file"] or "")
+        digest = supplied
+        if cfg["engine"] != "openai_compatible" and model.is_absolute() and model.is_file():
+            actual = suites.sha256_file(model)
+            if supplied and actual != supplied:
+                raise _UserError("model digest mismatch for arm " + arm)
+            digest = actual
+        if args.resume and not digest:
+            raise _UserError("resume needs a pinned model digest or absolute local model file")
+        models[arm] = digest
+    key = _manifest_key(suite["sha256"], cli_sha256, arm_sha256, models)
+    out_dir = Path(args.out_dir).resolve()
     manifest_path = out_dir / "manifest.json"
     attempts_path = out_dir / "attempts.jsonl"
 
@@ -501,7 +517,8 @@ def _run(args):
             },
             "cli": {"path": args.cli, "sha256": cli_sha256},
             "commit": commit,
-            "model_sha256": args.model_sha256,
+            "model_sha256": supplied,
+            "model_digests": models,
             "timeout_s": args.timeout_s,
             "raw_dir": str(raw_root),
             "manifest_key": key,
@@ -626,7 +643,7 @@ def _run(args):
                         "engine": cfg.get("engine"),
                         "model_file": cfg.get("model_file"),
                         "model_path": cfg.get("model_path"),
-                        "model_sha256": manifest.get("model_sha256"),
+                        "model_sha256": models[arm],
                     },
                     "thinking": {
                         "disable_thinking": cfg.get("disable_thinking"),

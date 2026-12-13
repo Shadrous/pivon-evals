@@ -52,7 +52,7 @@ rejected as a collision. manifest.json records the suite SHA-256, each
 arm profile SHA-256, the binary SHA-256, the commit (explicit --commit,
 else PIVON_EVAL_COMMIT, else git rev-parse in this repo, else null), the
 planned case ids, timeout, scorer revision and the manifest key over
-(suite, arms, binary).
+(suite, arms, binary, model digests). Absolute local model files are hashed on entry. For external endpoints and relative paths, supply the same verified --model-sha256 at creation and resume. An unidentified model cannot resume.
 
 --resume refuses to continue unless the manifest key and the planned
 selection match the supplied inputs. It re-runs only pairs that never
@@ -137,16 +137,16 @@ attempt is retried on resume).
 
 ## Tests
 
-scripts/driver/tests/test_driver.py uses a fake CLI speaking the JSONL
-contract as a synthetic controlled endpoint, with two tiny synthetic
-tasks, a terminal-failure case, a protocol-drop case, a timeout case,
-an interrupted-resume case (proving no duplicate completed cases, null
-usage stays null, and complete denominators), a direct-capture parity
-comparison ignoring volatile fields, and collision/manifest-mismatch
-rejection. No real pivon-cli or model run is involved. Run at
-integration time with:
+Run with sibling pivon and pivon-evals checkouts on Colab.
 
-    python3 -m unittest discover -s scripts/driver/tests -v
+    PIVON_TEST_CLI=../pivon/rust/target/debug/pivon-cli python3 -m unittest discover -s scripts/driver/tests -v
+
+The transport unit tests use a fake CLI for timing and failure injection.
+The production parity test uses the actual binary with a loopback SSE fixture.
+It checks native file reading, verified completion, the next request's format
+reminder, direct and driver responses, a terminal error and duplicate-free resume.
+Without PIVON_TEST_CLI this integration test is skipped. A skipped run cannot establish parity.
+No model accuracy claim follows from a synthetic endpoint.
 
 ## Future mini-swe-agent seam
 
