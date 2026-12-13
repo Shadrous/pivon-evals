@@ -29,6 +29,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import uuid
@@ -699,6 +700,32 @@ def _run(args):
     return 130 if interrupted else 0
 
 
+def _raise_keyboard_interrupt(signum, frame):
+    raise KeyboardInterrupt
+
+
+def _install_signal_handlers():
+    previous = {}
+    try:
+        previous[signal.SIGINT] = signal.signal(
+            signal.SIGINT, signal.default_int_handler
+        )
+        previous[signal.SIGTERM] = signal.signal(
+            signal.SIGTERM, _raise_keyboard_interrupt
+        )
+    except (ValueError, OSError):
+        return {}
+    return previous
+
+
+def _restore_signal_handlers(previous):
+    for signum, handler in previous.items():
+        try:
+            signal.signal(signum, handler)
+        except (ValueError, OSError):
+            pass
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="driver.py",
@@ -722,11 +749,23 @@ def main(argv=None):
     parser.add_argument("--model-sha256", default=None)
     parser.add_argument("--raw-dir", default=None)
     args = parser.parse_args(argv)
+    # Own the SIGINT/SIGTERM disposition explicitly: an inherited SIG_IGN
+    # persists across exec (and Python then never installs its handler),
+    # while an inherited SIG_DFL kills the process by signal. Either way
+    # interruption must mean the same thing: transport records a
+    # cancelled attempt, the fsynced ledger is closed by _run, and main
+    # returns 130. Caught handlers reset to SIG_DFL in CLI children.
+    previous_handlers = _install_signal_handlers()
     try:
         return _run(args)
     except _UserError as exc:
         print("error: " + str(exc), file=sys.stderr)
         return 2
+    except KeyboardInterrupt:
+        print("error: interrupted; run directory left resumable", file=sys.stderr)
+        return 130
+    finally:
+        _restore_signal_handlers(previous_handlers)
 
 
 if __name__ == "__main__":

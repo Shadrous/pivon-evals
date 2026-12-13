@@ -20,7 +20,7 @@ pub fn build_disposable_config(
     } else {
         PathBuf::from("config/default.toml")
     };
-    let mut cfg = PivonConfig::load_or_default(&default_toml);
+    let mut cfg = PivonConfig::load_or_default(&default_toml).expect("eval config must load");
     cfg.engine.kind = engine;
     cfg.server_host = "127.0.0.1".to_string();
     cfg.server_port = port;
