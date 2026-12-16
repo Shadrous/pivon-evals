@@ -1449,7 +1449,6 @@ async fn main() -> Result<()> {
         std::env::set_var("PIVON_DISABLE_ONNX_EMBEDDER", "1");
         config.embedding_model_file.clear();
         pivon_core::minilm::set_active_embedder(None);
-        pivon_core::minilm::set_active_router_embedder(None);
     }
 
     // Production tool schemas, from the same runtime owner the app uses.
