@@ -3,7 +3,7 @@ import mini,os,subprocess,sys,time,requests,contextlib
 w=int(sys.argv[2]);model=sys.argv[1];phase=sys.argv[3];arms=sys.argv[4];nw=int(sys.argv[5]);skip=int(sys.argv[6])
 path=next(Path('/content').glob(model+'*.gguf'))
 server=os.environ['server']
-cli=Path('/content/rust/target/debug/pivon-cli')
+cli=Path('/content/rust/target/debug/pivon-xtask')
 port=19300+6*w
 out=Path(f'{phase}{model}{w}.jsonl')
 def record(o):
@@ -21,7 +21,7 @@ def agents():
     s=s.replace('You are Pivon, a helpful local assistant.',"You are Pivon, a helpful local assistant. Use general knowledge and the user's information directly. Consult local sources only for tasks that depend on local evidence. Keep the requested answer format after any operation.")
    s+='\nthinking_budgets = [512,2048,3072]\nconversation_memory_learning_enabled = '+json.dumps(a!='C')+'\n'
    config.write_text(s+'\nserver_path = '+json.dumps(server)+'\nproject_folder = '+json.dumps(str(work))+'\nprogressive_tools = '+json.dumps(a=='P')+'\ndefer_tools = '+json.dumps(a in 'DH')+'\nstructured_answers = '+json.dumps(a in 'THP')+'\n')
-   ps[a]=subprocess.Popen([cli,'--config',config,'--jsonl'],text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'RUST_LOG':'warn','HOME':str(root/a)})
+   ps[a]=subprocess.Popen([cli,'jsonl','--config',config],text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'RUST_LOG':'warn','HOME':str(root/a)})
   m=subprocess.Popen([server,'-m',path,'-ngl','99','-c','16384','-np','1','--jinja','--host','127.0.0.1','--port',str(port+5)],stdout=subprocess.DEVNULL,stderr=open(f'{model}{w}.server','w')) if 'M' in arms or 'N' in arms else None
   try:
    for i in range(240):

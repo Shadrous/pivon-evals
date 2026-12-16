@@ -66,13 +66,14 @@ profile `folder-jail.sb`. The rules apply to the app **and to every shell comman
 ```
 
 ```bash
-# Pivon CLI
+# Pivon desktop app
 ~/Projects/local-model-storage/sandbox/jail.sh ~/ab-test-project \
   --app-home "$HOME/Library/Application Support/Pivon" --offline -- \
-  ~/Projects/pivon/rust/target/debug/pivon-cli
+  ~/Projects/pivon/rust/target/debug/pivon
 ```
 
-The GUI binary in `rust/target/debug/` can be wrapped the same way.
+For scripted runs, wrap `~/Projects/pivon/rust/target/debug/pivon-xtask jsonl --config <profile.toml>`
+the same way. It reads one `{"prompt":"..."}` per line over the normal Send path.
 
 **The Hermes gateway catch:** Hermes runs its tools in a background "gateway" daemon that outlives the
 chat. A client is only confined if that daemon was started **inside** the jail. If you ran Hermes

@@ -1,7 +1,7 @@
 import subprocess,tarfile,hashlib
 from pathlib import Path
 out=Path(__file__).parent
-names=['rust/Cargo.toml','rust/Cargo.lock','rust/config']+['rust/crates/'+c for c in ['cli','core','tools','api','memory','mcp-client','daemon']]
+names=['rust/Cargo.toml','rust/Cargo.lock','rust/config']+['rust/crates/'+c for c in ['xtask','core','tools','api','memory','mcp-client','daemon']]
 with tarfile.open(out/'source.tgz','w:gz') as t,open(out/'source.sha256','w') as f:
  for path in sorted(set(subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard',*names],text=True).splitlines())):
   if path.endswith(('.rs','.toml','.lock','.json')) and Path(path).is_file():
