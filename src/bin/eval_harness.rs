@@ -390,7 +390,6 @@ fn fixture_sources(output: &str) -> Vec<SourceEvidence> {
                 relevance_score: 0.5,
                 rank_score: 0.5,
                 domain_prior_score: 5.0,
-                legacy_rating_count: 0,
                 domain_preference: None,
                 preference_available: false,
             });
