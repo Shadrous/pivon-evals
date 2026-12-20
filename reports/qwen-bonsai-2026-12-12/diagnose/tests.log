@@ -1,0 +1,540 @@
+   Compiling pivon-memory v0.1.0 (/content/rust/crates/memory)
+   Compiling pivon-tools v0.1.0 (/content/rust/crates/tools)
+warning: unused import: `Context`
+ --> crates/tools/src/sandbox.rs:1:14
+  |
+1 | use anyhow::{Context, Result};
+  |              ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `uuid::Uuid`
+ --> crates/tools/src/sandbox.rs:6:5
+  |
+6 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+   Compiling pivon-mcp-client v0.1.0 (/content/rust/crates/mcp-client)
+   Compiling pivon-core v0.1.0 (/content/rust/crates/core)
+warning: `pivon-tools` (lib) generated 2 warnings (run `cargo fix --lib -p pivon-tools` to apply 2 suggestions)
+warning: `pivon-tools` (lib test) generated 1 warning (1 duplicate)
+   Compiling pivon-daemon v0.1.0 (/content/rust/crates/daemon)
+   Compiling pivon-api v0.1.0 (/content/rust/crates/api)
+   Compiling pivon-cli v0.1.0 (/content/rust/crates/cli)
+    Finished `test` profile [unoptimized] target(s) in 31.90s
+     Running unittests src/main.rs (target/debug/build/pivon-cli/c1b696f0cf17c76d/out/pivon_cli-c1b696f0cf17c76d)
+
+running 15 tests
+test tests::batches_undo_format_warns_with_counts_and_items_when_incomplete ... ok
+test tests::cli_help_lists_live_commands_and_trust_reset_clarification ... ok
+test tests::cli_loops_argument_accepts_1_to_4_and_rejects_invalid_values ... ok
+test tests::cli_mcp_skips_loops_flag ... ok
+test tests::cli_mcp_subcommand_parser_handles_flags_and_errors ... ok
+test tests::cli_memory_command_rejects_conflicting_action_and_nonobject_args ... ok
+test tests::cli_version_flag_detects_short_and_long_forms ... ok
+test tests::cli_tool_outcome_and_search_approval_formatting_are_explicit ... ok
+test tests::rag_injected_chunks_use_real_result_fields_and_skip_empty ... ok
+test tests::truncate_str_handles_multibyte_utf8_without_panicking ... ok
+test tests::cli_setup_errors_are_actionable_and_optional_rag_does_not_block_chat ... ok
+test tests::explicit_config_argument_skips_default_initialization_and_requires_the_exact_file ... ok
+test tests::cli_explicit_index_and_consolidated_knowledge_search_remain_available ... ok
+test tests::cli_consolidated_memory_actions_preserve_scoped_crud ... ok
+test tests::unified_api_vector_wipe_clears_index ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/provision.rs (target/debug/build/pivon-cli/54435ca3211d5e4a/out/provision-54435ca3211d5e4a)
+
+running 2 tests
+test either_selection_order_persists_across_cli_invocations ... ok
+test invalid_files_and_unconfirmed_install_leave_profile_unchanged ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running unittests src/lib.rs (target/debug/build/pivon-core/c4941900e053d1c5/out/pivon_core-c4941900e053d1c5)
+
+running 340 tests
+test attachments::media::tests::mp4_walk_boxes_overflow_large_size_does_not_panic ... ok
+test attachments::media::tests::truncated_webp_vp8x_does_not_panic ... ok
+test attachments::media::tests::reads_mp4_duration_and_frame_size ... ok
+test attachments::media::tests::reads_image_sizes_from_headers ... ok
+test attachments::tests::image_and_audio_costs_follow_the_profile ... ok
+test attachments::tests::ids_from_storage_never_name_paths_outside_the_store ... ok
+test attachments::tests::sniff_classifies_iso_bmff_ftyp_brands_accurately ... ok
+test citations::tests::markers_parse_lists_and_skip_links ... ok
+test citations::tests::no_sources_means_no_addendum ... ok
+test attachments::media::tests::reads_wav_duration ... ok
+test citations::tests::non_english_answers_use_sources_label ... ok
+test citations::tests::citations_beyond_the_returned_sources_are_flagged ... ok
+test citations::tests::numbers_alone_attribute_a_source ... ok
+test attachments::tests::mlx_folders_report_what_their_config_declares ... ok
+test citations::tests::valid_citations_or_named_sources_add_nothing ... ok
+test citations::tests::unrelated_answer_gets_no_sources_line ... ok
+test attachments::tests::content_parts_follow_the_openai_shapes ... ok
+test attachments::tests::unreferenced_files_are_removed ... ok
+test config::tests::grounded_prompt_handles_unverified_searches_without_persisting_environment ... ok
+test config::tests::environment_lists_the_coming_week ... ok
+test config::tests::gpu_layer_validation_rejects_negative_values_and_defaults_quantize_memory ... ok
+test config::tests::live_policy_rejects_remote_inference_after_revocation ... ok
+test config::tests::only_exact_shipped_prompts_receive_the_compact_default ... ok
+test attachments::tests::a_projector_is_matched_by_width_and_name ... ok
+test config::tests::offline_policy_accepts_only_loopback_inference_hosts ... ok
+test config::tests::public_network_operations_are_rejected_when_offline ... ok
+test config::tests::existing_portable_database_is_kept_at_its_previous_root ... ok
+test config::tests::relative_data_and_default_model_paths_use_writable_profile_root ... ok
+test config::tests::saved_windows_server_path_uses_platform_default_elsewhere ... ok
+test config::tests::test_default_config ... ok
+test config::tests::guidance_avoids_duplicating_the_schema_inventory ... ok
+test config::tests::test_load_or_default_nonexistent ... ok
+test config::tests::separate_router_model_deduplicates_matching_path ... ok
+test config::tests::portable_root_precedes_still_existing_build_workspace ... ok
+test config::tests::relative_embedding_model_prefers_profile_then_bundled_path ... ok
+test citations::tests::uncited_answer_lists_only_sources_it_reflects ... ok
+test config::tests::read_only_package_keeps_bundled_model_resolution_independent_of_cwd ... ok
+test config::tests::legacy_toml_defaults_memory_token_cap_and_invalid_caps_are_rejected ... ok
+test config::tests::configs_without_the_setting_turn_conversation_memory_learning_on ... ok
+test config::tests::test_toml_roundtrip ... ok
+test config::tests::thinking_level_is_clamped_for_template_requests ... ok
+test context::budget::tests::test_context_budget_partitions_16k ... ok
+test config::tests::thinking_level_changes_runtime_request_parameters ... ok
+test context::budget::tests::test_context_budget_partitions_32k ... ok
+test context::injected_memory::tests::test_deduplication ... ok
+test config::tests::legacy_removed_keys_deserialize_cleanly_and_prompt_uses_current_tools ... ok
+test context::injected_memory::tests::test_injected_memory_evaporation ... ok
+test context::ledger::tests::result_handles_and_folded_digests_distinguish_same_second_messages ... ok
+test context::ledger::tests::session_ledger_preserves_mixed_and_failed_file_batch_step_outcomes ... ok
+test context::ledger::tests::session_ledger_never_marks_denied_failed_pending_or_legacy_as_completed ... ok
+test context::ledger::tests::session_ledger_tracks_only_verified_success_as_completed ... ok
+test config::tests::user_config_initialization_preserves_legacy_settings_or_uses_read_only_template ... ok
+test context::explicit_memory::tests::memory_rendering_escapes_prompt_like_content_and_obeys_token_cap ... ok
+test context::explicit_memory::tests::unrelated_query_has_no_injected_memories ... ok
+test context::explicit_memory::tests::retrieval_matches_global_and_current_session_but_not_other_scopes_or_states ... ok
+test context::manager::tests::direct_answer_is_one_submission_and_keeps_custom_instructions_and_history ... ok
+test context::manager::tests::project_scoped_memories_inject_only_for_sessions_in_that_project ... ok
+test context::manager::tests::branch_from_message_is_collision_free_and_indexes_episodic ... ok
+test context::manager::tests::test_context_manager_system_prompt_is_grounded_with_tools ... ok
+test context::manager::tests::test_context_manager_full_lifecycle ... ok
+test context::sliding_window::tests::branch_isolation_l1_summary_on_branch_a_does_not_suppress_branch_b_compaction ... ok
+test context::sliding_window::tests::explicit_memory_refresh_replaces_only_the_ephemeral_message ... ok
+test context::sliding_window::tests::fitting_multi_call_group_keeps_envelope_and_all_results ... ok
+test context::sliding_window::tests::format_summary_block_selects_latest_l2_and_appends_trailing_l1 ... ok
+test context::sliding_window::tests::format_summary_block_truncation_keeps_newest_tail_at_newline_boundary ... ok
+test context::sliding_window::tests::grounding_is_reserved_before_filling_history ... ok
+test context::sliding_window::tests::incremental_compaction_skips_covered_prefix_and_clears_needs_compaction ... ok
+test context::manager::tests::test_context_stats_separates_tools_and_skills_overhead ... ok
+test context::sliding_window::tests::large_tool_group_is_omitted_as_a_whole_and_latest_prompt_is_retained ... ok
+test context::sliding_window::tests::old_attachments_go_before_old_text ... ok
+test context::sliding_window::tests::test_sliding_window_assembly_and_budget_respect ... ok
+test context::manager::tests::test_context_stats_partitions_sum_to_assembled_tokens ... ok
+test context::manager::tests::test_legacy_disconnected_roots_remain_in_context ... ok
+test context::summarizer::tests::claim_child_process ... ok
+test context::sliding_window::tests::oversized_latest_prompt_returns_capacity_error_instead_of_system_only_request ... ok
+test context::manager::tests::source_evidence_survives_reopen_and_branch_without_crossing_invocations ... ok
+test context::manager::tests::stream_context_survives_switch_and_branch_then_reloads_from_sqlite ... ok
+test context::summarizer::tests::extractive_fallback_is_explicitly_degraded ... ok
+test attachments::tests::import_stores_once_by_content_and_reads_the_header ... ok
+test context::summarizer::tests::heuristic_block_summary ... ok
+test context::summarizer::tests::heuristic_block_summary_handles_multibyte_previews ... ok
+test context::manager::tests::persisted_tool_turn_keeps_grouped_calls_and_optional_continuation ... ok
+test context::manager::tests::test_switch_session_restores_latest_leaf_for_follow_up ... ok
+test context::manager::tests::request_accounting_uses_exact_schema_and_sent_history_window ... ok
+test context::manager::tests::transient_environment_refreshes_each_assembly_without_persisting_or_misaccounting ... ok
+test context::summarizer::tests::accumulated_summary_prompt_respects_current_request_capacity ... ok
+test context::summarizer::tests::late_attempt_cannot_publish_or_release_replacement_claim ... ok
+test context::manager::tests::explicit_memories_are_fresh_scoped_relevant_accounted_and_survive_restart ... ok
+test context::summarizer::tests::second_manager_preserves_live_persisted_claim ... ok
+test context::summarizer::tests::truncation_preserves_multibyte_text_at_old_byte_boundary ... ok
+test context::token_counter::tests::test_estimate_message_with_tool_calls ... ok
+test context::token_counter::tests::test_estimate_text_english_and_code ... ok
+test context::token_counter::tests::test_estimate_text_multilingual_cjk ... ok
+test debug::tests::clear_only_retires_the_exported_generation ... ok
+test debug::tests::disabled_recorder_does_not_capture_or_extend_live_snapshots ... ok
+test debug::tests::eviction_notices_are_bounded_across_distinct_sessions ... ok
+test debug::tests::interleaved_sessions_are_selected_by_session_not_latest_stream ... ok
+test context::summarizer::tests::dead_process_claim_is_recovered_only_after_owner_exit ... ok
+test context::summarizer::tests::manager_recovery_preserves_claim_when_owner_query_fails ... ok
+test debug::tests::same_name_tool_calls_keep_distinct_reverse_completion_records ... ok
+test engine::helpers::strict_grammar_tests::strict_tool_schemas_set_additional_properties_false_without_touching_required ... ok
+test engine::progressive::tests::exposure_and_submission_are_independent ... ok
+test engine::progressive::tests::reveal_only_the_routed_set ... ok
+test engine::progressive::tests::terminal_is_exclusive_and_forced_text_stays_native ... ok
+test debug::tests::oversized_snapshot_is_explicitly_evicted_and_new_session_can_capture ... ok
+test debug::tests::oversized_update_preserves_other_snapshots_byte_accounting ... ok
+test engine::tests::a_cut_off_answer_says_so ... ok
+test engine::tests::accumulate_partial_tool_calls_caps_index_and_handles_none ... ok
+test engine::tests::a_looping_answer_is_trimmed_and_marked ... ok
+test engine::tests::a_stream_that_breaks_off_is_an_error_not_an_empty_answer ... ok
+test context::summarizer::tests::background_claim_is_atomic_and_cancellation_releases_it ... ok
+test engine::tests::answer_only_ignores_unsolicited_calls_and_preserves_the_user_message ... ok
+test engine::tests::answer_citing_sources_without_a_search_is_retried_with_one ... ok
+test engine::tests::c01_oversized_latest_prompt_errors_before_private_transport_accepts ... ok
+test engine::tests::assistant_tool_event_failure_stops_before_tool_results_or_next_turn ... ok
+test engine::tests::approved_file_and_shell_mutations_execute_requested_effects ... ok
+test context::summarizer::tests::deleted_or_changed_session_cannot_publish_late_completion ... ok
+test engine::tests::c01_context_boundary_captures_valid_suffix_and_preserves_sqlite_history ... ok
+test engine::tests::cancellation_interrupts_stalled_http_stream ... ok
+test context::summarizer::tests::compaction_produces_latest_l2_and_skips_recompaction_of_identical_history ... ok
+test engine::tests::cancelled_second_approval_skips_spawning_approved_first_tool ... ok
+test context::summarizer::tests::failed_http_persists_degraded_extractive_provenance ... ok
+test context::summarizer::tests::manager_summary_rejects_remote_inference_when_offline ... ok
+test engine::tests::embedded_tool_call_one_byte_quote_does_not_panic ... ok
+test engine::tests::chat_background_refuses_to_wake_sleeping_managed_server ... ok
+test engine::tests::connect_if_ready_returns_engine_when_ready ... ok
+test engine::tests::cancellation_during_approval_persists_rejected_tool_result ... ok
+test engine::tests::gui_tool_stream_diagnostics_precede_send_and_exclude_private_content ... ok
+test engine::tests::direct_request_refreshes_environment_and_call_ids_are_fresh_across_requests ... ok
+test engine::tests::empty_final_answer_triggers_one_rescue_turn_then_falls_back ... ok
+test engine::tests::environment_stays_in_one_system_message ... ok
+test engine::tests::forced_answer_written_as_a_tool_call_gets_one_turn_without_tools ... ok
+test engine::tests::media_goes_out_as_content_parts_and_missing_files_as_placeholders ... ok
+test engine::tests::habitual_markers_without_earlier_citations_are_not_retried ... ok
+test engine::tests::looping_thoughts_are_stopped_and_asked_again_without_thinking ... ok
+test engine::tests::denied_file_shell_and_mcp_mutations_never_reach_dispatch ... ok
+test context::summarizer::tests::summarization_uses_new_runtime_configuration_after_change ... ok
+test engine::tests::markup_only_draft_is_retried_for_a_plain_answer ... ok
+test engine::tests::panicking_tool_recovers_real_call_id_and_name_from_join_error ... ok
+test context::summarizer::tests::summary_loopback_redirect_to_public_is_rejected ... ok
+test engine::tests::reasoning_rides_on_later_tool_turns_of_the_same_request_only ... ok
+test engine::tests::progressive_discovery_and_answer_use_normal_finalization ... ok
+test context::summarizer::tests::summary_remote_request_stops_when_policy_revoked_during_body ... ok
+test engine::tests::repeated_failures_get_a_note_then_an_answer_with_a_visible_notice ... ok
+test engine::tests::repetition_trim_retracts_removed_tail_before_notice ... ok
+test engine::tests::request_boundary_returns_capacity_error_before_sending_overflow ... ok
+test context::summarizer::tests::summary_remote_request_stops_when_policy_revoked_during_headers ... ok
+test engine::tests::outbound_search_requires_approval_after_mcp_page_reader_or_compute_table ... ok
+test engine::tests::reused_or_missing_model_ids_are_normalized_before_envelopes_and_results ... ok
+test engine::tests::schema_planning_reuses_only_matching_schema_on_managed_loopback ... ok
+test engine::tests::stream_text_parser_takes_back_a_draft_closed_by_a_stray_tag ... ok
+test engine::tests::selective_n2_defers_calling_tool_until_success_or_suppresses_on_rollback ... ok
+test engine::tests::template_count_preserves_original_estimate_and_generation_reserve ... ok
+test engine::tests::send_inference_request_omits_managed_key_for_external_loopback ... ok
+test engine::tests::test_chat_message_constructors ... ok
+test engine::tests::test_stream_text_parser_handles_split_thought_tags ... ok
+test engine::tests::test_stream_tool_call_delta_is_deserializable ... ok
+test engine::tests::test_strip_thought_tags ... ok
+test engine::tests::test_strip_thought_tags_clean ... ok
+test engine::tests::test_chat_completion_request_payload_contains_tools ... ok
+test engine::tests::test_try_extract_embedded_tool_call ... ok
+test engine::tests::tool_call_markup_is_not_an_answer ... ok
+test engine::tests::thinking_that_uses_the_whole_limit_is_retried_once_then_reported ... ok
+test engine_caps::live::real_binary_capabilities_when_provided ... ok
+test engine_caps::tests::missing_binary_has_no_capabilities ... ok
+test engine_caps::tests::old_builds_without_new_flags_report_them_missing ... ok
+test engine_caps::tests::reads_flags_kv_types_and_speculative_types_from_help ... ok
+test engines::tests::detects_gguf_files_and_mlx_folders_from_disk ... ok
+test engines::tests::engine_settings_default_preserves_existing_llama_profiles ... ok
+test engines::tests::missing_model_asks_for_another_model_and_external_server_skips_format ... ok
+test engines::tests::mlx_chat_model_on_llama_prompts_with_reason_and_choices ... ok
+test engines::tests::ptq1_and_pq2_ggufs_prompt_switch_to_bonsai_on_upstream_llama ... ok
+test hardware::tests::macos_reclaimable_uses_non_overlapping_used_pages ... ok
+test journal::tests::accumulates_prompt_and_cached_tokens_across_turns ... ok
+test journal::tests::records_names_and_codes_but_no_content ... ok
+test journal::tests::records_num_loops_signal_when_active ... ok
+test learned_fixes::tests::promotes_and_applies_tool_alias_only_for_unknown_names ... ok
+test learned_fixes::tests::promotes_arg_alias_only_after_two_recoveries_and_applies_safely ... ok
+test loop_guard::failure_tests::giving_up_asks_for_an_answer_and_tells_the_user ... ok
+test loop_guard::failure_tests::harness_outcomes_are_not_model_failures ... ok
+test loop_guard::failure_tests::the_same_mistake_with_other_values_counts_as_one_failure ... ok
+test loop_guard::tests::different_requests_run ... ok
+test loop_guard::tests::failed_calls_may_be_retried_but_not_doubled_in_one_turn ... ok
+test loop_guard::tests::failed_searches_count_as_unproductive ... ok
+test loop_guard::tests::productive_searches_continue_up_to_the_ceiling ... ok
+test loop_guard::tests::reading_again_after_a_change_runs ... ok
+test loop_guard::tests::repeating_the_same_change_is_a_repeat ... ok
+test loop_guard::tests::reworded_memory_and_identical_calls_are_skipped ... ok
+test loop_guard::tests::searches_for_neighbouring_dates_are_repeats ... ok
+test engine::tests::tool_call_markup_strip_emits_retract_and_streams_unfinished_answer ... ok
+test loop_guard::tests::searches_stop_after_two_find_nothing_new ... ok
+test loop_heads::tests::compatible_loop_heads_filters_by_architecture_and_dimensions ... ok
+test loop_heads::tests::curated_registry_includes_lfm3_preview ... ok
+test loop_heads::tests::engine_capability_gating_rejects_llamacpp_and_unopted_external ... ok
+test loop_heads::tests::loop_depth_clamps_and_cycles_cleanly ... ok
+test loop_heads::tests::config_persists_per_model_loop_head_and_defaults_to_off ... ok
+test loop_heads::tests::verify_loop_head_in_dir_rejects_config_mismatch ... ok
+test loop_heads::tests::verify_real_lfm3_loophead_preview_if_present_on_disk ... ok
+test loopback_child::tests::capture_bounded_stream_respects_byte_limit ... ok
+test loopback_child::tests::parse_listening_pid_matches_exact_tcp_port ... ok
+test mcp::tests::expand_curated_args_substitutes_workspace_and_confine ... ok
+test mcp::tests::live_policy_revocation_blocks_user_mcp_startup_even_when_config_online ... ok
+test mcp::tests::offline_policy_allows_empty_user_config_with_curated_entries ... ok
+test mcp::tests::offline_policy_blocks_configured_stdio_startup ... ok
+test mcp_catalog::tests::embedded_catalog_contains_office_docs ... ok
+test mcp_catalog::tests::install_enable_disable_uninstall_via_dev_dir_works_offline ... ok
+test mcp_catalog::tests::install_without_dev_binary_fails_closed_offline ... ok
+test mcp_catalog::tests::non_dev_binary_requires_valid_pinned_sha256_before_startup ... ok
+test memory_candidates::tests::cancelled_attempt_is_published_as_failed ... ok
+test memory_candidates::tests::candidate_output_accepts_only_verbatim_user_statements ... ok
+test memory_candidates::tests::candidates_are_grounded_and_tidied ... ok
+test memory_candidates::tests::injected_test_inference_creates_candidate_only_after_strict_parse ... ok
+test memory_candidates::tests::malformed_or_untrusted_candidate_output_fails_closed ... ok
+test model_info::remote_fit::tests::assess_model_fit_labels_cpu_strategy_as_runs_on_cpu ... ok
+test model_info::remote_fit::tests::probes_remote_gguf_via_range_without_full_download ... ok
+test model_info::tests::finds_mtp_companion_beside_the_model ... ok
+test model_info::tests::gguf_bonsai_quant_detects_ptq1_and_pq2_from_header_even_when_renamed ... ok
+test model_info::tests::hybrid_recurrent_layers_keep_fixed_state_instead_of_kv ... ok
+test model_info::tests::inspect_mlx_zero_attention_heads_does_not_panic ... ok
+test model_info::tests::quantization_label_ignores_model_names_that_start_with_q ... ok
+test model_info::tests::quantization_label_recognizes_low_bit_and_ternary_formats ... ok
+test model_info::tests::reads_gemma_layout_with_sliding_window_and_shared_kv_layers ... ok
+test model_info::tests::reads_mlx_folder_config_with_nested_text_config ... ok
+test model_info::tests::reads_the_makers_recommended_sampling ... ok
+test model_info::tests::real_header_parses_when_provided ... ok
+test model_info::tests::rejects_files_that_are_not_gguf_or_lie_about_their_size ... ok
+test model_info::tests::separates_expert_weights_for_mixture_of_experts_models ... ok
+test native_diagnostics::tests::diagnostic_classifier_records_only_fixed_categories ... ok
+test native_diagnostics::tests::diagnostic_directory_must_be_fresh_and_absolute ... ok
+test native_diagnostics::tests::diagnostic_events_are_jsonl_and_record_crash_status ... ok
+test native_diagnostics::tests::diagnostic_output_filters_prompt_bearing_lines_and_caps_bytes ... ok
+test native_diagnostics::tests::fixture_child_cancellation_drains_and_records_exit ... ok
+test native_diagnostics::tests::fixture_child_partial_crash_output_and_exit_are_recorded ... ok
+test native_diagnostics::tests::output_drain_handles_unbounded_line_without_unbounded_buffering ... ok
+test process::tests::active_lease_blocks_idle_model_replacement ... ok
+test process::tests::actual_child_exit_is_observed_before_admission ... ok
+test process::tests::background_inference_lease_does_not_reset_inactivity ... ok
+test process::tests::cancelled_unload_after_transfer_keeps_owned_cleanup_running ... ok
+test process::tests::cancelled_unload_waiting_for_process_lock_recovers ... ok
+test process::tests::engine_api_key_is_created_once_private_and_reused ... ok
+test process::tests::ensure_server_ready_rejects_foreign_listener_on_managed_port ... ok
+test process::tests::external_engine_is_never_spawned ... ok
+test process::tests::external_readiness_omits_managed_key_and_obeys_offline_policy ... ok
+test process::tests::failed_unload_restores_live_process_and_reports_failure ... ok
+test process::tests::incompatible_model_is_refused_before_any_launch ... ok
+test process::tests::llama_cpp_launch_adds_and_redacts_the_api_key ... ok
+test process::tests::llama_cpp_launch_places_plan_arguments_between_model_and_address ... ok
+test process::tests::omlx_launch_is_headless_private_and_redacts_its_key ... ok
+test process::tests::omlx_model_settings_writes_mutually_exclusive_mtp_and_dflash ... ok
+test process::tests::prewarm_flag_marks_is_generating_until_ended_or_cancelled ... ok
+test process::tests::ready_state_with_exited_child_is_not_admitted ... ok
+test process::tests::simultaneous_unloads_share_one_cleanup_owner ... ok
+test process::tests::test_nested_leases_block_unload_until_all_drop ... ok
+test process::tests::test_process_registry_inactivity_tracking ... ok
+test process::tests::test_process_registry_lifecycle ... ok
+test process::tests::unix_pidfile_adoption_verifies_start_time_and_identity ... ok
+test routing::tests::all_policy_tools_offered_from_turn_one_in_any_language ... ok
+test routing::tests::deterministic_canonical_order_and_append_only_read_result ... ok
+test routing::tests::focused_routing_is_opt_in_and_keeps_allowed_extras_and_result_lookup ... ok
+test routing::tests::read_result_stays_available_when_recently_used ... ok
+test routing::tests::standalone_result_handle_in_followup_enables_lookup ... ok
+test runtime::tests::cancelling_admitted_work_releases_pending_runtime_replacement ... ok
+test runtime::tests::cancelling_one_operation_keeps_another_admitted ... ok
+test runtime::tests::data_root_change_is_visible_as_restart_required ... ok
+test runtime::tests::failed_replacement_keeps_previous_owner_and_reports_pending_saved_state ... ok
+test runtime::tests::owner_config_changed_tracks_runtime_ownership_and_ignores_engine_fields ... ok
+test runtime::tests::owner_replacement_waits_for_idle_and_preserves_snapshot ... ok
+test runtime::tests::policy_updates_immediately_without_reusing_old_owner ... ok
+test engine::tests::cancellation_during_concurrent_tools_drains_tasks_and_persists_outcomes ... ok
+test sampling::tests::generation_config_gives_the_vendor_values ... ok
+test sampling::tests::overrides_win_and_engines_get_their_own_field_names ... ok
+test runtime::tests::runtime_native_tools_expose_search_without_a_model_preference_writer ... ok
+test loop_heads::tests::verify_installed_loop_head_fails_closed_on_tamper_and_mismatch ... ok
+test searxng::tests::disabling_search_cancels_a_child_that_is_still_starting ... ok
+test searxng::tests::fixture_child_server ... ok
+test searxng::tests::cancelled_startup_keeps_child_owned_until_shutdown_reaps_it ... ok
+test searxng::tests::disabling_search_stops_the_owned_child_and_reenable_retries ... ok
+test searxng::tests::missing_bundled_runtime_is_reported_without_affecting_other_services ... ok
+test searxng::tests::packaged_runtime_live_probe ... ignored, requires PIVON_TEST_SEARXNG_BUNDLE_ROOT with a packaged runtime
+test searxng::tests::prepare_private_settings_loads_template_and_overrides_server_fields ... ok
+test searxng::tests::managed_start_uses_private_settings_and_verifies_its_owned_child ... ok
+test secret_taint::tests::classifies_exfil_sink_tools_accurately ... ok
+test secret_taint::tests::detects_nested_secret_echo_in_sink_arguments ... ok
+test secret_taint::tests::excludes_secret_explicitly_repeated_in_latest_user_prompt ... ok
+test secret_taint::tests::extracts_prior_user_secrets_and_ignores_latest_turn_or_short_tokens ... ok
+test secret_taint::tests::scans_multilingual_text_without_slicing_through_characters ... ok
+test stream_watch::tests::a_repeated_sentence_is_a_loop ... ok
+test engine::tests::denied_memory_tool_approval_leaves_configured_store_unchanged ... ok
+test stream_watch::tests::ordinary_prose_and_lists_are_not_loops ... ok
+test stream_watch::tests::repeated_lines_inside_code_blocks_are_ignored ... ok
+test stream_watch::tests::trim_keeps_text_without_a_second_copy ... ok
+test thinking::tests::presets_grow_with_the_tier_and_custom_values_are_clamped ... ok
+test thinking::tests::shared_memory_uses_the_automatic_model_budget ... ok
+test thinking::tests::tiers_follow_graphics_memory ... ok
+test stream_watch::tests::long_passages_repeating_far_apart_are_not_flagged ... ok
+test tool_dispatch::tests::dispatcher_observes_policy_revocation_after_creation ... ok
+test searxng::tests::occupied_port_is_conflict_and_foreign_listener_is_never_spawned_or_adopted ... ok
+test tool_dispatch::tests::external_tools_never_replace_built_in_tools ... ok
+test tool_dispatch::tests::offline_policy_filters_and_blocks_network_tools ... ok
+test tool_dispatch::tests::offline_policy_hides_and_blocks_cached_external_tools ... ok
+test tool_dispatch::tests::online_policy_allows_cached_external_tools ... ok
+test tool_dispatch::tests::openai_tools_definitions_in_order_preserves_caller_sequence ... ok
+test tool_dispatch::tests::test_tool_dispatcher_registration_and_dispatch ... ok
+test tool_dispatch::tests::test_tool_dispatcher_unknown_tool_fails ... ok
+test tool_dispatch::tests::tool_schema_order_is_stable_for_request_accounting ... ok
+test tuning::tests::a_busy_machine_is_not_called_too_small ... ok
+test tuning::tests::bonsai_27b_ptq1_clamps_context_and_enables_flash_attn_on_16gb_mac ... ok
+test tuning::tests::budget_is_worked_out_from_the_hardware_unless_set ... ok
+test tuning::tests::configs_saved_with_the_old_four_bit_choice_still_load ... ok
+test tuning::tests::context_is_limited_to_what_the_model_was_trained_for ... ok
+test tuning::tests::dense_model_larger_than_the_card_splits_layers ... ok
+test tuning::tests::helper_models_are_kept_out_of_system_memory ... ok
+test tuning::tests::mixture_of_experts_keeps_expert_weights_in_system_memory ... ok
+test tuning::tests::model_larger_than_memory_is_too_big_with_advice ... ok
+test tuning::tests::no_graphics_card_or_cpu_choice_runs_on_the_processor ... ok
+test tuning::tests::old_fixed_card_budget_in_saved_configs_is_ignored ... ok
+test tuning::tests::parallel_slots_each_get_the_full_context_and_count_in_memory ... ok
+test tuning::tests::prediction_head_is_used_only_when_enabled_and_supported ... ok
+test tuning::tests::quantized_memory_is_what_lets_a_long_context_fit ... ok
+test tuning::tests::real_bonsai_27b_ptq1_header_and_plan_if_present_on_disk ... ok
+test tuning::tests::real_gemma_header_plan_when_provided ... ok
+test tuning::tests::recommended_context_scales_with_budget_and_trained_limit ... ok
+test tuning::tests::small_model_runs_fully_on_the_card_with_quantized_memory ... ok
+test tuning::tests::unified_memory_counts_card_and_system_use_against_the_same_ram ... ok
+test tuning::tests::unknown_binary_gets_only_historical_arguments ... ok
+test windows::tests::cli_registration_selects_sibling_gui_and_is_idempotent ... ok
+test windows::tests::gui_resolution_prefers_release_then_debug_and_rejects_missing_gui ... ok
+test workflows::tests::parses_wf_and_workflow_commands ... ok
+test workflows::tests::suggests_only_commands_and_workflows_in_ranked_order ... ok
+test engine::tests::inference_redirect_policy_blocks_loopback_to_public_forwarding ... ok
+test searxng::tests::unexpected_child_exit_retries_with_backoff_and_recovers ... ok
+test engine::tests::model_request_metrics_count_dispatched_failures_and_cancellations ... ok
+test engine::tests::outbound_search_after_local_read_requires_approval_language_independently ... ok
+test engine::tests::outgoing_requests_refresh_scoped_memory_after_a_tool_forgets_it ... ok
+test engine::tests::policy_revocation_interrupts_stalled_inference_stream ... ok
+test engine::tests::repaired_arguments_are_what_approval_sees_and_dispatch_runs ... ok
+test engine::tests::request_boundary_accounting_matches_two_captured_tool_turns ... ok
+test engine::tests::tainted_secret_echo_is_blocked_after_untrusted_read_and_clean_calls_pass ... ok
+test tool_dispatch::tests::cancellation_drops_in_flight_tool_future ... ok
+test tool_dispatch::tests::external_mcp_effect_reports_uncertain_cleanup_and_keeps_owner ... ok
+
+test result: ok. 339 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 6.62s
+
+     Running tests/llama_contract.rs (target/debug/build/pivon-core/cc5a95dc9b5f873c/out/llama_contract-cc5a95dc9b5f873c)
+
+running 1 test
+test pinned_llama_server_api_contracts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/pivon-tools/8d276c07dbfbdf65/out/pivon_tools-8d276c07dbfbdf65)
+
+running 116 tests
+test compute::tests::eval_exact_decimal_avoids_float_drift_and_supports_functions ... ok
+test compute::tests::turkish_weekday_aliases_are_opt_in_and_still_validated ... ok
+test compute::tests::date_handles_next_weekday_business_days_timezones_and_omitted_op_inference ... ok
+test file_ops::tests::list_dir_is_confined_and_hides_secret_files ... ok
+test file_ops::tests::test_file_missing_args ... ok
+test file_ops::tests::test_file_read_nonexistent_fails ... ok
+test file_ops::tests::confined_file_tools_block_outside_root_and_allow_inside ... ok
+test file_ops::tests::test_file_write_and_read_full ... ok
+test hardware_diagnostics::tests::configured_reader_is_called_only_for_the_read_only_tool_request ... ok
+test file_ops::tests::write_file_refuses_silent_overwrite_unless_explicit ... ok
+test hardware_diagnostics::tests::unconfigured_schema_tool_reports_unavailable_without_starting_services ... ok
+test memory::tests::derived_keys_are_bounded_and_utf8_safe ... ok
+test file_ops::tests::read_file_enforces_4mib_unbounded_cap_and_256kib_sliced_cap ... ok
+test file_batch::tests::approved_preview_never_silently_switches_destination_on_race ... ok
+test compute::tests::table_reconciles_filtered_csv_with_path_policy_and_branch_results ... ok
+test file_batch::tests::blocked_preview_cannot_become_executable_after_filesystem_change ... ok
+test file_batch::tests::execution_time_collision_after_preview_preserves_existing_file ... ok
+test memory::tests::schema_is_one_flat_object_for_small_models ... ok
+test file_batch::tests::collision_policy_rename_keeps_both_files_intact ... ok
+test page_reader::tests::blocks_keep_content_and_drop_furniture_and_hidden_text ... ok
+test page_reader::tests::excerpts_go_under_their_finding_in_quick_result_format ... ok
+test memory::tests::list_honors_project_and_session_scopes ... ok
+test memory::tests::forget_by_a_unique_key_works ... ok
+test page_reader::tests::only_public_web_pages_are_read ... ok
+test path_policy::tests::blocks_dangling_symlink_write_escape_outside_root ... ok
+test path_policy::tests::blocks_parent_traversal_and_outside_absolute_paths ... ok
+test file_batch::tests::missing_source_mid_batch_records_failed_and_copy_undo_verifies_source ... ok
+test path_policy::tests::blocks_secret_files_even_inside_root ... ok
+test path_policy::tests::blocks_unc_and_device_paths ... ok
+test path_policy::tests::blocks_symlink_escape_outside_root ... ok
+test path_policy::tests::resolves_relative_and_nested_write_paths_inside_root ... ok
+test pre_extract::tests::clean_shell_output_strips_ansi_and_collapses_repeats ... ok
+test path_policy::tests::exact_file_grants_allow_read_only_and_block_siblings_writes_and_secrets ... ok
+test pre_extract::tests::compact_ripgrep_groups_by_file_and_caps_noisy_files ... ok
+test memory::tests::memory_actions_validate_scope_and_preserve_crud_contract ... ok
+test pre_extract::tests::extract_file_outline_maps_large_files_only ... ok
+test page_reader::tests::long_pages_keep_the_passages_that_match_the_query ... ok
+test page_reader::tests::fetch_html_rejects_non_public_dns_resolution ... ok
+test memory::tests::memory_mutability_and_schema_fail_closed_by_action ... ok
+test memory::tests::remember_accepts_the_shapes_small_models_send ... ok
+test repair::tests::encoding_mistakes_are_recovered ... ok
+test repair::tests::nested_wrapper_is_unwrapped_unless_it_is_a_real_parameter ... ok
+test repair::tests::unrecoverable_text_is_kept_for_the_tool_to_reject ... ok
+test repair::tests::values_are_coerced_only_when_unambiguous ... ok
+test repair::tests::well_formed_arguments_pass_through_unchanged ... ok
+test memory::tests::update_without_an_id_lists_the_saved_memories ... ok
+test memory::tests::project_scope_uses_default_project_root_unless_explicitly_overridden ... ok
+test schedule::tests::cron_respects_five_fields_and_calendar_restrictions ... ok
+test sandbox::mask_walk_tests::workspace_secret_walk_finds_deep_secrets_and_prunes_noise_dirs ... ok
+test schedule::tests::daily_schedule_uses_and_persists_named_timezone ... ok
+test schedule::tests::cron_skips_spring_gap_and_runs_one_fall_overlap ... ok
+test schedule::tests::daily_written_as_cron_runs_like_cron ... ok
+test schedule::tests::injected_clock_rejects_invalid_interval_and_past_one_shot ... ok
+test schedule::tests::daily_skips_nonexistent_occurrence_like_equivalent_cron ... ok
+test file_batch::tests::crash_after_move_two_with_external_edit_recovers_safely ... ok
+test rag::tests::test_rag_tools_execution ... ok
+test read_result::tests::read_result_fetches_lines_and_queries_by_short_handle ... ok
+test search::tests::test_ripgrep_invalid_regex ... ok
+test file_batch::tests::in_progress_copy_crash_leaves_file_alone_and_repeat_undo_keeps_explanation ... ok
+test search::tests::test_ripgrep_nonexistent_dir ... ok
+test read_result::tests::read_result_blocks_cross_session_and_sibling_branch_access ... ok
+test shell::tests::confined_shell_rejects_outside_cwd_and_respects_sandbox_offline_policy ... ok
+test search::tests::confined_ripgrep_blocks_outside_path_and_skips_secrets ... ok
+test shell::tests::test_shell_exec_blocklist ... ok
+test shell::tests::test_shell_exec_invalid_cwd ... ok
+test skills::tests::discover_skills_skips_dot_directories_and_non_removable_custom_roots ... ok
+test shell::tests::test_shell_exec_echo ... ok
+test skills::tests::existing_file_collision_is_rejected_without_replacing_the_file ... ok
+test read_result::tests::read_result_rejects_ambiguous_or_short_prefixes_and_missing_scope ... ok
+test skills::tests::find_stored_skill_rejects_blank_and_ranks_deterministically ... ok
+test skills::tests::install_skill_accepts_repo_alias_and_detects_local_capability ... ok
+test skills::tests::install_skill_schema_allows_either_repo_or_url_or_source ... ok
+test skills::tests::malformed_frontmatter_preserves_the_previous_install_and_cleans_staging ... ok
+test skills::tests::read_skills_blocks_arbitrary_and_secret_paths ... ok
+test search::tests::test_ripgrep_search_finds_match ... ok
+test recall_history::tests::recall_history_enforces_branch_scope_and_emits_provenance ... ok
+test file_batch::tests::crash_inside_step_after_fs_before_commit_recovers_safely ... ok
+test skills::tests::single_file_with_missing_local_resource_is_not_reported_installed ... ok
+test skills::tests::test_skill_finder_local_without_network ... ok
+test skills::tests::test_skill_storage_refreshes_metadata_without_body ... ok
+test schedule::tests::reminder_without_payload_uses_its_description ... ok
+test skills::tests::test_skills_reader_fuzzy_language_match ... ok
+test recall_history::tests::recall_history_excludes_current_in_flight_user_question ... ok
+test skills::tests::typed_install_rejects_windows_device_name_variants_before_writing ... ok
+test skills::tests::typed_local_install_uses_display_name_at_the_tool_boundary ... ok
+test schedule::tests::schedule_tool_persists_real_named_timezone_cron_occurrence ... ok
+test schedule::tests::create_scheduled_task_validates_types_policies_and_persists_all_three_kinds ... ok
+test tests::conditional_skill_tools_keep_local_modes_offline ... ok
+test schedule::tests::test_schedule_task_tool_execution ... ok
+test tests::shared_policy_observes_revocation ... ok
+test shell::tests::bounded_pipe_caps_capture_above_two_mib_without_stalling ... ok
+test skills::tests::remote_missing_resource_is_incomplete_and_not_published ... ok
+test skills::tests::remote_nested_package_fetches_declared_resources_through_execute ... ok
+test tests::model_schema_exposes_consolidated_concepts_only ... ok
+test skills::tests::failed_remote_update_preserves_existing_install ... ok
+test web_search::tests::search_parser_keeps_auto_default_and_rejects_invalid_language ... ok
+test web_search::tests::search_parser_preserves_query_and_normalizes_optional_language ... ok
+test skills::tests::oversized_stream_is_rejected_before_install ... ok
+test tests::capability_metadata_distinguishes_network_and_external_tools ... ok
+test skills::tests::remote_resource_traversal_is_rejected_before_fetching_outside_stage ... ok
+test web_search::tests::contextual_search_emits_explicit_preference_from_private_store ... ok
+test tests::public_request_timeout_has_bounded_classification ... ok
+test tests::public_request_errors_keep_sanitized_source_and_bounded_classification ... ok
+test web_search::tests::malformed_http_200_is_reported_as_provider_unavailable ... ok
+test web_search::tests::search_keeps_stronger_later_candidate_for_same_url ... ok
+test web_search::tests::search_filters_entity_collisions_before_result_limit ... ok
+test web_search::tests::searxng_engine_failures_with_findings_keep_evidence_and_mark_partial ... ok
+test web_search::tests::explicit_language_reaches_searx_and_omitted_stays_auto ... ok
+test web_search::tests::test_web_search_schema ... ok
+test web_search::tests::searxng_engine_errors_are_partial_failures_even_with_http_200 ... ok
+test web_search::tests::total_provider_outage_is_not_reported_as_no_matches ... ok
+test web_search::tests::valid_empty_provider_results_are_not_reported_as_outage ... ok
+test web_search::tests::uncitable_urls_never_enter_durable_source_evidence ... ok
+test web_search::tests::searxng_accepts_citable_title_when_snippet_is_empty ... ok
+test web_search::tests::structured_results_rank_before_cap_and_preserve_source_provenance ... ok
+test tests::public_response_body_stops_after_revocation ... ok
+
+test result: ok. 116 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s
+
+   Doc-tests pivon_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests pivon_tools
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

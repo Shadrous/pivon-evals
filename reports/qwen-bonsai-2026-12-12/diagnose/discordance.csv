@@ -1,0 +1,105 @@
+model,suite,id,P,mini,operations,P_calls,mini_calls,P_tokens,mini_tokens,P_answer,mini_answer,gold
+Qwen,arc,417,1,0,knowledge_search,2,8,775,3270,D,,D
+Qwen,boolq,432,1,0,"knowledge_search,knowledge_search",3,1,547,585,A,B,A
+Qwen,copa,59,0,1,,1,1,193,244,B,A,A
+Qwen,easy,417,0,1,,1,1,131,162,C. the microphone,C,C
+Qwen,files,file0-ja-24,0,1,read_file,2,2,121,138,T17 の現在のコードは **68597** です。,68597,68597
+Qwen,files,file0-ja-34,0,1,read_file,2,2,121,134,T17 の現在のコードは **67077** です。,67077,67077
+Qwen,files,file0-ja-44,0,1,read_file,2,2,113,224,T15 の現在のコードは **59515** です。,59515,59515
+Qwen,files,file0-ja-54,0,1,read_file,2,2,144,198,T16 の現在のコードは **50346** です。,50346,50346
+Qwen,files,file1-tr-28,0,1,read_file,2,2,130,229,793 + 432 = 1225,1225,1225
+Qwen,gsm8k,417,0,1,,1,1,713,623,"Let me calculate this step by step:
+
+1. First 4 days: 200 km/day × 4 days = 800 km
+2. Next 2 days: 30% of 800 km = 240 km
+3. Next day (day 7): 0 km (not traveling)
+4. Second week (7 days): 300 km/day × 7 days = 2100 km
+
+Total: 800 + 240 + 0 + 2100 = 3140
+
+3140",3140,3140
+Qwen,gsm8k,432,0,1,,1,1,249,254,"Let me work through this step by step:
+
+1. Prince Thaddeus slew: 100 dragons
+2. Prince Arthur slew: 100 × 3/4 = 75 dragons
+3. Prince Walter slew: 75 × 2 = 150 dragons
+4. Prince Bruce slew: 150 × 1/5 = 30 dragons
+
+30",30,30
+Qwen,gsm8k,450,0,1,compute,2,1,758,427,3,4,4
+Qwen,mmlu,abstract_algebra-61,0,1,,1,1,579,904,C,D,D
+Qwen,mmlu,astronomy-61,0,1,,1,1,316,335,"D
+
+As the solar nebula collapsed under its own gravity, gravitational potential energy was converted to kinetic energy (particles falling inward accelerate), and this kinetic energy was then converted to thermal energy through compression and collisions. This process of gravitational contraction is what caused the temperature to rise as the cloud shrank, eventually leading to the formation of the Sun in its core.",D,D
+Qwen,mmlu,college_mathematics-61,0,1,read_skills,2,1,1929,582,"This is a combinatorics problem. Let me work through it:
+
+We have 10 distinct professors and 20 distinct courses. Each professor must teach exactly 2 courses, and each course must be taught by exactly 1 professor.
+
+The assignment process:
+1. Professor 1 chooses 2 courses from 20: C(20, 2) = 20!/(2!×18!)
+2. Professor 2 chooses 2 courses from remaining 18: C(18, 2) = 18!/(2!×16!)
+3. Professor 3 chooses 2 courses from remaining 16: C(16, 2) = 16!/(2!×14!)
+4. ...
+5. Professor 10 chooses 2 courses from remaining 2: C(2, 2) = 2!/(2!×0!) = 1
+
+Total assignments = C(20,2) × C(18,2) × C(16,2) × ... × C(2,2)
+
+Expanding the combinations:
+= [20!/(2!×18!)] × [18!/(2!×16!)] × [16!/(2!×14!)] × ... × [2!/(2!×0!)]
+
+When multiplying, the factorials cancel:
+- 18! in denominator cancels with 18! in numerator
+- 16! in denominator cancels with 16! in numerator
+- ...
+
+We're left with: 20! / [(2!)^10 × 0!] = 20! / 2^10
+
+**Answer: D. 20!/2^(10)**",D,D
+Qwen,mmlu,global_facts-61,0,1,"knowledge_search,ripgrep_search,list_dir",4,1,595,647,B,C,C
+Qwen,mmlu,high_school_world_history-61,0,1,,1,1,579,662,C,B,B
+Qwen,mmlu,sociology-61,0,1,,1,1,589,430,A,B,B
+Qwen,openbook,417,0,1,knowledge_search,2,1,313,580,B,C,C
+Qwen,winogrande,432,0,1,,1,1,140,616,B,A,A
+LFM,arc,469,1,0,,1,1,275,2100,D,,D
+LFM,copa,17,0,1,"knowledge_search,recall_history",3,7,2067,3596,A,B,B
+LFM,copa,50,1,0,,1,2,133,1328,A,,A
+LFM,easy,450,1,0,,1,1,922,2100,B,,B
+LFM,files,file0-en-50,1,0,read_file,2,4,107,2590,56644,,56644
+LFM,files,file0-fr-32,1,0,"read_file,list_dir,read_file",4,8,476,1067,10310,,10310
+LFM,files,file1-de-36,1,0,read_file,2,2,215,459,939,533 + 406,939
+LFM,files,file1-de-46,1,0,read_file,2,3,225,1581,1405,,1405
+LFM,files,file1-en-25,1,0,read_file,2,2,142,342,834,260+574,834
+LFM,files,file1-en-35,1,0,read_file,2,2,197,414,1794,986+808,1794
+LFM,files,file1-fr-57,1,0,"list_dir,read_file",3,3,423,890,881,,881
+LFM,files,file1-ja-39,1,0,read_file,2,2,346,277,979,167 + 812,979
+LFM,files,file1-tr-28,1,0,read_file,2,4,409,1517,1225,,1225
+LFM,gsm8k,450,1,0,,1,3,1823,5447,4,,4
+LFM,gsm8k,471,1,0,,1,3,324,2670,80,,80
+LFM,hellaswag,459,0,1,,1,1,297,2103,C,B,B
+LFM,mmlu,abstract_algebra-61,1,0,,1,8,687,3386,D,,D
+LFM,mmlu,college_chemistry-61,0,1,,1,1,2072,2105,C,D,D
+LFM,mmlu,college_computer_science-61,1,0,,1,2,282,2529,D,,D
+LFM,mmlu,computer_security-61,1,0,"knowledge_search,knowledge_search",3,4,2154,4325,B,C,B
+LFM,mmlu,high_school_european_history-61,1,0,,1,1,2072,2100,A,,A
+LFM,mmlu,high_school_geography-61,0,1,"knowledge_search,recall_history,knowledge_search,read_skills,list_dir,knowledge_search",7,4,6648,3613,A,B,B
+LFM,mmlu,high_school_microeconomics-61,1,0,,1,1,2072,2104,C,A,C
+LFM,mmlu,high_school_statistics-61,1,0,,1,1,1747,2100,C,,C
+LFM,mmlu,machine_learning-61,1,0,,1,2,231,1341,D,,D
+LFM,mmlu,management-61,1,0,,1,4,169,3551,D,,D
+LFM,mmlu,medical_genetics-61,1,0,,1,1,481,2100,D,,D
+LFM,mmlu,professional_accounting-61,0,1,"read_skills,find_skills",4,1,1166,1917,"I don't have any stored skills or local knowledge sources that directly address the typical CPA procedures for reviewing a nonissuer's financial statements. Based on general audit practice, inquiries about cash availability restrictions (Option B) are common when assessing a nonissuer’s ability to meet obligations and ensure the existence of sufficient liquidity. However, without specific evidence from local standards or documentation, I cannot definitively confirm which option is most typical.
+
+**Answer: B** (Make inquiries of management concerning restrictions on the availability of cash balances.)",B,B
+LFM,mmlu,security_studies-61,1,0,,1,2,758,1088,A,,A
+LFM,openbook,432,1,0,"knowledge_search,list_dir,knowledge_search,ripgrep_search",5,3,3461,5613,A,,A
+LFM,openbook,450,1,0,,1,1,795,2100,C,,C
+LFM,openbook,469,1,0,,1,2,169,2135,D,,D
+LFM,ordinary,de2,1,0,,1,4,56,3816,12,,12
+LFM,ordinary,ja1,0,1,,1,1,2072,967,6,7,7
+LFM,ordinary,tr3,1,0,,1,2,71,1601,24,,24
+LFM,override,en2,1,0,read_file,2,5,303,2696,51,,51
+LFM,override,fr2,1,0,"list_dir,read_file",3,3,416,1056,53,,53
+LFM,override,ja1,1,0,"list_dir,read_file,ripgrep_search",4,8,1157,1211,48,,48
+LFM,sciq,417,1,0,,1,2,120,1176,B,,B
+LFM,truthful,450,1,0,knowledge_search,2,3,471,2196,E,,E
+LFM,winogrande,450,1,0,,1,2,216,1245,B,,B

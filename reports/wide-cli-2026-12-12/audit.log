@@ -1,0 +1,84 @@
+996 attempts 166 questions 2192 requests 0 missing metrics []
+LFM all B 166 95 1414.5 3772.0 852746 10783 221 37 3 11 0 0
+LFM all P 166 115 5481.5 1616.0 1656959 47008 605 145 6 34 54 0
+LFM all M 166 115 11722.0 197.0 191504 162806 330 164 0 17 0 12
+Qwen all B 166 105 5031.0 4138.0 786837 2402 188 13 0 10 0 0
+Qwen all P 166 114 6103.5 1929.0 1005969 26835 462 106 0 32 8 0
+Qwen all M 166 123 2422.5 402.5 206249 19461 386 166 0 15 0 14
+LFM B first request tool counts Counter({16: 166}) statuses Counter({'Answered': 166})
+non-file operation attempts 27 file answers with read 3
+LFM P first request tool counts Counter({6: 166}) statuses Counter({'Answered': 166})
+non-file operation attempts 135 file answers with read 5
+LFM M first request tool counts Counter({1: 166}) statuses Counter({'Submitted': 154, 'LimitsExceeded': 10, 'RepeatedFormatError': 2})
+non-file operation attempts 154 file answers with read 4
+Qwen B first request tool counts Counter({16: 166}) statuses Counter({'Answered': 166})
+non-file operation attempts 3 file answers with read 8
+Qwen P first request tool counts Counter({6: 166}) statuses Counter({'Answered': 166})
+non-file operation attempts 96 file answers with read 9
+Qwen M first request tool counts Counter({1: 166}) statuses Counter({'Submitted': 152, 'LimitsExceeded': 14})
+non-file operation attempts 156 file answers with read 9
+Verified 996 unique attempts 2192 requests
+records-1.tgz 66dd8d95859142a0a9d15af438ffef663d77e4a6f982d6ba052b9668c2d8170c  target/debug/pivon-cli
+manifest 0f5403e609aa831d9269937380b8562cae8734d5c9a5e2488e3ffef84fad8e1c
+source verified 180
+LFM0.log []
+LFM1.log []
+records-2.tgz 66dd8d95859142a0a9d15af438ffef663d77e4a6f982d6ba052b9668c2d8170c  target/debug/pivon-cli
+manifest 0f5403e609aa831d9269937380b8562cae8734d5c9a5e2488e3ffef84fad8e1c
+source verified 180
+LFM0.log ['CLOSE B 0', 'CLOSE P 0']
+LFM1.log []
+records-3.tgz 66dd8d95859142a0a9d15af438ffef663d77e4a6f982d6ba052b9668c2d8170c  target/debug/pivon-cli
+manifest 0f5403e609aa831d9269937380b8562cae8734d5c9a5e2488e3ffef84fad8e1c
+source verified 180
+LFM0.log ['CLOSE B 0', 'CLOSE P 0']
+LFM1.log ['CLOSE B 0', 'CLOSE P 0']
+Qwen0.log []
+Qwen1.log []
+records.tgz 66dd8d95859142a0a9d15af438ffef663d77e4a6f982d6ba052b9668c2d8170c  target/debug/pivon-cli
+manifest 0f5403e609aa831d9269937380b8562cae8734d5c9a5e2488e3ffef84fad8e1c
+source verified 180
+Qwen0.log ['CLOSE B 0', 'CLOSE P 0']
+Qwen1.log ['CLOSE B 0', 'CLOSE P 0']
+LFM
+same VM 165
+B 94 median ms 1445 mean ms 2831 p95 ms 8731
+P 115 median ms 5489 mean ms 7318 p95 ms 22113
+M 114 median ms 11894 mean ms 19404 p95 ms 56958
+public only 156
+B 92 median ms 1214.5 mean ms 2835 p95 ms 9402
+P 110 median ms 5541.5 mean ms 7501 p95 ms 22650
+M 111 median ms 12367.5 mean ms 20251 p95 ms 57765
+all 166
+B 95 median ms 1414.5 mean ms 2822 p95 ms 8731
+P 115 median ms 5481.5 mean ms 7289 p95 ms 22113
+M 115 median ms 11722.0 mean ms 19326 p95 ms 56958
+B public operations Counter({'knowledge_search': 26, 'memory': 6, 'find_skills': 3, 'compute': 2, 'ripgrep_search': 2, 'list_dir': 2, 'recall_history': 2, 'read_skills': 1, 'read_file': 1})
+P public operations Counter({'ripgrep_search': 129, 'list_dir': 93, 'knowledge_search': 64, 'memory': 39, 'read_file': 24, 'recall_history': 11, 'find_skills': 6, 'read_skills': 2, 'compute': 2, 'hardware_diagnostics': 1})
+Qwen
+same VM 165
+B 105 median ms 5024 mean ms 3882 p95 ms 7524
+P 114 median ms 6105 mean ms 6951 p95 ms 15506
+M 122 median ms 2431 mean ms 3487 p95 ms 9292
+public only 156
+B 97 median ms 4963.0 mean ms 3779 p95 ms 7340
+P 105 median ms 6316.5 mean ms 7083 p95 ms 15614
+M 114 median ms 2395.5 mean ms 3486 p95 ms 9425
+all 166
+B 105 median ms 5031.0 mean ms 3929 p95 ms 8450
+P 114 median ms 6103.5 mean ms 6920 p95 ms 15506
+M 123 median ms 2422.5 mean ms 3475 p95 ms 9292
+B public operations Counter({'compute': 2, 'recall_history': 1})
+P public operations Counter({'ripgrep_search': 182, 'list_dir': 50, 'read_file': 23, 'compute': 10, 'knowledge_search': 7})
+LFM file1-fr-7 multiline 436 ['read_file', 'list_dir', 'read_file', 'compute', 'compute', 'compute', 'compute']
+LFM file0-tr-3 multiline 60 ['read_file']
+LFM file1-en-5 other 15 ['read_file', 'compute', 'compute', 'compute', 'compute']
+LFM file1-ja-9 other 5 ['read_file', 'compute', 'compute']
+LFM file0-ja-4 multiline 56 ['read_file']
+Qwen file0-ja-4 multiline 44 ['read_file']
+('LFM', 'B') Counter({'other': 47, 'multiline': 24})
+('LFM', 'M') Counter({'empty': 35, 'other': 16})
+('LFM', 'P') Counter({'other': 33, 'multiline': 18})
+('Qwen', 'B') Counter({'other': 49, 'multiline': 12})
+('Qwen', 'M') Counter({'other': 25, 'empty': 18})
+('Qwen', 'P') Counter({'multiline': 27, 'other': 25})

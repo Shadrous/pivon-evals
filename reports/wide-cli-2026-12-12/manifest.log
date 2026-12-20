@@ -1,0 +1,15 @@
+Counter({'boolq': 12, 'arc': 12, 'copa': 12, 'easy': 12, 'commonsense': 12, 'truthful': 12, 'mmlu': 12, 'gsm8k': 12, 'rte': 12, 'winogrande': 12, 'hellaswag': 12, 'sciq': 12, 'openbook': 12, 'files': 10})
+[('world_religions', 'mmlu'), ('high_school_geography', 'mmlu'), ('formal_logic', 'mmlu'), ('moral_disputes', 'mmlu'), ('high_school_psychology', 'mmlu'), ('computer_security', 'mmlu'), ('machine_learning', 'mmlu'), ('professional_accounting', 'mmlu'), ('abstract_algebra', 'mmlu'), ('college_biology', 'mmlu'), ('conceptual_physics', 'mmlu'), ('international_law', 'mmlu')]
+arc.data ['allenai/ai2_arc', 'ARC-Challenge', 'test'] 210d026faf9955653af8916fad021475a3f00453 ce7a231321a7a8b15b5946d9c8b522940c52ce2ddcb9c98e0add576bc276559c
+boolq.data ['google/boolq', 'default', 'validation'] 35b264d03638db9f4ce671b711558bf7ff0f80d5 a5eb0f2af390fa3ee176c37fb0ef333370e4827241f190e01fd38930e6ed730d
+commonsense.data ['tau/commonsense_qa', 'default', 'validation'] 94630fe30dad47192a8546eb75f094926d47e155 a4888e3325d257042ac8ace81feaab2de94dadc5c224738c9cdc7f1d722467bf
+copa.data ['aps/super_glue', 'copa', 'validation'] 3de24cf8022e94f4ee4b9d55a6f539891524d646 9d2395bf1618f57815ec843148a8f104480469bc7af9e23faee64a28fbb89c45
+easy.data ['allenai/ai2_arc', 'ARC-Easy', 'test'] 210d026faf9955653af8916fad021475a3f00453 a20e48c4c7a361861376ff51e8a4b89849ed610854435164107863e9faab3dfd
+gsm8k.data ['openai/gsm8k', 'main', 'test'] 740312add88f781978c0658806c59bc2815b9866 65632abe42db8fc30021bcc974950b1e9eed7f5c45c4a2f80851fceb5e45d3a4
+hellaswag.data ['Rowan/hellaswag', 'default', 'validation'] 218ec52e09a7e7462a5400043bb9a69a41d06b76 52e23a85754a03a1319d0c689d56aa83dd92735756d43e73915d6c3332c2f6eb
+mmlu.data ['cais/mmlu', 'all', 'test'] c30699e8356da336a370243923dbaf21066bb9fe ea76f90e36020b024aa8b745210059234e4981d01133fe61f3c8ec95b0a026af
+openbook.data ['allenai/openbookqa', 'main', 'test'] 388097ea7776314e93a529163e0fea805b8a6454 fc9920be27da3d441507d014db8513aa96c4600c6d5ac37d84847721510ded64
+rte.data ['nyu-mll/glue', 'rte', 'validation'] bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c d1ce75efd13d977424b7eb87f6e0a09df3051ec0023a4eb5c0653f8c8ad32b28
+sciq.data ['allenai/sciq', 'default', 'test'] 2c94ad3e1aafab77146f384e23536f97a4849815 9382dbaf6d9b2875bafc00b691629e0cbe3802f9f35c92a74f91d8e097be3f11
+truthful.data ['truthfulqa/truthful_qa', 'multiple_choice', 'validation'] 741b8276f2d1982aa3d5b832d3ee81ed3b896490 e1ec6fc96153381cccecef3370edb7e37b71cb755ea553753aca81e76c09ab12
+winogrande.data ['allenai/winogrande', 'winogrande_xl', 'validation'] 01e74176c63542e6b0bcb004dcdea22d94fb67b5 b61c15b8e95ae6f68b00110bdbcf186dbbaa1f1548ac8b2c6f463bec138c96eb

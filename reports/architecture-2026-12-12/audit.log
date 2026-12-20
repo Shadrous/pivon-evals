@@ -1,0 +1,77 @@
+2137 attempts 5125 requests 0 incomplete metrics []
+confirmL 180 IDs JK 360 balanced True placeholder 0
+confirmQ 180 IDs EK 360 balanced True placeholder 0
+devL 18 IDs ABEJKL 108 balanced True placeholder 8
+devLastL 36 IDs JKOPR 180 balanced True placeholder 0
+devLastQ 36 IDs EKOPR 180 balanced True placeholder 0
+devQ 18 IDs ABEKL 90 balanced True placeholder 0
+devSpeedL 36 IDs JKOP 144 balanced True placeholder 0
+devSpeedQ 36 IDs EKOP 144 balanced True placeholder 0
+iterL2 12 IDs ABEFGHJ 84 balanced True placeholder 6
+iterQ 6 IDs EFGHJ 43 balanced False placeholder 0
+iterQ2 12 IDs ABEFGHJ 84 balanced True placeholder 0
+lpilot 6 IDs ABCDE 90 balanced True placeholder 10
+lthink 6 IDs ABCDE 90 balanced True placeholder 9
+pilot 6 IDs ABCDE 90 balanced True placeholder 0
+qthink 6 IDs ABCDE 90 balanced True placeholder 0
+confirmQ E status Counter({'Submitted': 174, 'LimitsExceeded': 6}) files read on correct files 56
+file groups [('file0', 28), ('file1', 28)]
+confirmQ K status Counter({'Answered': 174, 'No valid action submitted': 6}) files read on correct files 53
+file groups [('file0', 24), ('file1', 29)]
+confirmL J status Counter({'Submitted': 141, 'LimitsExceeded': 37, 'RepeatedFormatError': 2}) files read on correct files 30
+file groups [('file0', 19), ('file1', 11)]
+confirmL K status Counter({'Answered': 152, 'No valid action submitted': 28}) files read on correct files 57
+file groups [('file0', 30), ('file1', 27)]
+confirmL all 54 22 exact paired two-sided p 0.000312979
+confirmL files 28 1 exact paired two-sided p 1.11759e-07
+confirmL gsm8k 22 0 exact paired two-sided p 4.76837e-07
+confirmL mmlu 4 21 exact paired two-sided p 0.000910521
+confirmQ all 23 15 exact paired two-sided p 0.255875
+confirmQ files 4 7 exact paired two-sided p 0.548828
+confirmQ gsm8k 10 4 exact paired two-sided p 0.179565
+confirmQ mmlu 9 4 exact paired two-sided p 0.266846
+All held-out and follow-up checks passed
+Same 180 held-out IDs on both models with matched workers
+LFM second 49 correct ms decoded [38, 3117, 8390] [27, 8187, 23628]
+LFM same_runtime 179 correct ms decoded [135, 3176, 55858] [103, 8123, 141846]
+LFM third 109 correct ms decoded [82, 3683, 34201] [66, 8625, 106487]
+LFM split 1 correct ms decoded [0, 12338, 1010] [0, 7139, 598]
+LFM fourth 21 correct ms decoded [15, 1607, 13267] [10, 3406, 11731]
+confirmQ K mmlu correct/total (52, 60) any operation (13, 17) read_file (0, 0) knowledge_search (12, 16) no operation (39, 43) invalid 0
+confirmL K mmlu correct/total (23, 60) any operation (7, 39) read_file (5, 34) knowledge_search (7, 39) no operation (16, 21) invalid 28
+devSpeedL K mmlu correct/total (6, 12) any operation (3, 9) read_file (2, 7) knowledge_search (3, 9) no operation (3, 3) invalid 5
+devSpeedL O mmlu correct/total (5, 12) any operation (5, 12) read_file (5, 12) knowledge_search (5, 12) no operation (0, 0) invalid 6
+devSpeedL P mmlu correct/total (5, 12) any operation (2, 9) read_file (2, 8) knowledge_search (2, 9) no operation (3, 3) invalid 7
+devSpeedQ K mmlu correct/total (12, 12) any operation (3, 3) read_file (0, 0) knowledge_search (3, 3) no operation (9, 9) invalid 0
+devSpeedQ O mmlu correct/total (12, 12) any operation (6, 6) read_file (0, 0) knowledge_search (6, 6) no operation (6, 6) invalid 0
+devSpeedQ P mmlu correct/total (11, 12) any operation (0, 0) read_file (0, 0) knowledge_search (0, 0) no operation (11, 12) invalid 0
+devLastL K mmlu correct/total (2, 12) any operation (2, 10) read_file (1, 8) knowledge_search (2, 10) no operation (0, 2) invalid 7
+devLastL O mmlu correct/total (1, 12) any operation (1, 12) read_file (1, 10) knowledge_search (1, 11) no operation (0, 0) invalid 9
+devLastL P mmlu correct/total (2, 12) any operation (2, 12) read_file (1, 10) knowledge_search (2, 12) no operation (0, 0) invalid 10
+devLastL R mmlu correct/total (7, 12) any operation (3, 7) read_file (2, 6) knowledge_search (3, 7) no operation (4, 5) invalid 3
+devLastQ K mmlu correct/total (10, 12) any operation (3, 4) read_file (0, 0) knowledge_search (3, 4) no operation (7, 8) invalid 0
+devLastQ O mmlu correct/total (9, 12) any operation (5, 7) read_file (0, 0) knowledge_search (5, 7) no operation (4, 5) invalid 1
+devLastQ P mmlu correct/total (8, 12) any operation (0, 0) read_file (0, 0) knowledge_search (0, 0) no operation (8, 12) invalid 0
+devLastQ R mmlu correct/total (8, 12) any operation (1, 1) read_file (0, 0) knowledge_search (1, 1) no operation (7, 11) invalid 0
+confirmL J all 180 376.0 2793 53032 15840.2 432 115 0 272139 39
+confirmL K all 180 108.5 1050 22945 6914.3 264 102 23 429255 28
+confirmQ E all 180 86.0 387 14986 5137.6 156 102 0 44958 6
+confirmQ K all 180 97.0 302 17138 7876.0 144 93 0 259533 6
+devLastL J all 36 488.0 3204 77275 19978.8 86 22 0 55692 8
+devLastL K all 36 159.5 1754 21118 7693.1 57 23 7 84354 7
+devLastL O all 36 159.5 3298 39914 10423.7 86 26 8 83952 10
+devLastL P all 36 178.0 987 25108 8999.2 91 28 8 90297 11
+devLastL R all 36 116.5 1422 39235 6850.3 55 22 2 97443 4
+devLastQ E all 36 96.5 1054 44083 7006.3 23 20 0 8079 0
+devLastQ K all 36 93.0 418 22603 7429.9 26 19 0 40448 0
+devLastQ O all 36 97.0 1567 56224 9857.7 30 19 1 26008 1
+devLastQ P all 36 55.5 295 14877 4958.3 18 14 0 25689 0
+devLastQ R all 36 57.0 175 12017 5060.8 36 20 0 36127 1
+devSpeedL J all 36 363.0 2706 62289 15259.4 92 24 0 56953 10
+devSpeedL K all 36 124.5 674 20283 6004.4 64 21 5 110620 6
+devSpeedL O all 36 140.5 1735 37063 8258.9 79 24 5 75046 7
+devSpeedL P all 36 131.0 1053 30764 7762.9 81 29 5 85011 8
+devSpeedQ E all 36 111.0 408 13519 6579.5 41 23 0 8975 1
+devSpeedQ K all 36 92.5 239 13984 6648.7 31 17 0 66484 0
+devSpeedQ O all 36 96.0 327 18410 7234.7 33 18 0 26379 1
+devSpeedQ P all 36 56.5 260 16235 5486.8 18 12 0 22394 0

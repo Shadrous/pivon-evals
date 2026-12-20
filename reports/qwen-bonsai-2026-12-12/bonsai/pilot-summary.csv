@@ -1,0 +1,13 @@
+model,suite,arm,n,passed,ms,first,input,decoded,requests,ops,denied,read,expanded,failures
+Ternary,all,I,8,7,3289.0,4168.0,46603,1495,11,3,0,3,0,0
+Ternary,all,N,8,8,5324.0,419.0,8580,3409,14,8,0,3,0,0
+Ternary,files,I,2,1,3024.0,4152.0,17196,200,4,2,0,2,0,0
+Ternary,files,N,2,2,4393.0,403.0,2192,463,4,2,0,2,0,0
+Ternary,gsm8k,I,2,2,6481.0,4230.0,8460,661,2,0,0,0,0,0
+Ternary,gsm8k,N,2,2,13931.0,481.0,4194,1622,5,2,0,0,0,0
+Ternary,mmlu,I,2,2,4801.5,4191.5,8383,454,2,0,0,0,0,0
+Ternary,mmlu,N,2,2,9529.0,442.5,885,1121,2,2,0,0,0,0
+Ternary,ordinary,I,1,1,1921,4146,4146,71,1,0,0,0,0,0
+Ternary,ordinary,N,1,1,1899,397,397,77,1,1,0,0,0,0
+Ternary,override,I,1,1,3176,4155,8418,109,2,1,0,1,0,0
+Ternary,override,N,1,1,2879,406,912,126,2,1,0,1,0,0

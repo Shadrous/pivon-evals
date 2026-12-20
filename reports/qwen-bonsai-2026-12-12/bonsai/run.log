@@ -1,0 +1,7 @@
+manifest.log: OK
+/content/ms/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+  CUDA0: NVIDIA A100-SXM4-40GB (40441 MiB, 40013 MiB free)
+Ternary pilot IN Sat Dec 12 08:49:56 PM UTC 2026
+Ternary pilot done
+done

@@ -1,0 +1,1 @@
+Eight-case compatibility check only. Same prior product I and adapted N settings, stock b12387, catalog Q2_0. Two smallest prompt hashes per group for MMLU, GSM8K, files, plus first English ordinary/override pair. No tuning. Compare strict, format and failures. Record small-sample timing as diagnostic only. Do not extrapolate to official benchmarks.

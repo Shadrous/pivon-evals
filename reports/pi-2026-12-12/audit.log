@@ -1,0 +1,26 @@
+180 attempts 473 requests 0 incomplete metrics []
+devPi 36 IDs AKTUV 180 balanced True placeholder 0
+A MMLU Counter({(0, 0, 'Answered', 1): 13, (0, 0, 'Answered', 0): 9, (1, 1, 'Answered', 0): 2}) knowledge 14 read 2 no ops 10
+K MMLU Counter({(0, 0, 'Answered', 1): 16, (1, 1, 'No valid action submitted', 0): 4, (0, 0, 'Answered', 0): 4}) knowledge 13 read 8 no ops 10
+T MMLU Counter({(0, 0, 'Answered', 1): 17, (1, 1, 'Answered', 0): 6, (0, 0, 'Answered', 0): 1}) knowledge 16 read 7 no ops 7
+U MMLU Counter({(0, 0, 'Answered', 1): 22, (1, 0, 'Answered', 0): 1, (0, 0, 'Answered', 0): 1}) knowledge 0 read 3 no ops 5
+V MMLU Counter({(0, 0, 'Answered', 0): 15, (0, 0, 'Answered', 1): 7, (1, 0, 'Answered', 1): 1, (1, 0, 'Answered', 0): 1}) knowledge 0 read 4 no ops 8
+T K wins/losses 3 2 exact p 1
+U T wins/losses 5 0 exact p 0.0625
+V A wins/losses 2 7 exact p 0.1796875
+U V wins/losses 14 0 exact p 0.0001220703125
+U A wins/losses 9 0 exact p 0.00390625
+confirmL J anatomy 20 10 3 0
+confirmL J astronomy 40 30 1 0
+confirmL K anatomy 20 4 14 10
+confirmL K astronomy 40 19 14 13
+devPi A astronomy 23 12 0 2
+devPi A business_ethics 1 1 0 0
+devPi K astronomy 23 15 4 4
+devPi K business_ethics 1 1 0 0
+devPi T astronomy 23 16 0 6
+devPi T business_ethics 1 1 0 0
+devPi U astronomy 23 21 0 0
+devPi U business_ethics 1 1 0 0
+devPi V astronomy 23 8 0 0
+devPi V business_ethics 1 0 0 0

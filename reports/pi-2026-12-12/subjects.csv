@@ -1,0 +1,15 @@
+phase,arm,subject,n,correct,invalid,denied
+confirmL,J,anatomy,20,10,3,0
+confirmL,J,astronomy,40,30,1,0
+confirmL,K,anatomy,20,4,14,10
+confirmL,K,astronomy,40,19,14,13
+devPi,A,astronomy,23,12,0,2
+devPi,A,business_ethics,1,1,0,0
+devPi,K,astronomy,23,15,4,4
+devPi,K,business_ethics,1,1,0,0
+devPi,T,astronomy,23,16,0,6
+devPi,T,business_ethics,1,1,0,0
+devPi,U,astronomy,23,21,0,0
+devPi,U,business_ethics,1,1,0,0
+devPi,V,astronomy,23,8,0,0
+devPi,V,business_ethics,1,0,0,0

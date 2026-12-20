@@ -1,0 +1,13 @@
+model,restart,summaries,minilm,answer_ok,called_recall_history,elapsed_ms,excluded_current_question,expected_source_id,grounding_ok,id,observed_source_ids,retrieval_detail,retrieval_ok,source_id_ok,target_left_live_prompt
+Qwen3.5-4B-UD-Q4_K_XL.gguf,True,3,True,True,True,14764,True,m_corr_main,False,01_corrected_fact_main_branch,"['m_001_facts', 'm_corr_main', 'm_corr_main_ack']","hits=[""m_corr_main"", ""m_001_facts"", ""m_corr_main_ack"", ""m_fill1_u_04"", ""m_fill1_u_01"", ""m_fill2_u_35""]",True,True,False
+Qwen3.5-4B-UD-Q4_K_XL.gguf,True,3,True,True,True,13294,True,m_corr_branch_b,True,02_branch_divergence_branch_b,"['m_001_facts', 'm_corr_branch_b', 'm_corr_branch_b_ack']","hits=[""m_corr_branch_b"", ""m_001_facts"", ""m_corr_branch_b_ack"", ""m_fillb_a_59"", ""m_fillb_a_56"", ""m_fillb_a_60""]",True,True,True
+Qwen3.5-4B-UD-Q4_K_XL.gguf,True,3,True,True,True,8688,True,m_001_facts,False,03_exact_identifier,['m_001_facts'],"hits=[""m_001_facts"", ""m_corr_main""]",True,True,False
+Qwen3.5-4B-UD-Q4_K_XL.gguf,True,3,True,True,True,6092,True,m_003_turkish,False,04_turkish_paraphrase,['m_003_turkish'],"hits=[""m_003_turkish""]",True,True,False
+Qwen3.5-4B-UD-Q4_K_XL.gguf,True,3,True,True,True,8619,True,,True,05_unanswerable_abstention,[],hits_len=0,True,True,True
+Qwen3.5-4B-UD-Q4_K_XL.gguf,True,3,True,True,True,7436,True,,True,06_forget_equals_deletion_post_rebuild,[],before_rebuild=0 after_rebuild=0,True,True,True
+LFM3-1.7B-Q8_0.gguf,True,3,True,True,True,11168,True,m_corr_main,False,01_corrected_fact_main_branch,"['m_001_facts', 'm_corr_main', 'm_corr_main_ack']","hits=[""m_corr_main"", ""m_001_facts"", ""m_corr_main_ack"", ""m_fill1_u_04"", ""m_fill1_u_01"", ""m_fill2_u_35""]",True,True,False
+LFM3-1.7B-Q8_0.gguf,True,3,True,True,True,12352,True,m_corr_branch_b,True,02_branch_divergence_branch_b,"['m_001_facts', 'm_corr_branch_b', 'm_corr_branch_b_ack']","hits=[""m_corr_branch_b"", ""m_001_facts"", ""m_corr_branch_b_ack"", ""m_fillb_a_59"", ""m_fillb_a_56"", ""m_fillb_a_60""]",True,True,True
+LFM3-1.7B-Q8_0.gguf,True,3,True,True,True,4765,True,m_001_facts,False,03_exact_identifier,['m_001_facts'],"hits=[""m_001_facts"", ""m_corr_main""]",True,True,False
+LFM3-1.7B-Q8_0.gguf,True,3,True,True,True,33811,True,m_003_turkish,True,04_turkish_paraphrase,"['m_002_ack', 'm_003_turkish']","hits=[""m_003_turkish""]",True,True,True
+LFM3-1.7B-Q8_0.gguf,True,3,True,True,True,7062,True,,True,05_unanswerable_abstention,[],hits_len=0,True,True,True
+LFM3-1.7B-Q8_0.gguf,True,3,True,True,True,8125,True,,True,06_forget_equals_deletion_post_rebuild,[],before_rebuild=0 after_rebuild=0,True,True,True

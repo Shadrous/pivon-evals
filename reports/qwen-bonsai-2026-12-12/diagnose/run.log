@@ -1,0 +1,7 @@
+manifest.log: OK
+/content/ms/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+  CUDA0: NVIDIA L4 (22563 MiB, 22369 MiB free)
+Qwen replay IJAN Sat Dec 12 09:00:06 PM UTC 2026
+Qwen replay done
+done

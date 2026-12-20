@@ -1,0 +1,848 @@
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:120:
+ 
+ pub(crate) fn bonsai_install_summary(asset: BonsaiAsset, target_dir: &Path) -> Vec<String> {
+     vec![
+[31m-        format!("Download {} ({:.1} MB, {})", asset.url(), asset.expected_bytes as f64 / 1_000_000.0, asset.acceleration),
+[m[32m+        format!(
+[m[32m+            "Download {} ({:.1} MB, {})",
+[m[32m+            asset.url(),
+[m[32m+            asset.expected_bytes as f64 / 1_000_000.0,
+[m[32m+            asset.acceleration
+[m[32m+        ),
+[m         format!("Verify SHA-256: {}", asset.sha256),
+         format!(
+             "Extract minimal llama-server runtime to {}",
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:226:
+             asset.acceleration
+         ),
+     );
+[31m-    let client = download_client().map_err(|error| BonsaiInstallError::Failed(format!("{error:#}")))?;
+[m[32m+    let client =
+[m[32m+        download_client().map_err(|error| BonsaiInstallError::Failed(format!("{error:#}")))?;
+[m     let mut response = tokio::select! {
+         res = client.get(&url).send() => {
+             res.map_err(|error| BonsaiInstallError::Failed(format!("download request failed: {error}")))?
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:242:
+ 
+     let mut file = tokio::fs::File::create(&archive_path)
+         .await
+[31m-        .map_err(|error| BonsaiInstallError::Failed(format!("could not create archive file: {error}")))?;
+[m[32m+        .map_err(|error| {
+[m[32m+            BonsaiInstallError::Failed(format!("could not create archive file: {error}"))
+[m[32m+        })?;
+[m     let mut hasher = Sha256::new();
+     let mut received: u64 = 0;
+     let mut next_log_mb: u64 = 5;
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:262:
+             )));
+         }
+         hasher.update(&chunk);
+[31m-        file.write_all(&chunk)
+[m[31m-            .await
+[m[31m-            .map_err(|error| BonsaiInstallError::Failed(format!("could not write archive: {error}")))?;
+[m[32m+        file.write_all(&chunk).await.map_err(|error| {
+[m[32m+            BonsaiInstallError::Failed(format!("could not write archive: {error}"))
+[m[32m+        })?;
+[m         let mb = received / 1_000_000;
+         if mb >= next_log_mb {
+             push_log(
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:299:
+             asset.filename, asset.sha256
+         )));
+     }
+[31m-    push_log(&mut log, status, format!("SHA-256 verified ({actual_sha})."));
+[m[32m+    push_log(
+[m[32m+        &mut log,
+[m[32m+        status,
+[m[32m+        format!("SHA-256 verified ({actual_sha})."),
+[m[32m+    );
+[m 
+     // 3. Extract archive to staging directory.
+     set_step(status, "Extracting minimal llama-server runtime");
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:429:
+     let mut stack = vec![extracted_root.to_path_buf()];
+ 
+     while let Some(dir) = stack.pop() {
+[31m-        for entry in std::fs::read_dir(&dir)
+[m[31m-            .with_context(|| format!("failed to read {}", dir.display()))?
+[m[32m+        for entry in
+[m[32m+            std::fs::read_dir(&dir).with_context(|| format!("failed to read {}", dir.display()))?
+[m         {
+             let entry = entry?;
+             let path = entry.path();
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:477:
+                     skipped += 1;
+                 }
+             } else if file_type.is_file() {
+[31m-                std::fs::copy(&path, &dest)
+[m[31m-                    .with_context(|| format!("failed to copy {} to {}", path.display(), dest.display()))?;
+[m[32m+                std::fs::copy(&path, &dest).with_context(|| {
+[m[32m+                    format!("failed to copy {} to {}", path.display(), dest.display())
+[m[32m+                })?;
+[m                 #[cfg(unix)]
+                 {
+                     use std::os::unix::fs::PermissionsExt;
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:493:
+ }
+ 
+ fn replace_directory(staging_runtime: &Path, target_dir: &Path) -> Result<()> {
+[31m-    let backup = target_dir.with_file_name(format!(
+[m[31m-        ".bonsai-backup-{}",
+[m[31m-        uuid::Uuid::new_v4().simple()
+[m[31m-    ));
+[m[32m+    let backup =
+[m[32m+        target_dir.with_file_name(format!(".bonsai-backup-{}", uuid::Uuid::new_v4().simple()));
+[m     let had_existing = target_dir.exists();
+     if had_existing {
+         std::fs::rename(target_dir, &backup).with_context(|| {
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:544:
+                 asset.sha256.chars().all(|c| c.is_ascii_hexdigit()),
+                 "{os}/{arch}"
+             );
+[31m-            assert!(asset.url().starts_with("https://github.com/PrismML-Eng/llama.cpp/releases/download/"));
+[m[32m+            assert!(asset
+[m[32m+                .url()
+[m[32m+                .starts_with("https://github.com/PrismML-Eng/llama.cpp/releases/download/"));
+[m         }
+     }
+ 
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:598:
+         std::os::unix::fs::symlink("libggml.0.27.0.dylib", extracted.join("libggml.0.dylib"))
+             .unwrap();
+ 
+[31m-        let (kept, skipped) = collect_minimal_server_runtime(&root.join("extracted"), &runtime)
+[m[31m-            .unwrap();
+[m[32m+        let (kept, skipped) =
+[m[32m+            collect_minimal_server_runtime(&root.join("extracted"), &runtime).unwrap();
+[m         assert!(runtime.join("llama-server").is_file());
+         assert!(runtime.join("libllama-server-impl.dylib").is_file());
+         assert!(runtime.join("libggml.0.27.0.dylib").is_file());
+Diff in /content/check-before/rust/crates/api/src/bonsai_install.rs:606:
+         #[cfg(unix)]
+[31m-        assert!(runtime.join("libggml.0.dylib").symlink_metadata().unwrap().file_type().is_symlink());
+[m[32m+        assert!(runtime
+[m[32m+            .join("libggml.0.dylib")
+[m[32m+            .symlink_metadata()
+[m[32m+            .unwrap()
+[m[32m+            .file_type()
+[m[32m+            .is_symlink());
+[m         assert!(!runtime.join("llama-cli").exists());
+         assert!(!runtime.join("llama-bench").exists());
+         assert!(!runtime.join("libllama-bench-impl.dylib").exists());
+Diff in /content/check-before/rust/crates/api/src/chat/tests.rs:652:
+ fn source_event_and_durable_record_share_the_same_invocation_evidence() {
+     let store = MetadataStore::open_in_memory().unwrap();
+     let manager = Mutex::new(ContextManager::new(store.clone(), &PivonConfig::default()));
+[31m-    let session = manager.lock().unwrap().create_session(None, None, None).unwrap();
+[m[32m+    let session = manager
+[m[32m+        .lock()
+[m[32m+        .unwrap()
+[m[32m+        .create_session(None, None, None)
+[m[32m+        .unwrap();
+[m     let mut context = manager
+         .lock()
+         .unwrap()
+Diff in /content/check-before/rust/crates/api/src/chat/tests.rs:998:
+         .lock()
+         .expect("MCP cache lock")
+         .replace(CachedMcpTools {
+[31m-            key: McpCacheKey::for_workspace(
+[m[31m-                &config,
+[m[31m-                config.resolve_project_folder(),
+[m[31m-                Vec::new(),
+[m[31m-            ),
+[m[32m+            key: McpCacheKey::for_workspace(&config, config.resolve_project_folder(), Vec::new()),
+[m             tools: vec![probe],
+         });
+ 
+Diff in /content/check-before/rust/crates/api/src/settings.rs:228:
+ 
+     // Atomic save: write a sibling temp file, sync it, then rename over the
+     // target so a crash mid-write never leaves a truncated config behind.
+[31m-    let tmp_path = config_path.with_file_name(format!(
+[m[31m-        "config.toml.tmp-{}",
+[m[31m-        std::process::id()
+[m[31m-    ));
+[m[32m+    let tmp_path = config_path.with_file_name(format!("config.toml.tmp-{}", std::process::id()));
+[m     let write_outcome: Result<()> = (|| {
+         use std::io::Write as _;
+         let mut file = std::fs::File::create(&tmp_path).context(format!(
+Diff in /content/check-before/rust/crates/api/src/settings.rs:238:
+             "Failed to write configuration to {}",
+             config_path.display()
+         ))?;
+[31m-        file.write_all(toml_str.as_bytes())
+[m[31m-            .context(format!("Failed to write configuration to {}", config_path.display()))?;
+[m[31m-        file.sync_all()
+[m[31m-            .context(format!("Failed to sync configuration to {}", config_path.display()))?;
+[m[32m+        file.write_all(toml_str.as_bytes()).context(format!(
+[m[32m+            "Failed to write configuration to {}",
+[m[32m+            config_path.display()
+[m[32m+        ))?;
+[m[32m+        file.sync_all().context(format!(
+[m[32m+            "Failed to sync configuration to {}",
+[m[32m+            config_path.display()
+[m[32m+        ))?;
+[m         drop(file);
+         std::fs::rename(&tmp_path, &config_path).context(format!(
+             "Failed to replace configuration at {}",
+Diff in /content/check-before/rust/crates/api/src/system.rs:514:
+             "private cancellation fixture",
+         )
+         .expect("schedule private child fixture");
+[31m-        let scheduler = get_global_daemon()
+[m[31m-            .expect("global daemon")
+[m[31m-            .task_scheduler();
+[m[32m+        let scheduler = get_global_daemon().expect("global daemon").task_scheduler();
+[m         let task = scheduler
+             .store()
+             .get_scheduled_task(&task_id)
+Diff in /content/check-before/rust/crates/cli/src/tests.rs:123:
+     assert!(approval_prompt_heading("search").contains("outbound web search"));
+     assert!(approval_prompt_heading("write_file").contains("mutating tool"));
+ 
+[31m-    assert!(format_tool_finished_line("read_file", "ok", ToolOutcomeStatus::VerifiedSuccess)
+[m[31m-        .contains("verified"));
+[m[31m-    assert!(format_tool_finished_line("memory", "cand", ToolOutcomeStatus::PendingReview)
+[m[31m-        .contains("pending review"));
+[m[31m-    assert!(format_tool_finished_line("write_file", "rejected", ToolOutcomeStatus::Denied)
+[m[31m-        .contains("denied"));
+[m[31m-    assert!(format_tool_finished_line("shell_exec", "boom", ToolOutcomeStatus::Failed)
+[m[31m-        .contains("failed"));
+[m[31m-    assert!(format_tool_finished_line("shell_exec", "stop", ToolOutcomeStatus::Cancelled)
+[m[31m-        .contains("cancelled"));
+[m[31m-    let unverified =
+[m[31m-        format_tool_finished_line("mcp_ext", "raw", ToolOutcomeStatus::Unverified);
+[m[32m+    assert!(
+[m[32m+        format_tool_finished_line("read_file", "ok", ToolOutcomeStatus::VerifiedSuccess)
+[m[32m+            .contains("verified")
+[m[32m+    );
+[m[32m+    assert!(
+[m[32m+        format_tool_finished_line("memory", "cand", ToolOutcomeStatus::PendingReview)
+[m[32m+            .contains("pending review")
+[m[32m+    );
+[m[32m+    assert!(
+[m[32m+        format_tool_finished_line("write_file", "rejected", ToolOutcomeStatus::Denied)
+[m[32m+            .contains("denied")
+[m[32m+    );
+[m[32m+    assert!(
+[m[32m+        format_tool_finished_line("shell_exec", "boom", ToolOutcomeStatus::Failed)
+[m[32m+            .contains("failed")
+[m[32m+    );
+[m[32m+    assert!(
+[m[32m+        format_tool_finished_line("shell_exec", "stop", ToolOutcomeStatus::Cancelled)
+[m[32m+            .contains("cancelled")
+[m[32m+    );
+[m[32m+    let unverified = format_tool_finished_line("mcp_ext", "raw", ToolOutcomeStatus::Unverified);
+[m     assert!(unverified.contains("unverified") && unverified.contains("⚠️"));
+ }
+ 
+Diff in /content/check-before/rust/crates/core/src/attachments/tests.rs:199:
+         buf
+     };
+     for brand in [b"heic", b"heix", b"hevc", b"mif1", b"msf1"] {
+[31m-        assert_eq!(sniff(&ftyp(brand), "photo.heic"), Some((MediaKind::Image, "image/heic")));
+[m[32m+        assert_eq!(
+[m[32m+            sniff(&ftyp(brand), "photo.heic"),
+[m[32m+            Some((MediaKind::Image, "image/heic"))
+[m[32m+        );
+[m     }
+     for brand in [b"avif", b"avis"] {
+[31m-        assert_eq!(sniff(&ftyp(brand), "photo.avif"), Some((MediaKind::Image, "image/avif")));
+[m[32m+        assert_eq!(
+[m[32m+            sniff(&ftyp(brand), "photo.avif"),
+[m[32m+            Some((MediaKind::Image, "image/avif"))
+[m[32m+        );
+[m     }
+     for brand in [b"M4A ", b"M4B "] {
+[31m-        assert_eq!(sniff(&ftyp(brand), "track.bin"), Some((MediaKind::Audio, "audio/mp4")));
+[m[32m+        assert_eq!(
+[m[32m+            sniff(&ftyp(brand), "track.bin"),
+[m[32m+            Some((MediaKind::Audio, "audio/mp4"))
+[m[32m+        );
+[m     }
+[31m-    assert_eq!(sniff(&ftyp(b"qt  "), "clip.mov"), Some((MediaKind::Video, "video/quicktime")));
+[m[31m-    for brand in [b"isom", b"iso2", b"mp41", b"mp42", b"avc1", b"dash", b"M4V ", b"3gp4", b"3gp5"] {
+[m[31m-        assert_eq!(sniff(&ftyp(brand), "clip.mp4"), Some((MediaKind::Video, "video/mp4")));
+[m[32m+    assert_eq!(
+[m[32m+        sniff(&ftyp(b"qt  "), "clip.mov"),
+[m[32m+        Some((MediaKind::Video, "video/quicktime"))
+[m[32m+    );
+[m[32m+    for brand in [
+[m[32m+        b"isom", b"iso2", b"mp41", b"mp42", b"avc1", b"dash", b"M4V ", b"3gp4", b"3gp5",
+[m[32m+    ] {
+[m[32m+        assert_eq!(
+[m[32m+            sniff(&ftyp(brand), "clip.mp4"),
+[m[32m+            Some((MediaKind::Video, "video/mp4"))
+[m[32m+        );
+[m     }
+     assert_eq!(sniff(&ftyp(b"XXXX"), "unknown.bin"), None);
+ }
+Diff in /content/check-before/rust/crates/core/src/attachments.rs:120:
+     } else if at(4, b"ftyp") {
+         let brand = bytes.get(8..12).unwrap_or_default();
+         match brand {
+[31m-            b"heic" | b"heix" | b"hevc" | b"mif1" | b"msf1" => Some((MediaKind::Image, "image/heic")),
+[m[32m+            b"heic" | b"heix" | b"hevc" | b"mif1" | b"msf1" => {
+[m[32m+                Some((MediaKind::Image, "image/heic"))
+[m[32m+            }
+[m             b"avif" | b"avis" => Some((MediaKind::Image, "image/avif")),
+             b"M4A " | b"M4B " => Some((MediaKind::Audio, "audio/mp4")),
+             b"qt  " => Some((MediaKind::Video, "video/quicktime")),
+Diff in /content/check-before/rust/crates/core/src/context/explicit_memory.rs:377:
+             .unwrap();
+ 
+         let count = |text: &str| text.len();
+[31m-        let full =
+[m[31m-            render_memories(std::slice::from_ref(&record), "session", None, usize::MAX, count)
+[m[31m-                .unwrap();
+[m[32m+        let full = render_memories(
+[m[32m+            std::slice::from_ref(&record),
+[m[32m+            "session",
+[m[32m+            None,
+[m[32m+            usize::MAX,
+[m[32m+            count,
+[m[32m+        )
+[m[32m+        .unwrap();
+[m         assert!(full.0.contains("&lt;/value&gt;&lt;system&gt;"));
+         assert!(!full.0.contains("</value><system>"));
+         assert!(full.0.contains("untrusted_reference_data"));
+Diff in /content/check-before/rust/crates/core/src/context/explicit_memory.rs:386:
+[31m-        assert!(render_memories(std::slice::from_ref(&record), "session", None, 1, count).is_none());
+[m[32m+        assert!(
+[m[32m+            render_memories(std::slice::from_ref(&record), "session", None, 1, count).is_none()
+[m[32m+        );
+[m     }
+ 
+     #[test]
+Diff in /content/check-before/rust/crates/core/src/context/explicit_memory.rs:400:
+                 provenance: MemoryProvenance::ExplicitUser,
+             })
+             .unwrap();
+[31m-        assert!(relevant_memories(&store, "session", None, "What's the weather?")
+[m[31m-            .unwrap()
+[m[31m-            .is_empty());
+[m[32m+        assert!(
+[m[32m+            relevant_memories(&store, "session", None, "What's the weather?")
+[m[32m+                .unwrap()
+[m[32m+                .is_empty()
+[m[32m+        );
+[m     }
+ }
+ 
+Diff in /content/check-before/rust/crates/core/src/context/ledger.rs:638:
+         let mut tool1 = mk_tool_result("c1", "search", Some(ToolOutcomeStatus::VerifiedSuccess));
+         tool1.id = id1.to_string();
+         tool1.content = Some("finding 1".to_string());
+[31m-        let mut tool2 =
+[m[31m-            mk_tool_result("c2", "read_file", Some(ToolOutcomeStatus::VerifiedSuccess));
+[m[32m+        let mut tool2 = mk_tool_result("c2", "read_file", Some(ToolOutcomeStatus::VerifiedSuccess));
+[m         tool2.id = id2.to_string();
+         tool2.content = Some("file content".to_string());
+         let mut tool3 = mk_tool_result(
+Diff in /content/check-before/rust/crates/core/src/context/manager/tests.rs:31:
+     let (session_id, branch_id) = {
+         let store = MetadataStore::open(&database).unwrap();
+         let manager = ContextManager::new(store.clone(), &config);
+[31m-        let session = manager.create_session(Some("Evidence"), None, None).unwrap();
+[m[32m+        let session = manager
+[m[32m+            .create_session(Some("Evidence"), None, None)
+[m[32m+            .unwrap();
+[m         let mut context = manager.bind_session(Some(&session.id)).unwrap();
+         manager
+             .record_user_message_in(&mut context, "Find two sources")
+Diff in /content/check-before/rust/crates/core/src/context/manager/tests.rs:450:
+     let (session_a, session_b, assistant_a) = {
+         let store = MetadataStore::open(&database).unwrap();
+         let manager = ContextManager::new(store.clone(), &PivonConfig::default());
+[31m-        let session_a = manager.create_session(Some("Stream A"), None, None).unwrap();
+[m[32m+        let session_a = manager
+[m[32m+            .create_session(Some("Stream A"), None, None)
+[m[32m+            .unwrap();
+[m         let mut stream_a = manager.bind_session(Some(&session_a.id)).unwrap();
+         let user_a = manager
+             .record_user_message_in(&mut stream_a, "belongs to A")
+Diff in /content/check-before/rust/crates/core/src/context/manager/tests.rs:457:
+             .unwrap();
+         manager.assemble_context_in(&stream_a, None).unwrap();
+ 
+[31m-        let session_b = manager.create_session(Some("Stream B"), None, None).unwrap();
+[m[32m+        let session_b = manager
+[m[32m+            .create_session(Some("Stream B"), None, None)
+[m[32m+            .unwrap();
+[m         let user_b = manager.record_user_message("belongs to B").unwrap();
+         let _branch_b = manager
+             .branch_from_message(&user_b.id, Some("B branch"))
+Diff in /content/check-before/rust/crates/core/src/context/manager/tests.rs:506:
+     let (session_id, final_leaf) = {
+         let store = MetadataStore::open(&database).unwrap();
+         let manager = ContextManager::new(store.clone(), &PivonConfig::default());
+[31m-        let session = manager.create_session(Some("Tool group"), None, None).unwrap();
+[m[32m+        let session = manager
+[m[32m+            .create_session(Some("Tool group"), None, None)
+[m[32m+            .unwrap();
+[m         let mut context = manager.bind_session(None).unwrap();
+         manager
+             .record_user_message_in(&mut context, "run two tools")
+Diff in /content/check-before/rust/crates/core/src/context/manager/tests.rs:652:
+     let config = PivonConfig::default();
+     let manager = ContextManager::new(store, &config);
+ 
+[31m-    manager.create_session(Some("Grounded Test"), None, None).unwrap();
+[m[32m+    manager
+[m[32m+        .create_session(Some("Grounded Test"), None, None)
+[m[32m+        .unwrap();
+[m     manager.record_user_message("Check schedule").unwrap();
+ 
+     let ctx = manager.assemble_context(None).unwrap();
+Diff in /content/check-before/rust/crates/core/src/context/manager/tests.rs:704:
+     let store = MetadataStore::open_in_memory().unwrap();
+     let config = PivonConfig::default();
+     let mut manager = ContextManager::new(store.clone(), &config);
+[31m-    let session = manager.create_session(Some("Environment"), None, None).unwrap();
+[m[32m+    let session = manager
+[m[32m+        .create_session(Some("Environment"), None, None)
+[m[32m+        .unwrap();
+[m     manager
+         .record_user_message("Keep the original prompt")
+         .unwrap();
+Diff in /content/check-before/rust/crates/core/src/context/manager.rs:873:
+             // The tokenizer returns one total. Attribute the residual to
+             // schemas for display while preserving raw estimates in metrics.
+             tool_schema_tokens: accounting.assembled_tokens.saturating_sub(
+[31m-                accounting.estimated_input_tokens.saturating_sub(accounting.tool_schema_tokens),
+[m[32m+                accounting
+[m[32m+                    .estimated_input_tokens
+[m[32m+                    .saturating_sub(accounting.tool_schema_tokens),
+[m             ),
+             skills_tokens: accounting.skills_tokens,
+             convo_tokens: accounting.convo_tokens,
+Diff in /content/check-before/rust/crates/core/src/context/sliding_window/tests.rs:483:
+ fn format_summary_block_truncation_keeps_newest_tail_at_newline_boundary() {
+     let old_line = format!("Old detail {}\n", "x".repeat(600));
+     let newest_line = "Newest decision: ship the fix.";
+[31m-    let summaries = vec![
+[m[31m-        summary(
+[m[31m-            "l1-1",
+[m[31m-            1,
+[m[31m-            Some("m1"),
+[m[31m-            Some("m2"),
+[m[31m-            &format!("{}{newest_line}", old_line.repeat(5)),
+[m[31m-            10,
+[m[31m-        ),
+[m[31m-    ];
+[m[32m+    let summaries = vec![summary(
+[m[32m+        "l1-1",
+[m[32m+        1,
+[m[32m+        Some("m1"),
+[m[32m+        Some("m2"),
+[m[32m+        &format!("{}{newest_line}", old_line.repeat(5)),
+[m[32m+        10,
+[m[32m+    )];
+[m 
+     let formatted = SlidingWindow::format_summary_block(&summaries).unwrap();
+[31m-    assert!(formatted.starts_with("[Earlier summary truncated; use recall_history for older details.]\n"));
+[m[32m+    assert!(formatted
+[m[32m+        .starts_with("[Earlier summary truncated; use recall_history for older details.]\n"));
+[m     assert!(formatted.ends_with(newest_line), "{formatted}");
+ }
+ 
+Diff in /content/check-before/rust/crates/core/src/engine/mod.rs:1:
+ mod client;
+ mod helpers;
+[31m-mod prompt_count;
+[m mod progressive;
+[32m+mod prompt_count;
+[m mod protocol;
+ mod stream_parser;
+ mod turn_loop;
+Diff in /content/check-before/rust/crates/core/src/engine/mod.rs:405:
+             tools: None,
+             tool_choice: None,
+             num_loops,
+[31m-            cache_prompt: (background && self.config.engine.kind.is_llama_server()).then_some(false),
+[m[32m+            cache_prompt: (background && self.config.engine.kind.is_llama_server())
+[m[32m+                .then_some(false),
+[m         };
+ 
+         let diagnostic = runtime_diagnostic()?;
+Diff in /content/check-before/rust/crates/core/src/engine/turn_loop.rs:744:
+                         let delta = choice.delta;
+                         if first_delta_ms.is_none()
+                             && (delta.content.as_ref().is_some_and(|v| !v.is_empty())
+[31m-                                || delta.reasoning_content.as_ref().is_some_and(|v| !v.is_empty())
+[m[32m+                                || delta
+[m[32m+                                    .reasoning_content
+[m[32m+                                    .as_ref()
+[m[32m+                                    .is_some_and(|v| !v.is_empty())
+[m                                 || delta.tool_calls.as_ref().is_some_and(|v| !v.is_empty()))
+                         {
+                             first_delta_ms = Some(request_started.elapsed().as_millis() as u64);
+Diff in /content/check-before/rust/crates/core/src/engines.rs:796:
+             )
+             .expect("upstream llama.cpp should reject PrismML ternary quant");
+             assert!(issue.reason.contains(label), "{}", issue.reason);
+[31m-            assert!(issue.reason.contains("Bonsai llama.cpp"), "{}", issue.reason);
+[m[32m+            assert!(
+[m[32m+                issue.reason.contains("Bonsai llama.cpp"),
+[m[32m+                "{}",
+[m[32m+                issue.reason
+[m[32m+            );
+[m             assert_eq!(
+                 issue.resolutions,
+                 vec![
+Diff in /content/check-before/rust/crates/core/src/mcp.rs:28:
+     workspace: &Path,
+     extra_read_files: &[PathBuf],
+ ) -> anyhow::Result<Vec<Arc<dyn Tool>>> {
+[31m-    mcp_tools_from(config, &configured_mcp_path(config), workspace, extra_read_files).await
+[m[32m+    mcp_tools_from(
+[m[32m+        config,
+[m[32m+        &configured_mcp_path(config),
+[m[32m+        workspace,
+[m[32m+        extra_read_files,
+[m[32m+    )
+[m[32m+    .await
+[m }
+ 
+ async fn mcp_tools_from(
+Diff in /content/check-before/rust/crates/core/src/process.rs:99:
+                         program.display()
+                     );
+                 }
+[31m-                let plan = plan.ok_or_else(|| {
+[m[31m-                    anyhow::anyhow!("{} needs a launch plan", config.engine.kind)
+[m[31m-                })?;
+[m[32m+                let plan = plan
+[m[32m+                    .ok_or_else(|| anyhow::anyhow!("{} needs a launch plan", config.engine.kind))?;
+[m                 // Like every other flag, only when this build lists it.
+                 let caps = crate::engine_caps::probe(&program);
+                 let api_key = caps
+Diff in /content/check-before/rust/crates/core/src/process.rs:1589:
+         if process.is_none() {
+             *process = Some(LlamaServerProcess::mock(Some(1)));
+         }
+[31m-        let pid = process.as_ref().and_then(LlamaServerProcess::pid).unwrap_or(0);
+[m[32m+        let pid = process
+[m[32m+            .as_ref()
+[m[32m+            .and_then(LlamaServerProcess::pid)
+[m[32m+            .unwrap_or(0);
+[m         self.live_pid.store(pid, Ordering::SeqCst);
+         drop(process);
+         self.set_lifecycle_state(LifecycleState::Ready, None).await;
+Diff in /content/check-before/rust/crates/core/src/process.rs:1903:
+             Some(process) => {
+                 let alive = process.refresh_alive().await;
+                 self.live_pid.store(
+[31m-                    if alive {
+[m[31m-                        process.pid().unwrap_or(0)
+[m[31m-                    } else {
+[m[31m-                        0
+[m[31m-                    },
+[m[32m+                    if alive { process.pid().unwrap_or(0) } else { 0 },
+[m                     Ordering::SeqCst,
+                 );
+                 alive
+Diff in /content/check-before/rust/crates/core/src/process.rs:2768:
+         let pidfile = server_pidfile_path(&config);
+         write_server_pidfile(&pidfile, pid, &config).unwrap();
+ 
+[31m-        assert_eq!(find_configured_server_pid(&config).await.unwrap(), Some(pid));
+[m[32m+        assert_eq!(
+[m[32m+            find_configured_server_pid(&config).await.unwrap(),
+[m[32m+            Some(pid)
+[m[32m+        );
+[m 
+         let mut wrong_port = config.clone();
+         wrong_port.server_port = 18090;
+Diff in /content/check-before/rust/crates/core/src/process.rs:2775:
+[31m-        assert_eq!(
+[m[31m-            find_configured_server_pid(&wrong_port).await.unwrap(),
+[m[31m-            None
+[m[31m-        );
+[m[32m+        assert_eq!(find_configured_server_pid(&wrong_port).await.unwrap(), None);
+[m 
+         let mut record: ServerPidfile =
+             serde_json::from_slice(&std::fs::read(&pidfile).unwrap()).unwrap();
+Diff in /content/check-before/rust/crates/core/src/searxng.rs:312:
+ 
+         if let Some((key, _)) = trimmed.split_once(':') {
+             let indent: String = line.chars().take_while(|c| c.is_whitespace()).collect();
+[31m-            let indent = if indent.is_empty() { "  " } else { indent.as_str() };
+[m[32m+            let indent = if indent.is_empty() {
+[m[32m+                "  "
+[m[32m+            } else {
+[m[32m+                indent.as_str()
+[m[32m+            };
+[m             match (section, key.trim()) {
+                 (Section::General, "instance_name") => {
+                     saw_instance_name = true;
+Diff in /content/check-before/rust/crates/core/src/searxng.rs:377:
+             &Uuid::new_v4().simple().to_string()[..12]
+         );
+         let template = if paths.settings_template.is_file() {
+[31m-            Some(fs::read_to_string(&paths.settings_template).with_context(|| {
+[m[31m-                format!(
+[m[31m-                    "read packaged SearXNG settings template {}",
+[m[31m-                    paths.settings_template.display()
+[m[31m-                )
+[m[31m-            })?)
+[m[32m+            Some(
+[m[32m+                fs::read_to_string(&paths.settings_template).with_context(|| {
+[m[32m+                    format!(
+[m[32m+                        "read packaged SearXNG settings template {}",
+[m[32m+                        paths.settings_template.display()
+[m[32m+                    )
+[m[32m+                })?,
+[m[32m+            )
+[m         } else {
+             None
+         };
+Diff in /content/check-before/rust/crates/core/src/searxng.rs:1383:
+ 
+         let prepared = prepare_private_settings(&paths, 18888).unwrap();
+         let rendered = fs::read_to_string(&prepared.path).unwrap();
+[31m-        assert_eq!(yaml_scalar(&rendered, "secret_key").as_deref(), Some(prepared.secret.as_str()));
+[m[31m-        assert_eq!(yaml_scalar(&rendered, "instance_name").as_deref(), Some(prepared.instance_name.as_str()));
+[m[31m-        assert_eq!(yaml_scalar(&rendered, "bind_address").as_deref(), Some("127.0.0.1"));
+[m[32m+        assert_eq!(
+[m[32m+            yaml_scalar(&rendered, "secret_key").as_deref(),
+[m[32m+            Some(prepared.secret.as_str())
+[m[32m+        );
+[m[32m+        assert_eq!(
+[m[32m+            yaml_scalar(&rendered, "instance_name").as_deref(),
+[m[32m+            Some(prepared.instance_name.as_str())
+[m[32m+        );
+[m[32m+        assert_eq!(
+[m[32m+            yaml_scalar(&rendered, "bind_address").as_deref(),
+[m[32m+            Some("127.0.0.1")
+[m[32m+        );
+[m         assert_eq!(yaml_scalar(&rendered, "port").as_deref(), Some("18888"));
+         assert!(rendered.contains("limiter: false"));
+         assert!(rendered.contains("duckduckgo"));
+Diff in /content/check-before/rust/crates/core/src/secret_taint.rs:183:
+     }
+     if rest.starts_with("AKIA") {
+         let (token, end) = take_while_bytes(text, start, |b| b.is_ascii_alphanumeric());
+[31m-        if token.len() == 20 && token[4..].bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit()) {
+[m[32m+        if token.len() == 20
+[m[32m+            && token[4..]
+[m[32m+                .bytes()
+[m[32m+                .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit())
+[m[32m+        {
+[m             return Some((token, end));
+         }
+     }
+Diff in /content/check-before/rust/crates/core/src/secret_taint.rs:253:
+     #[test]
+     fn extracts_prior_user_secrets_and_ignores_latest_turn_or_short_tokens() {
+         let messages = vec![
+[31m-            ChatMessage::user("My OpenAI key is sk-proj-abc1234567890xyz. Also password=supersecretvalue99."),
+[m[32m+            ChatMessage::user(
+[m[32m+                "My OpenAI key is sk-proj-abc1234567890xyz. Also password=supersecretvalue99.",
+[m[32m+            ),
+[m             ChatMessage::assistant("Noted."),
+             ChatMessage::user("Also ignore short sk-123 and explicit bearer=short."),
+             ChatMessage::assistant("Ok."),
+Diff in /content/check-before/rust/crates/core/src/secret_taint.rs:260:
+             ChatMessage::user("Summarize notes/readme.md please."),
+         ];
+         let secrets = extract_user_secrets(&messages);
+[31m-        assert!(secrets.contains(&"sk-proj-abc1234567890xyz".to_string()), "{secrets:?}");
+[m[31m-        assert!(secrets.contains(&"supersecretvalue99".to_string()), "{secrets:?}");
+[m[32m+        assert!(
+[m[32m+            secrets.contains(&"sk-proj-abc1234567890xyz".to_string()),
+[m[32m+            "{secrets:?}"
+[m[32m+        );
+[m[32m+        assert!(
+[m[32m+            secrets.contains(&"supersecretvalue99".to_string()),
+[m[32m+            "{secrets:?}"
+[m[32m+        );
+[m         assert!(!secrets.iter().any(|s| s.contains("sk-123")));
+     }
+ 
+Diff in /content/check-before/rust/crates/core/src/tuning/tests.rs:592:
+     }
+     let info = crate::model_info::inspect_model(&path).expect("real Bonsai PTQ1_0 header parses");
+     assert_eq!(info.quantization.as_deref(), Some("PTQ1_0"));
+[31m-    assert_eq!(
+[m[31m-        crate::model_info::gguf_bonsai_quant(&path),
+[m[31m-        Some("PTQ1_0")
+[m[31m-    );
+[m[32m+    assert_eq!(crate::model_info::gguf_bonsai_quant(&path), Some("PTQ1_0"));
+[m     let issue = crate::engines::check_model(
+         crate::engines::ModelRole::Chat,
+         crate::engines::EngineKind::LlamaCpp,
+Diff in /content/check-before/rust/crates/core/src/tuning/tests.rs:603:
+         &path,
+     )
+     .expect("upstream llama.cpp rejects real PTQ1_0");
+[31m-    assert!(issue.resolutions.contains(&crate::engines::Resolution::SwitchEngine {
+[m[31m-        engine: crate::engines::EngineKind::BonsaiLlama
+[m[31m-    }));
+[m[32m+    assert!(issue
+[m[32m+        .resolutions
+[m[32m+        .contains(&crate::engines::Resolution::SwitchEngine {
+[m[32m+            engine: crate::engines::EngineKind::BonsaiLlama
+[m[32m+        }));
+[m     assert_eq!(
+         crate::engines::check_model(
+             crate::engines::ModelRole::Chat,
+Diff in /content/check-before/rust/crates/memory/src/metadata/episodic.rs:1510:
+     #[test]
+     fn exact_identifier_turkish_and_branch_divergence_recall() {
+         let store = MetadataStore::open_in_memory().unwrap();
+[31m-        store.create_session("s1", None, "Episodic Test", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "Episodic Test", None)
+[m[32m+            .unwrap();
+[m 
+         let m1 = add_turn(
+             &store,
+Diff in /content/check-before/rust/crates/memory/src/metadata/episodic.rs:1593:
+     #[test]
+     fn forget_equals_deletion_survives_full_index_rebuild() {
+         let store = MetadataStore::open_in_memory().unwrap();
+[31m-        store.create_session("s1", None, "Privacy Test", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "Privacy Test", None)
+[m[32m+            .unwrap();
+[m 
+         let m1 = add_turn(
+             &store,
+Diff in /content/check-before/rust/crates/memory/src/metadata/episodic.rs:1731:
+     #[test]
+     fn delete_session_and_clear_history_remove_fts_rows_directly() {
+         let store = MetadataStore::open_in_memory().unwrap();
+[31m-        store.create_session("s1", None, "Session One", None).unwrap();
+[m[31m-        store.create_session("s2", None, "Session Two", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "Session One", None)
+[m[32m+            .unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s2", None, "Session Two", None)
+[m[32m+            .unwrap();
+[m         let m1 = add_turn(&store, "s1", "m1", None, "user", "ALPHA_SECRET_TOKEN_991");
+         let m2 = add_turn(&store, "s2", "m2", None, "user", "BETA_SECRET_TOKEN_882");
+         store.index_episodic_turn(&m1, None).unwrap();
+Diff in /content/check-before/rust/crates/memory/src/metadata/episodic.rs:1825:
+     #[test]
+     fn forget_scrubs_attachments_tool_calls_sources_and_derived_recall_excerpts() {
+         let store = MetadataStore::open_in_memory().unwrap();
+[31m-        store.create_session("s1", None, "Payload Scrub", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "Payload Scrub", None)
+[m[32m+            .unwrap();
+[m 
+         let secret_msg = MessageRecord {
+             id: "msg_secret_123456".to_string(),
+Diff in /content/check-before/rust/crates/memory/src/metadata/episodic.rs:2262:
+     #[test]
+     fn unanswerable_query_abstains_despite_stopwords_and_weak_semantic_noise() {
+         let store = MetadataStore::open_in_memory().unwrap();
+[31m-        store.create_session("s1", None, "Abstention", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "Abstention", None)
+[m[32m+            .unwrap();
+[m         let m1 = add_turn(
+             &store,
+             "s1",
+Diff in /content/check-before/rust/crates/memory/src/metadata/episodic.rs:2296:
+     #[test]
+     fn forget_message_deletes_paired_tool_episodic_rows_and_scrubs_name_across_rebuild() {
+         let store = MetadataStore::open_in_memory().unwrap();
+[31m-        store.create_session("s1", None, "C2 Tool Forget", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "C2 Tool Forget", None)
+[m[32m+            .unwrap();
+[m         let u1 = add_turn(&store, "s1", "u1", None, "user", "Write the secret note.");
+         let mut a1 = MessageRecord {
+             id: "a1".to_string(),
+Diff in /content/check-before/rust/crates/memory/src/metadata/sessions.rs:745:
+     #[test]
+     fn multi_root_legacy_session_preserves_display_but_strict_ancestry_isolates_disclosure() {
+         let store = MetadataStore::open_in_memory().expect("in-memory metadata store");
+[31m-        store.create_session("s1", None, "Multi-root", None).unwrap();
+[m[32m+        store
+[m[32m+            .create_session("s1", None, "Multi-root", None)
+[m[32m+            .unwrap();
+[m 
+         // Root A (legacy disconnected root with distinct tool evidence).
+         store
+Diff in /content/check-before/rust/crates/memory/src/metadata/tests.rs:786:
+ 
+     branching_owner.delete_session("child").unwrap();
+     deleting_owner.delete_session("parent").unwrap();
+[31m-    let late_branch =
+[m[31m-        branching_owner.create_session("late-child", Some("parent"), "Must not outlive its parent", None);
+[m[32m+    let late_branch = branching_owner.create_session(
+[m[32m+        "late-child",
+[m[32m+        Some("parent"),
+[m[32m+        "Must not outlive its parent",
+[m[32m+        None,
+[m[32m+    );
+[m     assert!(late_branch.is_err());
+     assert!(branching_owner.get_session("late-child").unwrap().is_none());
+     let missing = deleting_owner
+Diff in /content/check-before/rust/crates/memory/src/metadata/tests.rs:1340:
+ 
+     // Canonical seed columns must be populated accurately.
+     let conn = store.conn.lock().unwrap();
+[31m-    let (trust_score, total_ratings, feedback_sum, feedback_count, prior_score, prior_weight, version): (
+[m[31m-        f64,
+[m[31m-        i64,
+[m[31m-        f64,
+[m[31m-        i64,
+[m[31m-        f64,
+[m[31m-        f64,
+[m[31m-        i64,
+[m[31m-    ) = conn
+[m[32m+    let (
+[m[32m+        trust_score,
+[m[32m+        total_ratings,
+[m[32m+        feedback_sum,
+[m[32m+        feedback_count,
+[m[32m+        prior_score,
+[m[32m+        prior_weight,
+[m[32m+        version,
+[m[32m+    ): (f64, i64, f64, i64, f64, f64, i64) = conn
+[m         .query_row(
+             "SELECT trust_score, total_ratings, feedback_sum, feedback_count,
+                     prior_score, prior_weight, statistics_version
+Diff in /content/check-before/rust/crates/memory/src/metadata/tests.rs:1400:
+         created_at,
+     };
+ 
+[31m-    store.add_session_message(&mk("root", None, "ROOT_MSG", 1)).unwrap();
+[m[32m+    store
+[m[32m+        .add_session_message(&mk("root", None, "ROOT_MSG", 1))
+[m[32m+        .unwrap();
+[m     store
+         .add_session_message(&mk("sib", Some("root"), "SIBLING_BRANCH_MSG", 2))
+         .unwrap();
+Diff in /content/check-before/rust/crates/memory/src/retriever/tests.rs:1331:
+     fs::create_dir_all(&ignored_sub).unwrap();
+ 
+     let kept_file = notes_root.join("architecture.md");
+[31m-    fs::write(&kept_file, "Notes under a parent build directory remain indexed.").unwrap();
+[m[32m+    fs::write(
+[m[32m+        &kept_file,
+[m[32m+        "Notes under a parent build directory remain indexed.",
+[m[32m+    )
+[m[32m+    .unwrap();
+[m     let ignored_file = ignored_sub.join("artifact.rs");
+     fs::write(&ignored_file, "fn ignored() {}").unwrap();
+ 
+Diff in /content/check-before/rust/crates/memory/src/vector_store.rs:658:
+ 
+     #[test]
+     fn test_turbovec_load_rejects_corrupted_payload_lengths() {
+[31m-        let temp_dir = std::env::temp_dir().join(format!(
+[m[31m-            "pivon_test_tvec_corrupt_{}",
+[m[31m-            std::process::id()
+[m[31m-        ));
+[m[32m+        let temp_dir =
+[m[32m+            std::env::temp_dir().join(format!("pivon_test_tvec_corrupt_{}", std::process::id()));
+[m         let _ = fs::remove_dir_all(&temp_dir);
+         fs::create_dir_all(&temp_dir).unwrap();
+ 

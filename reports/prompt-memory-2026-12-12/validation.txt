@@ -1,0 +1,23 @@
+gsm8k-19 0 1 ['1', '1', '1'] ['731', '690', '665']
+gsm8k-36 0 1 ['1', '1', '1'] ['392', '2074', '430']
+gsm8k-38 1 1 ['1', '1', '1'] ['917', '496', '414']
+gsm8k-51 0 1 ['1', '1', '1'] ['239', '389', '384']
+gsm8k-75 0 1 ['1', '1', '1'] ['1527', '2074', '1253']
+gsm8k-96 0 1 ['1', '1', '1'] ['296', '333', '345']
+off decoded 16
+holdout cached 26748
+requests 1980
+denials 8
+('Qwen', 'screen') Counter({('no_env', '16'): 54, ('trim', '16'): 54, ('pad2', '0'): 54, ('base', '16'): 54, ('short_clean', '16'): 54, ('no_tools', '0'): 54, ('short', '16'): 54, ('pad', '0'): 54, ('short_no_tools', '0'): 54, ('lean', '0'): 54})
+('Qwen', 'files') Counter({('no_env', '16'): 30, ('base', '16'): 30, ('trim', '16'): 30, ('short_clean', '16'): 30})
+('LFM', 'screen') Counter({('lean', '0'): 54, ('base', '16'): 54, ('short_clean', '16'): 54})
+('Qwen', 'holdout') Counter({('lean', '0'): 882})
+('Qwen', 'thinking') Counter({('lean', '0'): 18})
+8c7ca467958c29f4ebcc3f143fa365d7a2287facd4fa8d7b2b2697b9571e8d97 summary.csv
+68db75ba27201f92a7e1051b69827da0c3ee2358e1b5b0e122483375e5cd2f5c attempts.csv
+bc883e354bc3b903a15f20b12d4aca19c776f359b9d0b9da373d89f86998808b memory.json
+e9eb89d043e54498f9002aa14f29e7b7c009e7417f6183d78903e9ab13eba718 lookup.csv
+744883fbdbb1823bf6f2ebb29672845aa83b952ca4a06f0b0c238ebb6740ae26 checks.txt
+3613c50dc090d57a0bb07d872174fe9e6e64bb649799921d91294dac0b9b486a requests.csv
+edc08a944201ab5f6ac8c915ade99a048f9162ac85c3e24648c9264f4aa09c40 comparison.csv
+0da3398889e24c98df714ce13f1ceab708f53bdb53e61dc3269601684b270e23 ab-out.tgz

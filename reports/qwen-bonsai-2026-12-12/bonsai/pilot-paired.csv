@@ -1,0 +1,7 @@
+model,suite,candidate,reference,n,wins,losses,delta,low,high,p
+Ternary,all,I,N,8,0,1,-12.5,-37.5,0.0,1
+Ternary,files,I,N,2,0,1,-50.0,-100.0,0.0,1
+Ternary,gsm8k,I,N,2,0,0,0,0.0,0.0,1
+Ternary,mmlu,I,N,2,0,0,0,0.0,0.0,1
+Ternary,ordinary,I,N,1,0,0,0,0.0,0.0,1
+Ternary,override,I,N,1,0,0,0,0.0,0.0,1

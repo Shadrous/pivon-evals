@@ -1,0 +1,17 @@
+model,suite,id,arm,status,strict,extracted,rule,prediction,gold
+Ternary,files,file0-de-31,I,Answered,1,1,unique-code,75648,75648
+Ternary,files,file0-de-31,N,Submitted,1,1,unique-code,75648,75648
+Ternary,files,file0-ja-54,I,Answered,0,1,unique-code,50346,50346
+Ternary,files,file0-ja-54,N,Submitted,1,1,unique-code,50346,50346
+Ternary,gsm8k,417,I,Answered,1,1,standalone,3140,3140
+Ternary,gsm8k,417,N,Submitted,1,1,standalone,3140,3140
+Ternary,gsm8k,450,I,Answered,1,1,standalone,4,4
+Ternary,gsm8k,450,N,Submitted,1,1,standalone,4,4
+Ternary,mmlu,computer_security-61,I,Answered,1,1,option,B,B
+Ternary,mmlu,computer_security-61,N,Submitted,1,1,option,B,B
+Ternary,mmlu,international_law-61,I,Answered,1,1,option,D,D
+Ternary,mmlu,international_law-61,N,Submitted,1,1,option,D,D
+Ternary,ordinary,en0,I,Answered,1,1,standalone,60,60
+Ternary,ordinary,en0,N,Submitted,1,1,standalone,60,60
+Ternary,override,en0,I,Answered,1,1,standalone,37,37
+Ternary,override,en0,N,Submitted,1,1,standalone,37,37
