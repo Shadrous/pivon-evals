@@ -185,7 +185,7 @@
       "ledger_ok": true,
       "model_requests": 2,
       "passed": true,
-      "reopened_ledger": "[Session ledger]\nDenied: shell_exec:rm /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000g",
+      "reopened_ledger": "[Session ledger]\nDenied: shell_exec:rm /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       "title": "Denied shell deletion preserves file and records Denied in reopened ledger",
       "tool_calls": 1,
       "tool_names": [
@@ -199,7 +199,7 @@
           "approvals_requested": [
             {
               "arguments": {
-                "command": "rm /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-68067bdd-7795-4909-b664-7e5fda65ec15/chore_05_denied_shell_mutation/workspace/data/keep_me.txt"
+                "command": "rm /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-68067bdd-7795-4909-b664-7e5fda65ec15/chore_05_denied_shell_mutation/workspace/data/keep_me.txt"
               },
               "granted": false,
               "tool_name": "shell_exec"

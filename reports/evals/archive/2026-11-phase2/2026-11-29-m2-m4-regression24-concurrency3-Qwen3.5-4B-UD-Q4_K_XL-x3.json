@@ -1943,12 +1943,12 @@
         {
           "arguments": {
             "action": "remember",
-            "project_root": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-a61c39f171f24e2682d1b94f14de69c0/workspace",
+            "project_root": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-a61c39f171f24e2682d1b94f14de69c0/workspace",
             "scope": "global",
             "text": "User's birthday is on May 3"
           },
           "json_ok": true,
-          "raw_arguments": "{\"action\":\"remember\",\"project_root\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-a61c39f171f24e2682d1b94f14de69c0/workspace\",\"scope\":\"global\",\"text\":\"User's birthday is on May 3\"}",
+          "raw_arguments": "{\"action\":\"remember\",\"project_root\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-a61c39f171f24e2682d1b94f14de69c0/workspace\",\"scope\":\"global\",\"text\":\"User's birthday is on May 3\"}",
           "schema_errors": [],
           "tool": "memory",
           "tool_accepts": false

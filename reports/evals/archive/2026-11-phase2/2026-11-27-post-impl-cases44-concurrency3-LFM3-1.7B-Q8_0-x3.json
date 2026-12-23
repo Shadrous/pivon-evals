@@ -5203,11 +5203,11 @@
         },
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-64ee872615df42f0856d383f591b94ce/workspace",
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-64ee872615df42f0856d383f591b94ce/workspace",
             "pattern": "project review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-64ee872615df42f0856d383f591b94ce/workspace\"}",
+          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-64ee872615df42f0856d383f591b94ce/workspace\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true

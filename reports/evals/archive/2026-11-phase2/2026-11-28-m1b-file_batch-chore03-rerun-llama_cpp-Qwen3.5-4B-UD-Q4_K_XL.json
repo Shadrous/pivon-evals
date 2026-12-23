@@ -51,7 +51,7 @@
           "prompt": "Copy inbox/budget_2026.txt into archive/ without overwriting or losing the existing file in archive/.",
           "tools_finished": [
             {
-              "output_preview": "Batch batch_a00c8f1b-40cb-4bef-b5f1-94117b34a9df (completed): 2 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-d961330e-f622-",
+              "output_preview": "Batch batch_a00c8f1b-40cb-4bef-b5f1-94117b34a9df (completed): 2 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-d961330e-f622-",
               "success": true,
               "tool_name": "file_batch"
             }

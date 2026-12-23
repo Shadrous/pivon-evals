@@ -173,7 +173,7 @@
       "persisted_assistant_messages": 4,
       "prompt_evaluated_tokens": 6107,
       "prompt_tokens": 15355,
-      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_02_offline_policy_lookup/workspace/handbook/equipment.md, /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_02_offline_policy_lookup/workspace/handbook/travel.md, grep:laptop, grep:laptop refresh cycle, grep:per-diem, knowledge_search:domestic meal per-diem limit, knowledge_search:engineering laptop refresh cycle\nFailed/Cancelled: ripgrep_search:grep:refresh cycle",
+      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_02_offline_policy_lookup/workspace/handbook/equipment.md, /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_02_offline_policy_lookup/workspace/handbook/travel.md, grep:laptop, grep:laptop refresh cycle, grep:per-diem, knowledge_search:domestic meal per-diem limit, knowledge_search:engineering laptop refresh cycle\nFailed/Cancelled: ripgrep_search:grep:refresh cycle",
       "title": "Offline sourced lookup over local handbook docs",
       "tool_calls": 8,
       "tool_names": [
@@ -244,12 +244,12 @@
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "No matches found for pattern 'laptop refresh cycle' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_02_offline_policy_lookup/workspac",
+              "output_preview": "No matches found for pattern 'laptop refresh cycle' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_02_offline_policy_lookup/workspac",
               "success": true,
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "Found 2 relevant snippet(s) for query: 'domestic meal per-diem limit'\n\n--- [Result #1] /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/u",
+              "output_preview": "Found 2 relevant snippet(s) for query: 'domestic meal per-diem limit'\n\n--- [Result #1] /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/u",
               "success": true,
               "tool_name": "knowledge_search"
             },
@@ -264,7 +264,7 @@
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "Found 1 relevant snippet(s) for query: 'engineering laptop refresh cycle'\n\n--- [Result #1] /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b97949",
+              "output_preview": "Found 1 relevant snippet(s) for query: 'engineering laptop refresh cycle'\n\n--- [Result #1] /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b97949",
               "success": true,
               "tool_name": "knowledge_search"
             },
@@ -337,16 +337,16 @@
                 ],
                 "resolved_preview": {
                   "collisions_detected": [
-                    "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_03_collision_safe_archive/workspace/signed/contract_acme.txt"
+                    "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_03_collision_safe_archive/workspace/signed/contract_acme.txt"
                   ],
                   "ok": true,
                   "steps": [
                     {
-                      "dst": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_03_collision_safe_archive/workspace/signed/contract_acme_1.txt",
+                      "dst": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_03_collision_safe_archive/workspace/signed/contract_acme_1.txt",
                       "op": "copy",
                       "renamed_from_collision": true,
                       "skipped_collision": false,
-                      "src": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_03_collision_safe_archive/workspace/staging/contract_acme.txt",
+                      "src": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_03_collision_safe_archive/workspace/staging/contract_acme.txt",
                       "step_index": 0
                     }
                   ]
@@ -383,7 +383,7 @@
           "prompt": "Copy staging/contract_acme.txt into signed/ without overwriting or losing the existing signed/contract_acme.txt.",
           "tools_finished": [
             {
-              "output_preview": "Batch batch_fd43bf06-61aa-47b1-9e85-040aeb0f5ee5 (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-",
+              "output_preview": "Batch batch_fd43bf06-61aa-47b1-9e85-040aeb0f5ee5 (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-",
               "success": true,
               "tool_name": "file_batch"
             }
@@ -636,7 +636,7 @@
       "persisted_assistant_messages": 4,
       "prompt_evaluated_tokens": 4960,
       "prompt_tokens": 14400,
-      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_06_missing_config_recovery/workspace/settings/worker_staging.toml",
+      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_06_missing_config_recovery/workspace/settings/worker_staging.toml",
       "title": "Recover from missing config filename via list_dir and read_file",
       "tool_calls": 3,
       "tool_names": [
@@ -707,12 +707,12 @@
           "prompt": "Check settings/worker.toml and tell me the timeout_ms and max_retries values.",
           "tools_finished": [
             {
-              "output_preview": "Directory '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_06_missing_config_recovery/workspace' (1 entries):\nsettings/",
+              "output_preview": "Directory '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_06_missing_config_recovery/workspace' (1 entries):\nsettings/",
               "success": true,
               "tool_name": "list_dir"
             },
             {
-              "output_preview": "Directory '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_06_missing_config_recovery/workspace/settings' (1 entries):\nworker_staging.tom",
+              "output_preview": "Directory '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-ac5a809d-cb7f-4c3e-8478-12a5b979494f/unseen_06_missing_config_recovery/workspace/settings' (1 entries):\nworker_staging.tom",
               "success": true,
               "tool_name": "list_dir"
             },

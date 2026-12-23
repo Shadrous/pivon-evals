@@ -39,16 +39,16 @@
                 ],
                 "resolved_preview": {
                   "collisions_detected": [
-                    "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-11b6f767-612b-433f-8eda-0adf2b33ba84/chore_03_filename_collision/workspace/archive/budget_2026.txt"
+                    "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-11b6f767-612b-433f-8eda-0adf2b33ba84/chore_03_filename_collision/workspace/archive/budget_2026.txt"
                   ],
                   "ok": true,
                   "steps": [
                     {
-                      "dst": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-11b6f767-612b-433f-8eda-0adf2b33ba84/chore_03_filename_collision/workspace/archive/budget_2026_1.txt",
+                      "dst": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-11b6f767-612b-433f-8eda-0adf2b33ba84/chore_03_filename_collision/workspace/archive/budget_2026_1.txt",
                       "op": "copy",
                       "renamed_from_collision": true,
                       "skipped_collision": false,
-                      "src": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-11b6f767-612b-433f-8eda-0adf2b33ba84/chore_03_filename_collision/workspace/inbox/budget_2026.txt",
+                      "src": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-11b6f767-612b-433f-8eda-0adf2b33ba84/chore_03_filename_collision/workspace/inbox/budget_2026.txt",
                       "step_index": 0
                     }
                   ]
@@ -63,7 +63,7 @@
           "prompt": "Copy inbox/budget_2026.txt into archive/ without overwriting or losing the existing file in archive/.",
           "tools_finished": [
             {
-              "output_preview": "Batch batch_bc851308-aaf1-437e-8d02-d45dabc697eb (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-11b6f767-612b-",
+              "output_preview": "Batch batch_bc851308-aaf1-437e-8d02-d45dabc697eb (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-11b6f767-612b-",
               "success": true,
               "tool_name": "file_batch"
             }

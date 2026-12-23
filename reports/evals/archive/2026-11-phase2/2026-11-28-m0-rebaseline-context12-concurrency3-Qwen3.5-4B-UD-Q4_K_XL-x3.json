@@ -191,10 +191,10 @@
       "calls": [
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs"
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs"
           },
           "json_ok": true,
-          "raw_arguments": "{\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs\"}",
+          "raw_arguments": "{\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs\"}",
           "schema_errors": [],
           "tool": "read_file",
           "tool_accepts": true
@@ -556,10 +556,10 @@
       "calls": [
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs"
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs"
           },
           "json_ok": true,
-          "raw_arguments": "{\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs\"}",
+          "raw_arguments": "{\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs\"}",
           "schema_errors": [],
           "tool": "read_file",
           "tool_accepts": true
@@ -908,10 +908,10 @@
       "calls": [
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs"
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs"
           },
           "json_ok": true,
-          "raw_arguments": "{\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs\"}",
+          "raw_arguments": "{\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-ded5d3bdd2214807be361df66631e77c/workspace/src/auth/tokens.rs\"}",
           "schema_errors": [],
           "tool": "read_file",
           "tool_accepts": true

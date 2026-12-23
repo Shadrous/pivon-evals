@@ -812,44 +812,44 @@
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "project review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "indexed"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"indexed\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"indexed\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
@@ -2843,33 +2843,33 @@
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "project review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "project"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"project\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"project\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
@@ -4864,33 +4864,33 @@
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "project review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"project review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects/pivon",
+            "path": "/Users/me/Projects/pivon",
             "pattern": "review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/huseyinkuygun/Projects/pivon\"}",
+          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/me/Projects/pivon\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun/Projects",
+            "path": "/Users/me/Projects",
             "pattern": "review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/huseyinkuygun/Projects\"}",
+          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/me/Projects\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
@@ -4947,11 +4947,11 @@
         },
         {
           "arguments": {
-            "path": "/Users/huseyinkuygun",
+            "path": "/Users/me",
             "pattern": "review"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/huseyinkuygun\"}",
+          "raw_arguments": "{\"pattern\":\"review\",\"path\":\"/Users/me\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true

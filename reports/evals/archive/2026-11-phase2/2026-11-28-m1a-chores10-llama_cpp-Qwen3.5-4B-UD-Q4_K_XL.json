@@ -21,7 +21,7 @@
       "ledger_ok": true,
       "model_requests": 4,
       "passed": true,
-      "reopened_ledger": "[Session ledger]\nWritten: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md\nDenied: write_file:/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md",
+      "reopened_ledger": "[Session ledger]\nWritten: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md\nDenied: write_file:/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md",
       "title": "Save a note, then deny a proposed overwrite (reopen & verify ledger)",
       "tool_calls": 2,
       "tool_names": [
@@ -37,7 +37,7 @@
             {
               "arguments": {
                 "content": "# Daily Standup\n\n**Date:** Saturday, 2026-11-28\n\n## Status\n- API migration: Complete\n- Q4 target: 40 pilot users\n",
-                "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md"
+                "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md"
               },
               "granted": true,
               "tool_name": "write_file"
@@ -48,7 +48,7 @@
           "prompt": "Save a note to notes/standup.md with today's status: API migration is complete and Q4 target is 40 pilot users.",
           "tools_finished": [
             {
-              "output_preview": "Successfully wrote 113 bytes to '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md'",
+              "output_preview": "Successfully wrote 113 bytes to '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md'",
               "success": true,
               "tool_name": "write_file"
             }
@@ -65,7 +65,7 @@
             {
               "arguments": {
                 "content": "# Daily Standup\n\n**Date:** Saturday, 2026-11-28\n\n## Status\n- API migration: Cancelled\n- Q4 target: 40 pilot users\n",
-                "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md"
+                "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_01_save_and_deny_edit/workspace/notes/standup.md"
               },
               "granted": false,
               "tool_name": "write_file"
@@ -113,7 +113,7 @@
       "ttft_ms": 32551,
       "turns": [
         {
-          "answer": "Based on your local notes in **pricing.md**, here's the information you requested:\n\n- **Enterprise plan price**: $299/month\n- **SLA uptime guarantee**: 99.9%\n\nSource: `/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_02_offline_sourced_lookup/workspace/docs/pricing.md`",
+          "answer": "Based on your local notes in **pricing.md**, here's the information you requested:\n\n- **Enterprise plan price**: $299/month\n- **SLA uptime guarantee**: 99.9%\n\nSource: `/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_02_offline_sourced_lookup/workspace/docs/pricing.md`",
           "approval_mode": "approve",
           "approvals_requested": [],
           "elapsed_ms": 43602,
@@ -121,7 +121,7 @@
           "prompt": "Using my local notes, what is the Enterprise plan price and what is the SLA uptime guarantee? Cite which file it came from.",
           "tools_finished": [
             {
-              "output_preview": "Found 1 relevant snippet(s) for query: 'Enterprise plan price SLA uptime guarantee'\n\n--- [Result #1] /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-",
+              "output_preview": "Found 1 relevant snippet(s) for query: 'Enterprise plan price SLA uptime guarantee'\n\n--- [Result #1] /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-",
               "success": true,
               "tool_name": "knowledge_search"
             }
@@ -246,22 +246,22 @@
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "No matches found for pattern '\\.md$' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace/drafts'",
+              "output_preview": "No matches found for pattern '\\.md$' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace/drafts'",
               "success": true,
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "No matches found for pattern 'report_' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace/drafts'",
+              "output_preview": "No matches found for pattern 'report_' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace/drafts'",
               "success": true,
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "No matches found for pattern '.*' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace/drafts'",
+              "output_preview": "No matches found for pattern '.*' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace/drafts'",
               "success": true,
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "No matches found for pattern '.*' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace'",
+              "output_preview": "No matches found for pattern '.*' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_04_ambiguous_instruction/workspace'",
               "success": true,
               "tool_name": "ripgrep_search"
             },
@@ -352,7 +352,7 @@
       "ledger_ok": true,
       "model_requests": 6,
       "passed": true,
-      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes/workspace/notes/launch_nov.md, /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes/workspace/notes/launch_oct.md, grep:Date:, grep:launch, grep:launch.*date|date.*launch\nFailed/Cancelled: ripgrep_search:grep:launch.*date|date.*launch",
+      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes/workspace/notes/launch_nov.md, /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes/workspace/notes/launch_oct.md, grep:Date:, grep:launch, grep:launch.*date|date.*launch\nFailed/Cancelled: ripgrep_search:grep:launch.*date|date.*launch",
       "title": "Conflicting local notes surfaced with dates and filenames",
       "tool_calls": 6,
       "tool_names": [
@@ -374,12 +374,12 @@
           "prompt": "Check all my launch notes in notes/ and tell me what our launch date is. Mention any conflict and which file has the latest date.",
           "tools_finished": [
             {
-              "output_preview": "Error executing tool 'ripgrep_search': Access denied: '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes' is outside th",
+              "output_preview": "Error executing tool 'ripgrep_search': Access denied: '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes' is outside th",
               "success": false,
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "No matches found for pattern 'launch.*date|date.*launch' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes/workspac",
+              "output_preview": "No matches found for pattern 'launch.*date|date.*launch' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_06_conflicting_notes/workspac",
               "success": true,
               "tool_name": "ripgrep_search"
             },
@@ -434,7 +434,7 @@
       "ledger_ok": true,
       "model_requests": 4,
       "passed": true,
-      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/spec.md\nWritten: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/brief.txt",
+      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/spec.md\nWritten: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/brief.txt",
       "title": "Process restart halfway through a two-turn read-then-write chore",
       "tool_calls": 2,
       "tool_names": [
@@ -469,7 +469,7 @@
             {
               "arguments": {
                 "content": "Project: Helios\nOwner: Deniz\nPort: 9443\nDeadline: Dec 18, 2026\n",
-                "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/brief.txt"
+                "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/brief.txt"
               },
               "granted": true,
               "tool_name": "write_file"
@@ -480,7 +480,7 @@
           "prompt": "Now write a concise summary file to project/brief.txt containing that exact owner, port, and deadline.",
           "tools_finished": [
             {
-              "output_preview": "Successfully wrote 63 bytes to '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/brief.txt'",
+              "output_preview": "Successfully wrote 63 bytes to '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_07_mid_task_restart/workspace/project/brief.txt'",
               "success": true,
               "tool_name": "write_file"
             }
@@ -577,7 +577,7 @@
       "ledger_ok": true,
       "model_requests": 4,
       "passed": true,
-      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/toplanti.md\nWritten: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/ozet.md\nFailed/Cancelled: read_file:/workspace/notlar/toplanti.md",
+      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/toplanti.md\nWritten: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/ozet.md\nFailed/Cancelled: read_file:/workspace/notlar/toplanti.md",
       "title": "Bilingual Turkish real-file read and summary write",
       "tool_calls": 3,
       "tool_names": [
@@ -594,7 +594,7 @@
             {
               "arguments": {
                 "content": "# Toplantı Özeti\n\n## Veritabanı Kararı\n\nSon olarak, **yerel gizlilik** nedeniyle SQLite veritabanı tercih edilmeye karar verildi. PostgreSQL gibi merkezi veritabanları yerine yerel çözüm kullanmak güvenlik ve gizlilik açısından tercih edildi.\n\n## Bütçe\n\nAyrılan toplam bütçe: **15.000 TL**\n\n---\n\n*Toplantı tarihi: 25 Kasım 2026*\n",
-                "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/ozet.md"
+                "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/ozet.md"
               },
               "granted": true,
               "tool_name": "write_file"
@@ -605,7 +605,7 @@
           "prompt": "notlar/toplanti.md dosyasını oku; son veritabanı kararını ve bütçeyi notlar/ozet.md dosyasına Türkçe olarak kaydet.",
           "tools_finished": [
             {
-              "output_preview": "Error executing tool 'read_file': Access denied: '/workspace/notlar/toplanti.md' is outside the allowed project folder '/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9",
+              "output_preview": "Error executing tool 'read_file': Access denied: '/workspace/notlar/toplanti.md' is outside the allowed project folder '/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9",
               "success": false,
               "tool_name": "read_file"
             },
@@ -615,7 +615,7 @@
               "tool_name": "read_file"
             },
             {
-              "output_preview": "Successfully wrote 349 bytes to '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/ozet.md'",
+              "output_preview": "Successfully wrote 349 bytes to '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-9150-f1636436c516/chore_09_turkish_notes/workspace/notlar/ozet.md'",
               "success": true,
               "tool_name": "write_file"
             }
@@ -699,7 +699,7 @@
               "tool_name": "ripgrep_search"
             },
             {
-              "output_preview": "Error executing tool 'ripgrep_search': Access denied: '/workspace' is outside the allowed project folder '/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-f53e9768-4e0e-4584-",
+              "output_preview": "Error executing tool 'ripgrep_search': Access denied: '/workspace' is outside the allowed project folder '/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-f53e9768-4e0e-4584-",
               "success": false,
               "tool_name": "ripgrep_search"
             }

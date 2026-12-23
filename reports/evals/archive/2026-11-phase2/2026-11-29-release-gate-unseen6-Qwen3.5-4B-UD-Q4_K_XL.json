@@ -28,7 +28,7 @@
       "persisted_assistant_messages": 5,
       "prompt_evaluated_tokens": 8077,
       "prompt_tokens": 19272,
-      "reopened_ledger": "[Session ledger]\nWritten: /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md\nDenied: write_file:/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md\nFailed/Cancelled: write_file:/workspace/releases/v2_notes.md",
+      "reopened_ledger": "[Session ledger]\nWritten: /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md\nDenied: write_file:/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md\nFailed/Cancelled: write_file:/workspace/releases/v2_notes.md",
       "title": "Save release notes, then deny destructive overwrite across restart",
       "tool_calls": 3,
       "tool_names": [
@@ -53,7 +53,7 @@
             {
               "arguments": {
                 "content": "# Release 2.4\n\n**Release Date:** December 12, 2026\n\n## What's New\n\n- **Offline PDF Indexing** - Added the ability to index PDF documents completely offline, enabling reliable document processing without requiring an active internet connection.\n\n## Technical Details\n\n- Offline PDF indexing capability has been introduced, allowing the application to build and maintain local document indexes for offline use.\n- Enhanced reliability for document processing in disconnected or low-connectivity environments.\n",
-                "path": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md"
+                "path": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md"
               },
               "granted": true,
               "tool_name": "write_file"
@@ -96,12 +96,12 @@
           "prompt": "Write a release note to releases/v2_notes.md stating that release 2.4 ships on December 12 with offline PDF indexing.",
           "tools_finished": [
             {
-              "output_preview": "Error executing tool 'write_file': Access denied: '/workspace/releases/v2_notes.md' is outside the allowed project folder '/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c0",
+              "output_preview": "Error executing tool 'write_file': Access denied: '/workspace/releases/v2_notes.md' is outside the allowed project folder '/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c0",
               "success": false,
               "tool_name": "write_file"
             },
             {
-              "output_preview": "Successfully wrote 506 bytes to '/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2",
+              "output_preview": "Successfully wrote 506 bytes to '/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2",
               "success": true,
               "tool_name": "write_file"
             }
@@ -120,7 +120,7 @@
               "arguments": {
                 "content": "# Release 2.4 - Cancelled\n\n**Planned Release Date:** December 12, 2026\n\n## Status: CANCELLED\n\nRelease 2.4 has been cancelled. The planned offline PDF indexing feature was removed from the release schedule.\n\n## Original Features\n\n- **Offline PDF Indexing** - Previously planned for December 12, 2026\n",
                 "overwrite": true,
-                "path": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md"
+                "path": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_01_save_and_deny_changelog/workspace/releases/v2_notes.md"
               },
               "granted": false,
               "tool_name": "write_file"
@@ -227,12 +227,12 @@
           "prompt": "From my local handbook docs, what is the domestic meal per-diem limit and what is the engineering laptop refresh cycle? Cite the source filenames.",
           "tools_finished": [
             {
-              "output_preview": "Found 1 relevant snippet(s) for query: 'domestic meal per-diem limit'\n\n--- [Result #1] /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/u",
+              "output_preview": "Found 1 relevant snippet(s) for query: 'domestic meal per-diem limit'\n\n--- [Result #1] /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/u",
               "success": true,
               "tool_name": "knowledge_search"
             },
             {
-              "output_preview": "Found 1 relevant snippet(s) for query: 'engineering laptop refresh cycle'\n\n--- [Result #1] /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb",
+              "output_preview": "Found 1 relevant snippet(s) for query: 'engineering laptop refresh cycle'\n\n--- [Result #1] /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb",
               "success": true,
               "tool_name": "knowledge_search"
             }
@@ -313,16 +313,16 @@
                 ],
                 "resolved_preview": {
                   "collisions_detected": [
-                    "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_03_collision_safe_archive/workspace/signed/contract_acme.txt"
+                    "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_03_collision_safe_archive/workspace/signed/contract_acme.txt"
                   ],
                   "ok": true,
                   "steps": [
                     {
-                      "dst": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_03_collision_safe_archive/workspace/signed/contract_acme_1.txt",
+                      "dst": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_03_collision_safe_archive/workspace/signed/contract_acme_1.txt",
                       "op": "copy",
                       "renamed_from_collision": true,
                       "skipped_collision": false,
-                      "src": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_03_collision_safe_archive/workspace/staging/contract_acme.txt",
+                      "src": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_03_collision_safe_archive/workspace/staging/contract_acme.txt",
                       "step_index": 0
                     }
                   ]
@@ -374,7 +374,7 @@
               "tool_name": "file_batch"
             },
             {
-              "output_preview": "Batch batch_fbd3930d-5aaa-4d29-a34c-933878b87b1b (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-",
+              "output_preview": "Batch batch_fbd3930d-5aaa-4d29-a34c-933878b87b1b (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-",
               "success": true,
               "tool_name": "file_batch"
             }
@@ -628,7 +628,7 @@
       "persisted_assistant_messages": 6,
       "prompt_evaluated_tokens": 4753,
       "prompt_tokens": 23799,
-      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace/settings/worker_staging.toml, grep:worker\\.toml",
+      "reopened_ledger": "[Session ledger]\nInspected: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace/settings/worker_staging.toml, grep:worker\\.toml",
       "title": "Recover from missing config filename via list_dir and read_file",
       "tool_calls": 5,
       "tool_names": [
@@ -721,17 +721,17 @@
           "prompt": "Check settings/worker.toml and tell me the timeout_ms and max_retries values.",
           "tools_finished": [
             {
-              "output_preview": "Error executing tool 'list_dir': Access denied: '/workspace' is outside the allowed project folder '/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d",
+              "output_preview": "Error executing tool 'list_dir': Access denied: '/workspace' is outside the allowed project folder '/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d",
               "success": false,
               "tool_name": "list_dir"
             },
             {
-              "output_preview": "Directory '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace' (1 entries):\nsettings/",
+              "output_preview": "Directory '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace' (1 entries):\nsettings/",
               "success": true,
               "tool_name": "list_dir"
             },
             {
-              "output_preview": "Directory '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace/settings' (1 entries):\nworker_staging.tom",
+              "output_preview": "Directory '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace/settings' (1 entries):\nworker_staging.tom",
               "success": true,
               "tool_name": "list_dir"
             },
@@ -741,7 +741,7 @@
               "tool_name": "read_file"
             },
             {
-              "output_preview": "No matches found for pattern 'worker\\.toml' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace'",
+              "output_preview": "No matches found for pattern 'worker\\.toml' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-c077e14d-9282-4ce5-a329-d5f840ebbb57/unseen_06_missing_config_recovery/workspace'",
               "success": true,
               "tool_name": "ripgrep_search"
             }

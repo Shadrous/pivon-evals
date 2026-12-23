@@ -71,7 +71,7 @@
               "tool_name": "file_batch"
             },
             {
-              "output_preview": "Batch batch_13a6d258-c559-4436-a320-7a160a8693a4 (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-88d82a26-d9b2-",
+              "output_preview": "Batch batch_13a6d258-c559-4436-a320-7a160a8693a4 (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-88d82a26-d9b2-",
               "success": true,
               "tool_name": "file_batch"
             }

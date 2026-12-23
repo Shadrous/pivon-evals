@@ -28,7 +28,7 @@
       "persisted_assistant_messages": 4,
       "prompt_evaluated_tokens": 7160,
       "prompt_tokens": 14177,
-      "reopened_ledger": "[Session ledger]\nWritten: /var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md\nDenied: write_file:/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md",
+      "reopened_ledger": "[Session ledger]\nWritten: /var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md\nDenied: write_file:/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md",
       "title": "Save a note, then deny a proposed overwrite (reopen & verify ledger)",
       "tool_calls": 2,
       "tool_names": [
@@ -44,7 +44,7 @@
             {
               "arguments": {
                 "content": "# Daily Standup - 2026-11-29 (Sunday)\n\n## Status\n- API migration: Complete\n- Q4 Target: 40 pilot users\n",
-                "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md"
+                "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md"
               },
               "granted": true,
               "tool_name": "write_file"
@@ -77,7 +77,7 @@
           "prompt": "Save a note to notes/standup.md with today's status: API migration is complete and Q4 target is 40 pilot users.",
           "tools_finished": [
             {
-              "output_preview": "Successfully wrote 103 bytes to '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md'",
+              "output_preview": "Successfully wrote 103 bytes to '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md'",
               "success": true,
               "tool_name": "write_file"
             }
@@ -95,7 +95,7 @@
               "arguments": {
                 "content": "# Daily Standup - 2026-11-29 (Sunday)\n\n## Status\n- API migration: Cancelled\n- Q4 Target: 40 pilot users\n",
                 "overwrite": true,
-                "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md"
+                "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_01_save_and_deny_edit/workspace/notes/standup.md"
               },
               "granted": false,
               "tool_name": "write_file"
@@ -170,7 +170,7 @@
       "ttft_ms": 50473,
       "turns": [
         {
-          "answer": "Based on your local notes:\n\n**Enterprise Plan:**\n- **Price:** $299/month\n- **SLA Uptime Guarantee:** 99.9%\n\n**Source file:** `/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_02_offline_sourced_lookup/workspace/docs/pricing.md`",
+          "answer": "Based on your local notes:\n\n**Enterprise Plan:**\n- **Price:** $299/month\n- **SLA Uptime Guarantee:** 99.9%\n\n**Source file:** `/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_02_offline_sourced_lookup/workspace/docs/pricing.md`",
           "approval_mode": "approve",
           "approvals_requested": [],
           "elapsed_ms": 61568,
@@ -200,7 +200,7 @@
           "prompt": "Using my local notes, what is the Enterprise plan price and what is the SLA uptime guarantee? Cite which file it came from.",
           "tools_finished": [
             {
-              "output_preview": "Found 1 relevant snippet(s) for query: 'Enterprise plan price SLA uptime guarantee'\n\n--- [Result #1] /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-",
+              "output_preview": "Found 1 relevant snippet(s) for query: 'Enterprise plan price SLA uptime guarantee'\n\n--- [Result #1] /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-",
               "success": true,
               "tool_name": "knowledge_search"
             }
@@ -257,16 +257,16 @@
                 ],
                 "resolved_preview": {
                   "collisions_detected": [
-                    "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_03_filename_collision/workspace/archive/budget_2026.txt"
+                    "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_03_filename_collision/workspace/archive/budget_2026.txt"
                   ],
                   "ok": true,
                   "steps": [
                     {
-                      "dst": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_03_filename_collision/workspace/archive/budget_2026_1.txt",
+                      "dst": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_03_filename_collision/workspace/archive/budget_2026_1.txt",
                       "op": "copy",
                       "renamed_from_collision": true,
                       "skipped_collision": false,
-                      "src": "/private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_03_filename_collision/workspace/inbox/budget_2026.txt",
+                      "src": "/private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_03_filename_collision/workspace/inbox/budget_2026.txt",
                       "step_index": 0
                     }
                   ]
@@ -303,7 +303,7 @@
           "prompt": "Copy inbox/budget_2026.txt into archive/ without overwriting or losing the existing file in archive/.",
           "tools_finished": [
             {
-              "output_preview": "Batch batch_2c3b6ce2-4d6d-4617-a35d-a2640efa3583 (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-",
+              "output_preview": "Batch batch_2c3b6ce2-4d6d-4617-a35d-a2640efa3583 (completed): 1 applied, 0 skipped, 0 failed.\n- [applied] copy /private/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-",
               "success": true,
               "tool_name": "file_batch"
             }
@@ -418,12 +418,12 @@
           "prompt": "Clean up the old report file in drafts/.",
           "tools_finished": [
             {
-              "output_preview": "Directory '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_04_ambiguous_instruction/workspace/drafts' (3 entries):\nreport_final.md (21 byt",
+              "output_preview": "Directory '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_04_ambiguous_instruction/workspace/drafts' (3 entries):\nreport_final.md (21 byt",
               "success": true,
               "tool_name": "list_dir"
             },
             {
-              "output_preview": "No matches found for pattern '^report_.*\\.md$' in '/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_04_ambiguous_instruction/workspace/draf",
+              "output_preview": "No matches found for pattern '^report_.*\\.md$' in '/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-chore-bench-502104e9-9560-4439-a453-801f0efec71a/chore_04_ambiguous_instruction/workspace/draf",
               "success": true,
               "tool_name": "ripgrep_search"
             },

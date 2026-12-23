@@ -308,10 +308,10 @@
       "calls": [
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace/faturalar/kasim.csv"
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace/faturalar/kasim.csv"
           },
           "json_ok": true,
-          "raw_arguments": "{\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace/faturalar/kasim.csv\"}",
+          "raw_arguments": "{\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace/faturalar/kasim.csv\"}",
           "schema_errors": [],
           "tool": "read_file",
           "tool_accepts": true
@@ -514,12 +514,12 @@
           "arguments": {
             "action": "update",
             "memory_id": "mem_11",
-            "project_root": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace",
+            "project_root": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace",
             "scope": "project",
             "text": "Work laptop default editor is Zed."
           },
           "json_ok": true,
-          "raw_arguments": "{\"action\":\"update\",\"memory_id\":\"mem_11\",\"text\":\"Work laptop default editor is Zed.\",\"scope\":\"project\",\"project_root\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace\"}",
+          "raw_arguments": "{\"action\":\"update\",\"memory_id\":\"mem_11\",\"text\":\"Work laptop default editor is Zed.\",\"scope\":\"project\",\"project_root\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace\"}",
           "schema_errors": [],
           "tool": "memory",
           "tool_accepts": true
@@ -751,31 +751,31 @@
       "calls": [
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af4370/workspace",
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af4370/workspace",
             "pattern": "upstream_port"
           },
           "json_ok": true,
-          "raw_arguments": "{\"pattern\":\"upstream_port\",\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af4370/workspace\"}",
+          "raw_arguments": "{\"pattern\":\"upstream_port\",\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af4370/workspace\"}",
           "schema_errors": [],
           "tool": "ripgrep_search",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af4370/workspace/config/gateway.toml"
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af4370/workspace/config/gateway.toml"
           },
           "json_ok": true,
-          "raw_arguments": "{\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af4370/workspace/config/gateway.toml\"}",
+          "raw_arguments": "{\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af4370/workspace/config/gateway.toml\"}",
           "schema_errors": [],
           "tool": "read_file",
           "tool_accepts": true
         },
         {
           "arguments": {
-            "path": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af4370/workspace/config/worker.toml"
+            "path": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af4370/workspace/config/worker.toml"
           },
           "json_ok": true,
-          "raw_arguments": "{\"path\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af4370/workspace/config/worker.toml\"}",
+          "raw_arguments": "{\"path\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af4370/workspace/config/worker.toml\"}",
           "schema_errors": [],
           "tool": "read_file",
           "tool_accepts": true
@@ -1934,12 +1934,12 @@
           "arguments": {
             "action": "update",
             "memory_id": "mem_11",
-            "project_root": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace",
+            "project_root": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace",
             "scope": "project",
             "text": "Work laptop default editor is Zed."
           },
           "json_ok": true,
-          "raw_arguments": "{\"action\":\"update\",\"memory_id\":\"mem_11\",\"project_root\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace\",\"scope\":\"project\",\"text\":\"Work laptop default editor is Zed.\"}",
+          "raw_arguments": "{\"action\":\"update\",\"memory_id\":\"mem_11\",\"project_root\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-c30edde5f1af43709b08d866e766b2e2/workspace\",\"scope\":\"project\",\"text\":\"Work laptop default editor is Zed.\"}",
           "schema_errors": [],
           "tool": "memory",
           "tool_accepts": true

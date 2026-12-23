@@ -4465,13 +4465,13 @@
         {
           "arguments": {
             "action": "remember",
-            "project_root": "/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-80c1366d3c014760a1c31f5e6bd88edf/workspace",
+            "project_root": "/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-80c1366d3c014760a1c31f5e6bd88edf/workspace",
             "scope": "project",
             "state": "confirmed",
             "text": "Remind me one day before my sister Elif's birthday (June 10) to buy her a gift."
           },
           "json_ok": true,
-          "raw_arguments": "{\"action\":\"remember\",\"project_root\":\"/var/folders/5d/z2qlw0fs4zx_cq2gtfwbp_dr0000gn/T/pivon-eval-80c1366d3c014760a1c31f5e6bd88edf/workspace\",\"scope\":\"project\",\"state\":\"confirmed\",\"text\":\"Remind me one day before my sister Elif's birthday (June 10) to buy her a gift.\"}",
+          "raw_arguments": "{\"action\":\"remember\",\"project_root\":\"/var/folders/xx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/T/pivon-eval-80c1366d3c014760a1c31f5e6bd88edf/workspace\",\"scope\":\"project\",\"state\":\"confirmed\",\"text\":\"Remind me one day before my sister Elif's birthday (June 10) to buy her a gift.\"}",
           "schema_errors": [],
           "tool": "memory",
           "tool_accepts": false
