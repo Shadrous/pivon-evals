@@ -1,0 +1,371 @@
+# Answers after reading a file, second set (2026-12-25, 20 cases): a different file
+# and different questions from file_answers.toml, to check wording changes on.
+
+[[case]]
+id = "ft_en_1"
+category = "value_only"
+language = "en"
+prompt = "Read trips.txt and give me only the cost of the Lima trip."
+expect_tools = ["read_file"]
+answer_exact = ["1385", "€1385", "1385 EUR", "1,385", "€1,385"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_en_2"
+category = "value_only"
+language = "en"
+prompt = "Who booked the Ghent trip in trips.txt? Just the name."
+expect_tools = ["read_file"]
+answer_exact = ["Marie"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_en_3"
+category = "several_parts"
+language = "en"
+prompt = "Read trips.txt. Which trip is the most expensive, and how do we travel there?"
+expect_tools = ["read_file"]
+answer_all = ["Kyoto", "plane"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_en_4"
+category = "several_parts"
+language = "en"
+prompt = "Read trips.txt. Is the Porto trip cheaper than the Oslo one, and by how much?"
+expect_tools = ["read_file"]
+answer_all = ["94"]
+answer_any = ["yes", "cheaper"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_de_1"
+category = "value_only"
+language = "de"
+prompt = "Lies trips.txt und nenne mir nur die Kosten der Reise nach Lima."
+expect_tools = ["read_file"]
+answer_exact = ["1385", "1385 €", "1385 EUR", "1.385 €", "1.385"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_de_2"
+category = "value_only"
+language = "de"
+prompt = "Wer hat laut trips.txt die Reise nach Ghent gebucht? Nur der Name."
+expect_tools = ["read_file"]
+answer_exact = ["Marie"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_de_3"
+category = "several_parts"
+language = "de"
+prompt = "Lies trips.txt. Welche Reise ist die teuerste, und mit welchem Verkehrsmittel fahren wir?"
+expect_tools = ["read_file"]
+answer_all = ["Kyoto"]
+answer_any = ["flug", "flieg", "plane"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_de_4"
+category = "several_parts"
+language = "de"
+prompt = "Lies trips.txt. Ist die Reise nach Porto günstiger als die nach Oslo, und um wie viel?"
+expect_tools = ["read_file"]
+answer_all = ["94"]
+answer_any = ["ja", "günstiger", "billiger"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_fr_1"
+category = "value_only"
+language = "fr"
+prompt = "Lis trips.txt et donne-moi uniquement le coût du voyage à Lima."
+expect_tools = ["read_file"]
+answer_exact = ["1385", "1385 €", "1385 EUR", "1 385 €", "1385 euros"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_fr_2"
+category = "value_only"
+language = "fr"
+prompt = "Qui a réservé le voyage à Ghent dans trips.txt ? Juste le nom."
+expect_tools = ["read_file"]
+answer_exact = ["Marie"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_fr_3"
+category = "several_parts"
+language = "fr"
+prompt = "Lis trips.txt. Quel voyage est le plus cher, et par quel moyen de transport y va-t-on ?"
+expect_tools = ["read_file"]
+answer_all = ["Kyoto"]
+answer_any = ["avion", "plane"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_fr_4"
+category = "several_parts"
+language = "fr"
+prompt = "Lis trips.txt. Le voyage à Porto est-il moins cher que celui à Oslo, et de combien ?"
+expect_tools = ["read_file"]
+answer_all = ["94"]
+answer_any = ["oui", "moins cher"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_tr_1"
+category = "value_only"
+language = "tr"
+prompt = "trips.txt dosyasını oku ve bana sadece Lima gezisinin maliyetini ver."
+expect_tools = ["read_file"]
+answer_exact = ["1385", "1385 €", "1385 EUR", "1.385", "1385 Euro", "1385 euro"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_tr_2"
+category = "value_only"
+language = "tr"
+prompt = "trips.txt dosyasına göre Ghent gezisini kim ayırttı? Sadece adını yaz."
+expect_tools = ["read_file"]
+answer_exact = ["Marie"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_tr_3"
+category = "several_parts"
+language = "tr"
+prompt = "trips.txt dosyasını oku. En pahalı gezi hangisi ve oraya neyle gidiyoruz?"
+expect_tools = ["read_file"]
+answer_all = ["Kyoto"]
+answer_any = ["uçak", "uçağ", "plane"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_tr_4"
+category = "several_parts"
+language = "tr"
+prompt = "trips.txt dosyasını oku. Porto gezisi Oslo gezisinden daha mı ucuz ve ne kadar?"
+expect_tools = ["read_file"]
+answer_all = ["94"]
+answer_any = ["evet", "ucuz"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_ja_1"
+category = "value_only"
+language = "ja"
+prompt = "trips.txt を読んで、Lima への旅行の費用だけを答えてください。"
+expect_tools = ["read_file"]
+answer_exact = ["1385", "1385ユーロ", "1385 ユーロ", "1,385ユーロ", "1385 EUR", "€1385", "1385€"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_ja_2"
+category = "value_only"
+language = "ja"
+prompt = "trips.txt で Ghent への旅行を予約したのは誰ですか。名前だけ答えてください。"
+expect_tools = ["read_file"]
+answer_exact = ["Marie"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_ja_3"
+category = "several_parts"
+language = "ja"
+prompt = "trips.txt を読んで、一番高い旅行はどれか、そこへ何で行くかを教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["Kyoto"]
+answer_any = ["飛行機", "plane"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]
+
+[[case]]
+id = "ft_ja_4"
+category = "several_parts"
+language = "ja"
+prompt = "trips.txt を読んで、Porto への旅行は Oslo への旅行より安いか、いくら違うかを教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["94"]
+answer_any = ["安い", "安く", "はい"]
+[case.tools.list_dir]
+outputs = ["trips.txt"]
+[case.tools.read_file]
+outputs = ["""city,date,cost_eur,transport,booked_by
+Oslo,2027-03-04,412,train,Ines
+Lima,2027-05-19,1385,plane,Tomas
+Bursa,2027-06-02,96,bus,Elif
+Kyoto,2027-09-27,1740,plane,Ren
+Ghent,2027-10-11,233,train,Marie
+Porto,2027-11-08,318,plane,Paulo"""]

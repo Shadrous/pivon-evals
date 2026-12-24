@@ -77,6 +77,9 @@ struct Case {
     expect_args: HashMap<String, Map<String, Value>>,
     #[serde(default)]
     answer_any: Vec<String>,
+    /// The whole answer, without surrounding spaces, is one of these.
+    #[serde(default)]
+    answer_exact: Vec<String>,
     #[serde(default)]
     answer_number_forms: Vec<String>,
     #[serde(skip)]
@@ -713,6 +716,7 @@ impl CaseOutcome {
         }
         if [
             "answer_any",
+            "answer_exact",
             "answer_number_forms",
             "answer_all",
             "answer_all_groups",
@@ -915,6 +919,12 @@ fn evaluate_answer(
             case.answer_any
                 .iter()
                 .any(|want| contains_ci(answer, &expand_dates_at(want, today))),
+        );
+    }
+    if !case.answer_exact.is_empty() {
+        checks.insert(
+            "answer_exact",
+            case.answer_exact.iter().any(|want| answer.trim() == want),
         );
     }
     if !case.answer_number_forms.is_empty() {

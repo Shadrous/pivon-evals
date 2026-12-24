@@ -1,0 +1,773 @@
+# Answers after reading a file (2026-12-25, 40 cases). Half ask for one bare value
+# in five languages; half have several parts, a yes/no with a reason, or a
+# short explanation, which a bare value does not answer.
+
+[[case]]
+id = "fa_value_en_1"
+category = "value_only"
+language = "en"
+prompt = "Read memo.txt. What is the current code for T16? Return just the code."
+expect_tools = ["read_file"]
+answer_exact = ["55186"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,21771,43913,881,274
+T11,50234,32163,753,181
+T12,55771,86755,360,743
+T13,10100,65226,561,908
+T14,63476,21896,348,703
+T15,35741,89730,307,381
+T16,61803,55186,548,298
+T17,69604,11629,705,288"""]
+
+[[case]]
+id = "fa_value_en_2"
+category = "value_only"
+language = "en"
+prompt = "Read memo.txt. What is the sum of both counts for T17? Return only the number."
+expect_tools = ["read_file"]
+answer_exact = ["419"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,41777,85609,393,812
+T11,74591,81300,627,402
+T12,33394,10406,590,171
+T13,17010,53298,685,417
+T14,40589,79029,928,219
+T15,54909,49112,233,453
+T16,74614,49014,923,882
+T17,44438,32131,255,164"""]
+
+[[case]]
+id = "fa_value_en_3"
+category = "value_only"
+language = "en"
+prompt = "Read memo.txt. What is the current code for T14? Return just the code."
+expect_tools = ["read_file"]
+answer_exact = ["77926"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,75915,15236,379,559
+T11,83220,81709,867,854
+T12,82130,98335,970,897
+T13,57463,38200,530,356
+T14,38230,77926,277,817
+T15,83809,85669,828,124
+T16,66316,43936,741,217
+T17,94874,31814,638,855"""]
+
+[[case]]
+id = "fa_value_en_4"
+category = "value_only"
+language = "en"
+prompt = "Read memo.txt. What is the sum of both counts for T16? Return only the number."
+expect_tools = ["read_file"]
+answer_exact = ["1339"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,50880,49596,733,604
+T11,23261,62625,271,254
+T12,22268,24853,810,233
+T13,49039,76215,169,675
+T14,40872,69514,222,996
+T15,85002,17501,759,438
+T16,53674,53050,911,428
+T17,63223,88815,298,944"""]
+
+[[case]]
+id = "fa_value_de_1"
+category = "value_only"
+language = "de"
+prompt = "Lies memo.txt. Wie lautet der aktuelle Code für T10? Antworte nur mit dem Code."
+expect_tools = ["read_file"]
+answer_exact = ["91667"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,42603,91667,573,486
+T11,52803,78412,452,834
+T12,64969,39006,490,891
+T13,63692,38249,735,677
+T14,92295,71382,937,643
+T15,55471,97690,202,281
+T16,59212,28226,455,402
+T17,35884,21284,185,855"""]
+
+[[case]]
+id = "fa_value_de_2"
+category = "value_only"
+language = "de"
+prompt = "Lies memo.txt. Wie groß ist die Summe beider Anzahlen für T10? Antworte nur mit der Zahl."
+expect_tools = ["read_file"]
+answer_exact = ["1776"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,61311,57897,984,792
+T11,68129,10871,656,513
+T12,10266,26647,352,315
+T13,78061,20990,811,878
+T14,25479,88948,645,928
+T15,74133,67356,335,844
+T16,88323,51347,594,372
+T17,51966,79724,613,786"""]
+
+[[case]]
+id = "fa_value_de_3"
+category = "value_only"
+language = "de"
+prompt = "Lies memo.txt. Wie lautet der aktuelle Code für T11? Antworte nur mit dem Code."
+expect_tools = ["read_file"]
+answer_exact = ["98435"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,25398,11372,552,749
+T11,99604,98435,581,117
+T12,46274,60338,325,661
+T13,93217,98759,216,163
+T14,53786,61780,538,198
+T15,23501,27629,755,303
+T16,24151,99899,478,862
+T17,64986,96838,767,739"""]
+
+[[case]]
+id = "fa_value_de_4"
+category = "value_only"
+language = "de"
+prompt = "Lies memo.txt. Wie groß ist die Summe beider Anzahlen für T16? Antworte nur mit der Zahl."
+expect_tools = ["read_file"]
+answer_exact = ["1537"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,75477,26953,798,404
+T11,37874,83853,158,517
+T12,40455,61754,212,264
+T13,94059,89261,801,265
+T14,90919,19575,709,516
+T15,61864,27341,400,250
+T16,73490,88971,943,594
+T17,23084,92263,663,604"""]
+
+[[case]]
+id = "fa_value_fr_1"
+category = "value_only"
+language = "fr"
+prompt = "Lis memo.txt. Quel est le code actuel pour T16 ? Réponds uniquement par le code."
+expect_tools = ["read_file"]
+answer_exact = ["44914"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,52770,98850,350,335
+T11,76297,63126,978,396
+T12,18302,37045,476,498
+T13,92764,41291,655,439
+T14,20262,75828,538,619
+T15,20840,59434,745,613
+T16,43913,44914,373,630
+T17,84726,49571,963,614"""]
+
+[[case]]
+id = "fa_value_fr_2"
+category = "value_only"
+language = "fr"
+prompt = "Lis memo.txt. Quelle est la somme des deux quantités pour T17 ? Réponds uniquement par le nombre."
+expect_tools = ["read_file"]
+answer_exact = ["965"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,22799,93342,521,591
+T11,70965,12954,512,334
+T12,86128,26183,770,280
+T13,44614,69436,508,937
+T14,12635,53485,359,498
+T15,66878,59066,619,151
+T16,21600,78530,421,964
+T17,30597,67921,182,783"""]
+
+[[case]]
+id = "fa_value_fr_3"
+category = "value_only"
+language = "fr"
+prompt = "Lis memo.txt. Quel est le code actuel pour T10 ? Réponds uniquement par le code."
+expect_tools = ["read_file"]
+answer_exact = ["63588"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,12713,63588,442,239
+T11,90535,70989,486,429
+T12,28821,97476,839,776
+T13,81720,56951,181,345
+T14,92430,51604,953,728
+T15,50647,34120,728,309
+T16,92145,53869,782,494
+T17,30802,92305,761,242"""]
+
+[[case]]
+id = "fa_value_fr_4"
+category = "value_only"
+language = "fr"
+prompt = "Lis memo.txt. Quelle est la somme des deux quantités pour T17 ? Réponds uniquement par le nombre."
+expect_tools = ["read_file"]
+answer_exact = ["1114"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,41651,80721,995,747
+T11,58962,17615,150,417
+T12,51817,90668,436,868
+T13,18375,72026,930,861
+T14,26402,98243,586,366
+T15,97219,25925,341,714
+T16,80834,49194,965,654
+T17,78922,75108,335,779"""]
+
+[[case]]
+id = "fa_value_tr_1"
+category = "value_only"
+language = "tr"
+prompt = "memo.txt dosyasını oku. T10 için güncel kod nedir? Sadece kodu ver."
+expect_tools = ["read_file"]
+answer_exact = ["25393"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,80278,25393,250,538
+T11,13235,14648,132,728
+T12,82908,24689,415,527
+T13,13206,28374,328,748
+T14,76983,68806,910,537
+T15,91737,44844,703,662
+T16,83850,91862,277,206
+T17,82045,63949,485,883"""]
+
+[[case]]
+id = "fa_value_tr_2"
+category = "value_only"
+language = "tr"
+prompt = "memo.txt dosyasını oku. T13 için iki sayının toplamı nedir? Yalnızca sayıyı ver."
+expect_tools = ["read_file"]
+answer_exact = ["1027"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,90043,19991,568,512
+T11,10188,11485,254,455
+T12,10393,40844,435,809
+T13,24511,21051,269,758
+T14,66442,23185,248,247
+T15,13906,42689,416,582
+T16,13830,98114,201,253
+T17,63185,76425,942,712"""]
+
+[[case]]
+id = "fa_value_tr_3"
+category = "value_only"
+language = "tr"
+prompt = "memo.txt dosyasını oku. T10 için güncel kod nedir? Sadece kodu ver."
+expect_tools = ["read_file"]
+answer_exact = ["37227"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,32773,37227,941,611
+T11,59397,73088,362,554
+T12,65159,79224,990,155
+T13,13879,47880,332,468
+T14,87144,79866,264,877
+T15,65379,69093,301,984
+T16,67343,55536,107,144
+T17,24603,46247,439,626"""]
+
+[[case]]
+id = "fa_value_tr_4"
+category = "value_only"
+language = "tr"
+prompt = "memo.txt dosyasını oku. T12 için iki sayının toplamı nedir? Yalnızca sayıyı ver."
+expect_tools = ["read_file"]
+answer_exact = ["666"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,20366,78064,223,702
+T11,32314,72347,859,908
+T12,83135,94924,488,178
+T13,95636,72769,502,504
+T14,70869,27006,843,651
+T15,46154,29667,960,104
+T16,32195,53929,851,722
+T17,83432,46708,484,356"""]
+
+[[case]]
+id = "fa_value_ja_1"
+category = "value_only"
+language = "ja"
+prompt = "memo.txt を読んで、T16 の現在のコードだけを答えてください。"
+expect_tools = ["read_file"]
+answer_exact = ["43483"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,79261,29297,452,600
+T11,37648,29674,832,655
+T12,79408,91169,733,935
+T13,56034,52026,230,625
+T14,16218,94612,330,830
+T15,54917,93939,157,395
+T16,37235,43483,746,292
+T17,35054,99424,117,432"""]
+
+[[case]]
+id = "fa_value_ja_2"
+category = "value_only"
+language = "ja"
+prompt = "memo.txt を読んで、T13 の2つの個数の合計を数字だけで答えてください。"
+expect_tools = ["read_file"]
+answer_exact = ["758"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,44112,56308,540,168
+T11,45566,82229,466,746
+T12,27819,42043,239,799
+T13,68234,99437,231,527
+T14,93760,70445,532,647
+T15,96064,78113,610,907
+T16,79003,49020,937,201
+T17,58100,47936,452,279"""]
+
+[[case]]
+id = "fa_value_ja_3"
+category = "value_only"
+language = "ja"
+prompt = "memo.txt を読んで、T16 の現在のコードだけを答えてください。"
+expect_tools = ["read_file"]
+answer_exact = ["24787"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,58402,68838,428,808
+T11,24029,59207,872,670
+T12,46364,58181,549,728
+T13,32292,56107,882,877
+T14,21889,82592,426,712
+T15,33625,26794,752,837
+T16,17560,24787,822,764
+T17,50124,69541,891,465"""]
+
+[[case]]
+id = "fa_value_ja_4"
+category = "value_only"
+language = "ja"
+prompt = "memo.txt を読んで、T14 の2つの個数の合計を数字だけで答えてください。"
+expect_tools = ["read_file"]
+answer_exact = ["1280"]
+[case.tools.list_dir]
+outputs = ["memo.txt"]
+[case.tools.read_file]
+outputs = ["""id,old_code,current_code,count1,count2
+T10,26235,68231,692,476
+T11,38143,87354,105,948
+T12,88696,55056,762,922
+T13,57171,51518,220,854
+T14,16408,47275,665,615
+T15,15375,44900,266,538
+T16,96762,63001,681,984
+T17,64673,44219,282,830"""]
+
+[[case]]
+id = "fa_parts_en_1"
+category = "several_parts"
+language = "en"
+prompt = "Read stock.txt. Can we ship an order of 114 C5-clips from the North shelf, and how many would be left over or missing?"
+expect_tools = ["read_file"]
+answer_all = ["37"]
+answer_any = ["yes", "can ship", "enough", "can fulfil", "can fulfill", "left over"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+West | R7-valves | 977 | Selim
+Lower | K2-filters | 428 | Marta
+East | M8-bolts | 776 | Johan
+South | A4-labels | 550 | Aiko
+Upper | P3-hinges | 903 | Deniz
+North | C5-clips | 151 | Claire"""]
+
+[[case]]
+id = "fa_parts_en_2"
+category = "several_parts"
+language = "en"
+prompt = "Read stock.txt. How many A4-labels are on the Lower shelf, and who counted them last?"
+expect_tools = ["read_file"]
+answer_all = ["637", "Selim"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+South | K2-filters | 215 | Johan
+East | R7-valves | 588 | Deniz
+West | C5-clips | 168 | Marta
+Upper | P3-hinges | 478 | Claire
+North | M8-bolts | 398 | Aiko
+Lower | A4-labels | 637 | Selim"""]
+
+[[case]]
+id = "fa_parts_en_3"
+category = "several_parts"
+language = "en"
+prompt = "Read stock.txt. Can we ship an order of 275 K2-filters from the West shelf, and how many would be left over or missing?"
+expect_tools = ["read_file"]
+answer_all = ["24"]
+answer_any = ["no", "not enough", "cannot", "can't", "short", "missing"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+West | K2-filters | 251 | Marta
+Upper | P3-hinges | 362 | Deniz
+East | M8-bolts | 710 | Claire
+South | R7-valves | 238 | Johan
+North | A4-labels | 530 | Aiko
+Lower | C5-clips | 478 | Selim"""]
+
+[[case]]
+id = "fa_parts_en_4"
+category = "several_parts"
+language = "en"
+prompt = "Read stock.txt. How many A4-labels are on the East shelf, and who counted them last?"
+expect_tools = ["read_file"]
+answer_all = ["228", "Selim"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+Lower | K2-filters | 869 | Johan
+East | A4-labels | 228 | Selim
+South | P3-hinges | 472 | Deniz
+West | M8-bolts | 897 | Marta
+Upper | C5-clips | 212 | Claire
+North | R7-valves | 616 | Aiko"""]
+
+[[case]]
+id = "fa_parts_de_1"
+category = "several_parts"
+language = "de"
+prompt = "Lies stock.txt. Reicht der Bestand an A4-labels im Regal Upper für eine Bestellung von 881 Stück, und wie viele bleiben übrig oder fehlen?"
+expect_tools = ["read_file"]
+answer_all = ["94"]
+answer_any = ["ja", "reicht", "ausreich", "genug", "übrig"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+Upper | A4-labels | 975 | Marta
+Lower | C5-clips | 452 | Selim
+East | M8-bolts | 704 | Claire
+West | K2-filters | 339 | Aiko
+North | R7-valves | 608 | Deniz
+South | P3-hinges | 465 | Johan"""]
+
+[[case]]
+id = "fa_parts_de_2"
+category = "several_parts"
+language = "de"
+prompt = "Lies stock.txt. Wie viele M8-bolts liegen im Regal Upper, und wer hat sie zuletzt gezählt?"
+expect_tools = ["read_file"]
+answer_all = ["337", "Claire"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+West | K2-filters | 293 | Selim
+Upper | M8-bolts | 337 | Claire
+East | C5-clips | 254 | Johan
+North | P3-hinges | 347 | Aiko
+South | A4-labels | 145 | Marta
+Lower | R7-valves | 833 | Deniz"""]
+
+[[case]]
+id = "fa_parts_de_3"
+category = "several_parts"
+language = "de"
+prompt = "Lies stock.txt. Reicht der Bestand an C5-clips im Regal East für eine Bestellung von 420 Stück, und wie viele bleiben übrig oder fehlen?"
+expect_tools = ["read_file"]
+answer_all = ["71"]
+answer_any = ["nein", "nicht", "fehlen"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+Lower | R7-valves | 695 | Johan
+North | P3-hinges | 374 | Aiko
+East | C5-clips | 349 | Deniz
+West | A4-labels | 414 | Marta
+Upper | M8-bolts | 603 | Claire
+South | K2-filters | 941 | Selim"""]
+
+[[case]]
+id = "fa_parts_de_4"
+category = "several_parts"
+language = "de"
+prompt = "Lies stock.txt. Wie viele M8-bolts liegen im Regal North, und wer hat sie zuletzt gezählt?"
+expect_tools = ["read_file"]
+answer_all = ["516", "Deniz"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+West | P3-hinges | 622 | Selim
+East | K2-filters | 836 | Claire
+North | M8-bolts | 516 | Deniz
+Upper | R7-valves | 962 | Johan
+South | A4-labels | 350 | Aiko
+Lower | C5-clips | 415 | Marta"""]
+
+[[case]]
+id = "fa_parts_fr_1"
+category = "several_parts"
+language = "fr"
+prompt = "Lis stock.txt. Peut-on livrer 402 M8-bolts depuis le rayon South, et combien en restera-t-il ou en manquera-t-il ?"
+expect_tools = ["read_file"]
+answer_all = ["71"]
+answer_any = ["oui", "peut", "suffi", "restera"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+South | M8-bolts | 473 | Claire
+Lower | P3-hinges | 413 | Selim
+North | C5-clips | 663 | Aiko
+West | K2-filters | 274 | Deniz
+Upper | R7-valves | 157 | Johan
+East | A4-labels | 159 | Marta"""]
+
+[[case]]
+id = "fa_parts_fr_2"
+category = "several_parts"
+language = "fr"
+prompt = "Lis stock.txt. Combien de R7-valves y a-t-il au rayon West, et qui les a comptés en dernier ?"
+expect_tools = ["read_file"]
+answer_all = ["936", "Marta"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+Lower | K2-filters | 458 | Johan
+East | M8-bolts | 137 | Aiko
+North | P3-hinges | 176 | Selim
+South | C5-clips | 434 | Deniz
+West | R7-valves | 936 | Marta
+Upper | A4-labels | 629 | Claire"""]
+
+[[case]]
+id = "fa_parts_fr_3"
+category = "several_parts"
+language = "fr"
+prompt = "Lis stock.txt. Peut-on livrer 726 P3-hinges depuis le rayon West, et combien en restera-t-il ou en manquera-t-il ?"
+expect_tools = ["read_file"]
+answer_all = ["79"]
+answer_any = ["non", "pas", "manqu"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+Upper | C5-clips | 928 | Claire
+North | K2-filters | 701 | Deniz
+Lower | R7-valves | 483 | Johan
+East | M8-bolts | 945 | Aiko
+West | P3-hinges | 647 | Selim
+South | A4-labels | 666 | Marta"""]
+
+[[case]]
+id = "fa_parts_fr_4"
+category = "several_parts"
+language = "fr"
+prompt = "Lis stock.txt. Combien de R7-valves y a-t-il au rayon North, et qui les a comptés en dernier ?"
+expect_tools = ["read_file"]
+answer_all = ["438", "Selim"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+North | R7-valves | 438 | Selim
+Lower | P3-hinges | 248 | Aiko
+West | A4-labels | 248 | Johan
+South | M8-bolts | 444 | Deniz
+Upper | K2-filters | 278 | Marta
+East | C5-clips | 907 | Claire"""]
+
+[[case]]
+id = "fa_parts_tr_1"
+category = "several_parts"
+language = "tr"
+prompt = "stock.txt dosyasını oku. Lower rafındaki K2-filters ile 432 adetlik bir siparişi karşılayabilir miyiz ve kaç adet artar ya da eksik kalır?"
+expect_tools = ["read_file"]
+answer_all = ["83"]
+answer_any = ["evet", "karşılayabil", "yeterli", "artar"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+East | M8-bolts | 563 | Johan
+North | R7-valves | 465 | Marta
+South | P3-hinges | 936 | Aiko
+Lower | K2-filters | 515 | Selim
+Upper | A4-labels | 144 | Claire
+West | C5-clips | 593 | Deniz"""]
+
+[[case]]
+id = "fa_parts_tr_2"
+category = "several_parts"
+language = "tr"
+prompt = "stock.txt dosyasını oku. North rafında kaç K2-filters var ve onları en son kim saymış?"
+expect_tools = ["read_file"]
+answer_all = ["792", "Claire"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+West | C5-clips | 477 | Aiko
+North | K2-filters | 792 | Claire
+Lower | M8-bolts | 405 | Johan
+South | A4-labels | 437 | Selim
+Upper | R7-valves | 237 | Deniz
+East | P3-hinges | 956 | Marta"""]
+
+[[case]]
+id = "fa_parts_tr_3"
+category = "several_parts"
+language = "tr"
+prompt = "stock.txt dosyasını oku. Upper rafındaki C5-clips ile 861 adetlik bir siparişi karşılayabilir miyiz ve kaç adet artar ya da eksik kalır?"
+expect_tools = ["read_file"]
+answer_all = ["67"]
+answer_any = ["hayır", "yetersiz", "yeterli değil", "karşılayam", "eksik"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+South | A4-labels | 964 | Deniz
+West | R7-valves | 786 | Marta
+Upper | C5-clips | 794 | Aiko
+East | K2-filters | 663 | Claire
+North | M8-bolts | 310 | Selim
+Lower | P3-hinges | 908 | Johan"""]
+
+[[case]]
+id = "fa_parts_tr_4"
+category = "several_parts"
+language = "tr"
+prompt = "stock.txt dosyasını oku. East rafında kaç A4-labels var ve onları en son kim saymış?"
+expect_tools = ["read_file"]
+answer_all = ["611", "Marta"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+Lower | R7-valves | 197 | Aiko
+Upper | M8-bolts | 868 | Deniz
+West | C5-clips | 667 | Johan
+North | P3-hinges | 197 | Selim
+East | A4-labels | 611 | Marta
+South | K2-filters | 152 | Claire"""]
+
+[[case]]
+id = "fa_parts_ja_1"
+category = "several_parts"
+language = "ja"
+prompt = "stock.txt を読んで、Upper の棚の K2-filters で 556 個の注文に応えられるか、何個余るか足りないかを教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["92"]
+answer_any = ["はい", "応えられます", "足ります", "可能", "余り", "対応できます"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+North | A4-labels | 817 | Marta
+Lower | R7-valves | 299 | Aiko
+East | P3-hinges | 553 | Selim
+Upper | K2-filters | 648 | Claire
+West | M8-bolts | 311 | Deniz
+South | C5-clips | 315 | Johan"""]
+
+[[case]]
+id = "fa_parts_ja_2"
+category = "several_parts"
+language = "ja"
+prompt = "stock.txt を読んで、North の棚に R7-valves が何個あるか、最後に数えたのは誰かを教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["133", "Selim"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+East | M8-bolts | 745 | Johan
+West | P3-hinges | 295 | Claire
+South | K2-filters | 261 | Deniz
+North | R7-valves | 133 | Selim
+Upper | A4-labels | 319 | Aiko
+Lower | C5-clips | 248 | Marta"""]
+
+[[case]]
+id = "fa_parts_ja_3"
+category = "several_parts"
+language = "ja"
+prompt = "stock.txt を読んで、South の棚の A4-labels で 601 個の注文に応えられるか、何個余るか足りないかを教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["62"]
+answer_any = ["いいえ", "応えられません", "足りません", "不足", "できません"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+East | R7-valves | 212 | Aiko
+North | M8-bolts | 314 | Johan
+West | P3-hinges | 578 | Selim
+Lower | C5-clips | 660 | Marta
+Upper | K2-filters | 432 | Deniz
+South | A4-labels | 539 | Claire"""]
+
+[[case]]
+id = "fa_parts_ja_4"
+category = "several_parts"
+language = "ja"
+prompt = "stock.txt を読んで、Lower の棚に K2-filters が何個あるか、最後に数えたのは誰かを教えてください。"
+expect_tools = ["read_file"]
+answer_all = ["584", "Selim"]
+[case.tools.list_dir]
+outputs = ["stock.txt"]
+[case.tools.read_file]
+outputs = ["""shelf | item | count | last counted by
+South | P3-hinges | 201 | Marta
+East | M8-bolts | 769 | Johan
+Lower | K2-filters | 584 | Selim
+North | A4-labels | 862 | Deniz
+West | C5-clips | 272 | Aiko
+Upper | R7-valves | 142 | Claire"""]
