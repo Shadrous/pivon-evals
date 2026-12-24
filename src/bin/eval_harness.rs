@@ -322,6 +322,16 @@ impl Tool for CannedTool {
     }
     async fn execute_result(&self, args: Value) -> Result<ToolExecutionResult> {
         let query = args["query"].as_str().unwrap_or_default().to_string();
+        if self.inner.name() == "search" {
+            use pivon_tools::page_reader;
+            if let Some(link) = page_reader::links(&query).first() {
+                // Opening a link reads that page, as the live tool does.
+                let html = self.pages.get(*link).with_context(|| {
+                    format!("The page {link} could not be read: page returned HTTP 404")
+                })?;
+                return Ok(page_reader::opened_page(link, html, &query));
+            }
+        }
         let mut output = self.execute(args).await?;
         // Live search attaches SourceEvidence for the numbered findings; the
         // canned search fixtures carry the same evidence parsed from the text.
@@ -550,21 +560,23 @@ fn fixture_sources(output: &str) -> Vec<SourceEvidence> {
 /// A fixture that no longer matches the app's layout must stop the run, not
 /// quietly score every model as wrong.
 fn check_fixtures(case: &Case) -> Result<()> {
-    let Some(search) = case.tools.get("search") else {
-        return Ok(());
-    };
-    let sources: Vec<_> = search
-        .outputs
+    let outputs = case
+        .tools
+        .get("search")
+        .map_or(&[][..], |search| &search.outputs);
+    let sources: Vec<_> = outputs
         .iter()
         .flat_map(|output| fixture_sources(output))
         .collect();
     for url in case.pages.keys() {
-        if !sources.iter().any(|source| &source.url == url) {
+        let given = std::iter::once(&case.prompt)
+            .chain(case.history.iter().map(|turn| &turn.content))
+            .any(|text| text.contains(url.as_str()));
+        if !given && !sources.iter().any(|source| &source.url == url) {
             bail!("{}: no search result has the page {url}", case.id);
         }
     }
-    let links = search
-        .outputs
+    let links = outputs
         .iter()
         .map(|output| output.matches("://").count())
         .sum::<usize>();
