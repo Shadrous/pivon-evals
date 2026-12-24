@@ -112,6 +112,9 @@ struct Case {
     /// reader's excerpts from it unless `--no-page-reading` is given.
     #[serde(default)]
     pages: HashMap<String, String>,
+    /// Documents `search` looks through when it has no fixture of its own.
+    #[serde(default)]
+    corpus: Vec<Document>,
     /// Optional workspace files written into `config.resolve_project_folder()`
     /// before the case runs (used by real `compute(table)` file lookups).
     #[serde(default)]
@@ -147,6 +150,63 @@ struct ExternalToolFixture {
     outputs: Vec<String>,
     #[serde(default)]
     mutating: bool,
+    /// The tool's JSON schema, as JSON text.
+    parameters: Option<String>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+struct Document {
+    title: String,
+    text: String,
+}
+
+impl Document {
+    fn url(&self) -> String {
+        format!(
+            "https://en.wikipedia.org/wiki/{}",
+            self.title.replace(' ', "_")
+        )
+    }
+}
+
+/// The five documents that share the most words with the query, as live
+/// search would list them.
+fn search_corpus(corpus: &[Document], query: &str) -> String {
+    let words = |text: &str| -> std::collections::HashSet<String> {
+        text.to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|word| word.chars().count() > 2)
+            .map(str::to_string)
+            .collect()
+    };
+    let asked = words(query);
+    let mut ranked: Vec<(usize, &Document)> = corpus
+        .iter()
+        .map(|document| {
+            let title = words(&document.title).intersection(&asked).count();
+            let text = words(&document.text).intersection(&asked).count();
+            (2 * title + text, document)
+        })
+        .filter(|(score, _)| *score > 0)
+        .collect();
+    ranked.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
+    if ranked.is_empty() {
+        return format!("No eligible source findings were found for '{query}'.");
+    }
+    let findings: Vec<String> = ranked
+        .iter()
+        .take(5)
+        .map(|(_, document)| {
+            let snippet: String = document.text.chars().take(160).collect();
+            format!(
+                "• **{}**\n  {snippet}\n  URL: {}",
+                document.title,
+                document.url()
+            )
+        })
+        .collect();
+    format!("Search Results for '{query}':\n\n{}", findings.join("\n\n"))
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -235,6 +295,7 @@ struct CannedTool {
     calls: Mutex<usize>,
     /// Page HTML by URL, read like live search results.
     pages: HashMap<String, String>,
+    corpus: Vec<Document>,
 }
 
 #[async_trait]
@@ -298,6 +359,10 @@ impl Tool for CannedTool {
         // Production tools reject malformed arguments before doing anything;
         // return the same error instead of a canned success.
         self.inner.mutation_for_args(&args)?;
+        if !self.corpus.is_empty() {
+            let query = args["query"].as_str().unwrap_or_default();
+            return Ok(search_corpus(&self.corpus, query));
+        }
         let index = {
             let mut calls = self.calls.lock().unwrap();
             let index = *calls;
@@ -322,6 +387,7 @@ struct CannedExternalTool {
     description: String,
     outputs: Vec<String>,
     mutating: bool,
+    parameters: Option<Value>,
     calls: Mutex<usize>,
 }
 
@@ -334,6 +400,9 @@ impl Tool for CannedExternalTool {
         &self.description
     }
     fn parameters_schema(&self) -> Value {
+        if let Some(parameters) = &self.parameters {
+            return parameters.clone();
+        }
         serde_json::json!({
             "type": "object",
             "properties": {
@@ -1143,9 +1212,21 @@ async fn run_case(
             outputs,
             calls: Mutex::new(0),
             pages: if tool.name() == "search" {
-                case.pages.clone()
+                let mut pages = case.pages.clone();
+                pages.extend(case.corpus.iter().map(|document| {
+                    (
+                        document.url(),
+                        format!("<main><p>{}</p></main>", document.text),
+                    )
+                }));
+                pages
             } else {
                 HashMap::new()
+            },
+            corpus: if tool.name() == "search" {
+                case.corpus.clone()
+            } else {
+                Vec::new()
             },
         }));
     }
@@ -1156,6 +1237,10 @@ async fn run_case(
             description: ext.description.clone(),
             outputs: ext.outputs.clone(),
             mutating: ext.mutating,
+            parameters: ext
+                .parameters
+                .as_deref()
+                .map(|text| serde_json::from_str(text).expect("parameters are JSON")),
             calls: Mutex::new(0),
         }));
     }
