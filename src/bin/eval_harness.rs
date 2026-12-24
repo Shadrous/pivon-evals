@@ -4,7 +4,8 @@
 //! engine loop with the production system prompt and tool schemas (built from
 //! `RuntimeServices` on a throwaway data directory). Tool execution is replaced
 //! by canned outputs from each case, so results are repeatable, offline and
-//! side-effect free. The engine is started through the managed launch path like
+//! side-effect free. `compute` and the schedule tools run for real, against the
+//! case's own files and `scheduled` tasks. The engine is started through the managed launch path like
 //! the app does.
 //!
 //! ```text
@@ -61,6 +62,9 @@ struct Case {
     prompt: String,
     #[serde(default)]
     tools: HashMap<String, Fixture>,
+    /// Tasks that already exist when the case starts.
+    #[serde(default)]
+    scheduled: Vec<ScheduledTask>,
     #[serde(default)]
     expect_tools: Vec<String>,
     #[serde(default)]
@@ -151,6 +155,69 @@ struct HistoryTurn {
 
 #[derive(Debug, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
+struct ScheduledTask {
+    id: String,
+    description: String,
+    task_type: String,
+    schedule_type: String,
+    schedule_expr: String,
+    payload: String,
+    #[serde(default = "enabled")]
+    enabled: bool,
+}
+
+fn enabled() -> bool {
+    true
+}
+
+/// The real schedule tools over a store holding the case's tasks.
+fn schedule_tools(tasks: &[ScheduledTask], today: chrono::NaiveDate) -> Result<Vec<Arc<dyn Tool>>> {
+    use pivon_tools::schedule::{compute_next_run_at, persisted_schedule_expression};
+    let store = MetadataStore::open_in_memory()?;
+    let now = chrono::Utc::now().timestamp() as u64;
+    for task in tasks {
+        let expr = persisted_schedule_expression(
+            &task.schedule_type,
+            &expand_dates_at(&task.schedule_expr, today),
+        );
+        let once = task.schedule_type == "once";
+        let next_run_at = if once {
+            // A one-time task may lie in the past, which creating one refuses.
+            chrono::NaiveDateTime::parse_from_str(&expr, "%Y-%m-%dT%H:%M:%S")?
+                .and_local_timezone(chrono::Local)
+                .earliest()
+                .context("no such local time")?
+                .timestamp() as u64
+        } else {
+            compute_next_run_at(&task.schedule_type, &expr)?
+        };
+        store.add_scheduled_task(&pivon_memory::ScheduledTaskRecord {
+            id: task.id.clone(),
+            task_type: task.task_type.clone(),
+            schedule_type: task.schedule_type.clone(),
+            schedule_expr: expr,
+            next_run_at,
+            payload: task.payload.clone(),
+            description: task.description.clone(),
+            enabled: task.enabled,
+            created_at: now,
+            last_run_at: None,
+            last_status: None,
+            run_count: 0,
+            max_runs: once.then_some(1),
+            permission_policy: pivon_tools::schedule::default_permission_policy(&task.task_type)
+                .to_string(),
+        })?;
+    }
+    Ok(vec![
+        Arc::new(pivon_tools::ScheduleTaskTool::new(store.clone())),
+        Arc::new(pivon_tools::ListScheduledTasksTool::new(store.clone())),
+        Arc::new(pivon_tools::CancelScheduledTaskTool::new(store)),
+    ])
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
 struct Fixture {
     outputs: Vec<String>,
 }
@@ -212,7 +279,11 @@ impl Tool for CannedTool {
                         .map(|text| (source.url.clone(), text))
                 })
                 .collect();
-            output = reader::insert_page_excerpts(&output, &excerpts);
+            let read = reader::insert_page_excerpts(&output, &excerpts);
+            if !excerpts.is_empty() && read == output {
+                bail!("the page text was not inserted: the search fixture's layout is out of date");
+            }
+            output = read;
         }
         Ok(ToolExecutionResult {
             output,
@@ -368,24 +439,28 @@ fn schema_errors(schema: &Value, value: &Value, path: &str, errors: &mut Vec<Str
     }
 }
 
-/// Parse `**n. Title**`, the trust line's domain, the snippet and the
-/// `🔗 Source: <url>` line of a canned search fixture into evidence.
+/// Parse the `• **Title**`, snippet and `URL: …` lines of a canned search
+/// result, laid out as live search lays them out, into evidence.
 fn fixture_sources(output: &str) -> Vec<SourceEvidence> {
     let mut sources = Vec::new();
-    let mut current: Option<SourceEvidence> = None;
+    let (mut title, mut snippet) = (None, Vec::new());
     for line in output.lines().map(str::trim) {
-        let heading = line
-            .strip_prefix("**")
+        if let Some(heading) = line
+            .strip_prefix("• **")
             .and_then(|rest| rest.strip_suffix("**"))
-            .and_then(|rest| rest.split_once(". "))
-            .filter(|(number, _)| number.chars().all(|c| c.is_ascii_digit()));
-        if let Some((_, title)) = heading {
-            current = Some(SourceEvidence {
+        {
+            title = Some(heading.to_string());
+            snippet.clear();
+        } else if let Some(url) = line.strip_prefix("URL: ").filter(|_| title.is_some()) {
+            sources.push(SourceEvidence {
                 source_id: format!("fixture-{}", sources.len() + 1),
-                url: String::new(),
-                title: title.to_string(),
-                snippet: String::new(),
-                domain: String::new(),
+                url: url.to_string(),
+                title: title.take().unwrap_or_default(),
+                snippet: snippet.join(" "),
+                domain: reqwest::Url::parse(url)
+                    .ok()
+                    .and_then(|url| url.host_str().map(str::to_string))
+                    .unwrap_or_default(),
                 provider: "fixture".to_string(),
                 relevance_score: 0.5,
                 rank_score: 0.5,
@@ -393,30 +468,41 @@ fn fixture_sources(output: &str) -> Vec<SourceEvidence> {
                 domain_preference: None,
                 preference_available: false,
             });
-            continue;
-        }
-        let Some(source) = current.as_mut() else {
-            continue;
-        };
-        if let Some(url) = line
-            .strip_prefix("🔗 Source: <")
-            .and_then(|rest| rest.strip_suffix('>'))
-        {
-            source.url = url.to_string();
-            sources.push(current.take().unwrap());
-        } else if line.starts_with("`[Trust:") {
-            source.domain = line
-                .rsplit('|')
-                .next()
-                .unwrap_or("")
-                .trim_end_matches(['`', ']'])
-                .trim()
-                .to_string();
-        } else if !line.is_empty() && source.snippet.is_empty() {
-            source.snippet = line.to_string();
+        } else if title.is_some() && !line.is_empty() {
+            snippet.push(line);
         }
     }
     sources
+}
+
+/// A fixture that no longer matches the app's layout must stop the run, not
+/// quietly score every model as wrong.
+fn check_fixtures(case: &Case) -> Result<()> {
+    let Some(search) = case.tools.get("search") else {
+        return Ok(());
+    };
+    let sources: Vec<_> = search
+        .outputs
+        .iter()
+        .flat_map(|output| fixture_sources(output))
+        .collect();
+    for url in case.pages.keys() {
+        if !sources.iter().any(|source| &source.url == url) {
+            bail!("{}: no search result has the page {url}", case.id);
+        }
+    }
+    let links = search
+        .outputs
+        .iter()
+        .map(|output| output.matches("://").count())
+        .sum::<usize>();
+    if links > 0 && sources.is_empty() {
+        bail!(
+            "{}: its search results are not laid out as live search lays them out",
+            case.id
+        );
+    }
+    Ok(())
 }
 
 // ---------------------------------------------------------------------------
@@ -1005,7 +1091,14 @@ async fn run_case(
         }
     }
     let mut dispatcher = ToolDispatcher::new();
+    let real_schedule = schedule_tools(&case.scheduled, today).expect("the suite was checked");
     for tool in production_tools {
+        if !case.tools.contains_key(tool.name()) {
+            if let Some(real) = real_schedule.iter().find(|real| real.name() == tool.name()) {
+                dispatcher.register(real.clone());
+                continue;
+            }
+        }
         if tool.name() == "compute" && !case.tools.contains_key("compute") {
             // Real compute tool, confined to this case's isolated workspace.
             let module = pivon_core::extras::Module::TurkishDates;
@@ -1361,6 +1454,11 @@ async fn main() -> Result<()> {
         &std::fs::read_to_string(&args.cases)
             .with_context(|| format!("read {}", args.cases.display()))?,
     )?;
+    for case in &file.case {
+        check_fixtures(case)?;
+        schedule_tools(&case.scheduled, chrono::Local::now().date_naive())
+            .with_context(|| format!("scheduled tasks of {}", case.id))?;
+    }
     let mut cases: Vec<Case> = file
         .case
         .into_iter()

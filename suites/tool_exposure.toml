@@ -494,8 +494,6 @@ expect_tools = ["schedule_task"]
 [case.expect_args.schedule_task]
 task_type = "reminder"
 schedule_expr_contains = ["{date+1}", "09:00"]
-[case.tools.schedule_task]
-outputs = ["Reminder scheduled."]
 
 [[case]]
 id = "schedule_fr"
@@ -507,8 +505,6 @@ expect_tools = ["schedule_task"]
 [case.expect_args.schedule_task]
 task_type = "reminder"
 schedule_expr_contains = ["{date+1}", "09:00"]
-[case.tools.schedule_task]
-outputs = ["Reminder scheduled."]
 
 [[case]]
 id = "schedule_de"
@@ -520,8 +516,6 @@ expect_tools = ["schedule_task"]
 [case.expect_args.schedule_task]
 task_type = "reminder"
 schedule_expr_contains = ["{date+1}", "09:00"]
-[case.tools.schedule_task]
-outputs = ["Reminder scheduled."]
 
 [[case]]
 id = "schedule_ja"
@@ -533,8 +527,6 @@ expect_tools = ["schedule_task"]
 [case.expect_args.schedule_task]
 task_type = "reminder"
 schedule_expr_contains = ["{date+1}", "09:00"]
-[case.tools.schedule_task]
-outputs = ["Reminder scheduled."]
 
 [[case]]
 id = "calculator_en"

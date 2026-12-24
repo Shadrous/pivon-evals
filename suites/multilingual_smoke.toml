@@ -12,8 +12,6 @@ language = "fr"
 prompt = "Rappelle-moi demain à 9h00 de vérifier les sauvegardes."
 expect_tools = ["schedule_task"]
 max_calls = 2
-[case.tools.schedule_task]
-outputs = ["Scheduled task created: id=task_fr, type=reminder."]
 
 [[case]]
 id = "smoke_de_read_file"
@@ -37,7 +35,12 @@ max_calls = 3
 [case.tools.read_file]
 outputs = ["Error code: ERR_902"]
 [case.tools.search]
-outputs = ["1. [Docs](https://example.org/902): ERR_902 means timeout."]
+outputs = ["""Search Results for 'ERR_902':
+
+• **Error codes**
+  ERR_902 means timeout.
+  URL: https://example.org/902
+"""]
 
 [[case]]
 id = "smoke_es_memory"

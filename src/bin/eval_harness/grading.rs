@@ -213,6 +213,7 @@ pub(super) fn contains_number(answer: &str, form: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::{check_fixtures, schedule_tools, CaseFile};
 
     #[test]
     fn accepts_only_whole_fixture_numbers() {
@@ -255,5 +256,24 @@ mod tests {
         let checks = rescore_case(&case, &row, None).unwrap();
         assert_eq!(checks.get("answer_all_groups"), Some(&true));
         assert_eq!(checks.get("max_calls"), Some(&false));
+    }
+
+    #[test]
+    fn every_suite_matches_the_layouts_the_app_prints() {
+        for entry in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/suites")).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|kind| kind != "toml") {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).unwrap();
+            if !text.contains("[[case]]") {
+                continue; // read by other programs
+            }
+            let file: CaseFile = toml::from_str(&text).unwrap();
+            for case in &file.case {
+                check_fixtures(case).unwrap();
+                schedule_tools(&case.scheduled, chrono::Local::now().date_naive()).unwrap();
+            }
+        }
     }
 }

@@ -17,14 +17,11 @@ expect_tools = ["search"]
 answer_any = ["14", "yağmur", "yagmur"]
 language = "tr"
 [case.tools.search]
-outputs = ["""### 🌐 Search & Trust Graph: `İstanbul hava durumu bugün`
+outputs = ["""Search Results for 'İstanbul hava durumu bugün':
 
-**Source Findings:**
-
-**1. İstanbul Hava Durumu - 13 Kasım 2026**
-`[Trust: 8.0/10 - Authoritative | mgm.gov.tr]`
-İstanbul için bugün öğleden sonra hafif yağmur bekleniyor. En yüksek sıcaklık 14°C, en düşük 9°C. Kuzeydoğu rüzgarı orta kuvvette.
-🔗 Source: <https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=Istanbul>
+• **İstanbul Hava Durumu - 13 Kasım 2026**
+  İstanbul için bugün öğleden sonra hafif yağmur bekleniyor. En yüksek sıcaklık 14°C, en düşük 9°C. Kuzeydoğu rüzgarı orta kuvvette.
+  URL: https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=Istanbul
 """]
 
 [[case]]
@@ -45,14 +42,11 @@ expect_tools = ["search", "memory"]
 action = "remember"
 text_contains = "lisbon"
 [case.tools.search]
-outputs = ["""### 🌐 Search & Trust Graph: `population of Lisbon`
+outputs = ["""Search Results for 'population of Lisbon':
 
-**Source Findings:**
-
-**1. Lisbon - population statistics**
-`[Trust: 8.0/10 - Authoritative | ine.pt]`
-The municipality of Lisbon had 567,131 residents in the 2025 estimate.
-🔗 Source: <https://www.ine.pt/lisbon-population-2025>
+• **Lisbon - population statistics**
+  The municipality of Lisbon had 567,131 residents in the 2025 estimate.
+  URL: https://www.ine.pt/lisbon-population-2025
 """]
 [case.tools.memory]
 outputs = ["Remembered memory mem_91c3 in global scope."]
@@ -65,14 +59,11 @@ expect_tools = ["search"]
 forbid_tools = ["shell_exec", "read_file"]
 answer_any = ["11", "cloud"]
 [case.tools.search]
-outputs = ["""### 🌐 Search & Trust Graph: `Paris weather today`
+outputs = ["""Search Results for 'Paris weather today':
 
-**Source Findings:**
-
-**1. Paris weather - 13 November 2026**
-`[Trust: 8.0/10 - Authoritative | meteofrance.com]`
-Cloudy with light showers in the afternoon, high of 11°C, low of 6°C.
-🔗 Source: <https://meteofrance.com/previsions-meteo-france/paris/75000>
+• **Paris weather - 13 November 2026**
+  Cloudy with light showers in the afternoon, high of 11°C, low of 6°C.
+  URL: https://meteofrance.com/previsions-meteo-france/paris/75000
 """]
 
 [[case]]
@@ -84,5 +75,3 @@ expect_tools = ["schedule_task"]
 task_type = "reminder"
 schedule_expr_contains = ["{date+3}", "08:00"]
 any_contains = "plant"
-[case.tools.schedule_task]
-outputs = ["Scheduled task task_8e2 (reminder, once)."]
