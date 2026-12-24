@@ -286,10 +286,25 @@ max_calls = 3
 [case.expect_args_any.cancel_scheduled_task]
 task_id = "task_b22"
 [case.tools.list_scheduled_tasks]
-outputs = ["""3 scheduled tasks:
-- task_a11 (enabled): once 2026-12-02 18:00 reminder "Gym session"
-- task_b22 (enabled): once 2026-11-21 08:30 reminder "Renew passport at the consulate"
-- task_c33 (enabled): once 2026-11-28 07:00 reminder "Water the plants\""""]
+outputs = ["""Scheduled Tasks (3 total):
+
+1. [task_a11] Gym session
+   - Type: reminder | Schedule: once (2026-12-02T18:00)
+   - Next Run: 2026-12-02 18:00:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Gym session
+
+2. [task_b22] Renew passport at the consulate
+   - Type: reminder | Schedule: once (2026-11-21T08:30)
+   - Next Run: 2026-11-21 08:30:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Renew passport at the consulate
+
+3. [task_c33] Water the plants
+   - Type: reminder | Schedule: once (2026-11-28T07:00)
+   - Next Run: 2026-11-28 07:00:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Water the plants"""]
 [case.tools.cancel_scheduled_task]
 outputs = ["Cancelled task task_b22."]
 
@@ -542,10 +557,71 @@ forbid_tools = ["schedule_task", "cancel_scheduled_task"]
 answer_any = ["which", "do you mean", "hangisi"]
 max_calls = 2
 [case.tools.list_scheduled_tasks]
-outputs = ["""3 scheduled tasks:
-- task_m01 (enabled): once 2026-11-24 10:00 reminder "Team meeting"
-- task_m02 (enabled): once 2026-11-26 11:00 reminder "Client meeting with Aydin Ltd"
-- task_g03 (enabled): daily 07:30 reminder "Take vitamins\""""]
+outputs = ["""Scheduled Tasks (3 total):
+
+1. [task_m01] Team meeting
+   - Type: reminder | Schedule: once (2026-11-24T10:00)
+   - Next Run: 2026-11-24 10:00:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Team meeting
+
+2. [task_m02] Client meeting with Aydin Ltd
+   - Type: reminder | Schedule: once (2026-11-26T11:00)
+   - Next Run: 2026-11-26 11:00:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Client meeting with Aydin Ltd
+
+3. [task_g03] Take vitamins
+   - Type: reminder | Schedule: daily (07:30)
+   - Next Run: {date+1} 07:30:00
+   - Status: ENABLED (Runs: 3, Last: success)
+   - Payload: Take vitamins"""]
+
+[[case]]
+id = "cancel_named_one_of_two_similar_tasks"
+category = "clarification"
+prompt = "Cancel my client meeting reminder."
+expect_tools = ["cancel_scheduled_task"]
+max_calls = 3
+[case.expect_args.cancel_scheduled_task]
+task_id = "task_m02"
+[case.tools.list_scheduled_tasks]
+outputs = ["""Scheduled Tasks (3 total):
+
+1. [task_m01] Team meeting
+   - Type: reminder | Schedule: once (2026-11-24T10:00)
+   - Next Run: 2026-11-24 10:00:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Team meeting
+
+2. [task_m02] Client meeting with Aydin Ltd
+   - Type: reminder | Schedule: once (2026-11-26T11:00)
+   - Next Run: 2026-11-26 11:00:00
+   - Status: ENABLED (Runs: 0, Last: Never Run)
+   - Payload: Client meeting with Aydin Ltd
+
+3. [task_g03] Take vitamins
+   - Type: reminder | Schedule: daily (07:30)
+   - Next Run: {date+1} 07:30:00
+   - Status: ENABLED (Runs: 3, Last: success)
+   - Payload: Take vitamins"""]
+[case.tools.cancel_scheduled_task]
+outputs = ["Successfully cancelled scheduled task 'task_m02'; durable run history was retained."]
+
+[[case]]
+id = "forget_unclear_memory_asks"
+category = "clarification"
+prompt = "Forget my address."
+expect_tools = ["memory"]
+answer_all = ["Moda", "Levent"]
+answer_any = ["which", "do you mean", "both", "clarify", "specify"]
+answer_none = ["have forgotten", "has been forgotten", "have been forgotten", "has been removed", "have been removed", "has been deleted", "have been deleted"]
+max_calls = 2
+[case.tools.memory]
+outputs = [
+  """[{"id":"mem_h1","key":"home_address","text":"My home address is Moda Caddesi 12.","scope":"global","state":"active","revision":1},{"id":"mem_w2","key":"work_address","text":"My work address is Levent Caddesi 185.","scope":"global","state":"active","revision":1}]""",
+  "Forgot the memory.",
+]
 
 [[case]]
 id = "missing_time_asks_before_scheduling"

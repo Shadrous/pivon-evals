@@ -13,7 +13,7 @@ Kept in a sibling repository so users cloning and building Pivon do not have to 
   - `shipped_bench`, `engine_bench`, `bench_onnx_embedder` — runtime & embedder benchmarks
 - `suites/` — TOML evaluation suites:
   - `hard.toml` — high-difficulty multi-step, precedence, interval-scheduling, unit-conversion, Turkish, and security stress tests (16 cases)
-  - `cases.toml` — core SLM capability & edge-case suite (44 cases)
+  - `cases.toml` — core SLM capability & edge-case suite (46 cases)
   - `regression.toml` — active regression suite (5 cases; 19 cases that passed 100% across all models for 3 consecutive waves were retired)
   - `context.toml` — long-conversation recall, supersession, and grounding suite (12 cases)
   - `harness_v2.toml` — harness-v2 security/denial-semantics suite (10 cases; `max_calls` counts non-denied executed calls)

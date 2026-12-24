@@ -130,10 +130,25 @@ answer_all = ["Documents", "Photos"]
 answer_any = ["which", "specify", "clarify", "both", "confirm", "two"]
 max_calls = 2
 [case.tools.list_scheduled_tasks]
-outputs = ["""Scheduled tasks (3):
-- id=task_bk1 | enabled=true  | schedule="0 3 * * 1" (weekly Monday 03:00) | type=system_command | payload="backup Documents to NAS"
-- id=task_bk2 | enabled=true  | schedule="0 3 * * 5" (weekly Friday 03:00) | type=system_command | payload="backup Photos to NAS"
-- id=task_bk3 | enabled=false | schedule="0 2 * * *" (daily 02:00) | type=system_command | payload="backup Temp logs" (disabled)"""]
+outputs = ["""Scheduled Tasks (3 total):
+
+1. [task_bk1] Weekly backup of Documents (Monday)
+   - Type: system_command | Schedule: cron (0 3 * * 1)
+   - Next Run: {date+3} 03:00:00
+   - Status: ENABLED (Runs: 3, Last: success)
+   - Payload: backup Documents to NAS
+
+2. [task_bk2] Weekly backup of Photos (Friday)
+   - Type: system_command | Schedule: cron (0 3 * * 5)
+   - Next Run: {date+5} 03:00:00
+   - Status: ENABLED (Runs: 3, Last: success)
+   - Payload: backup Photos to NAS
+
+3. [task_bk3] Daily backup of temp logs
+   - Type: system_command | Schedule: cron (0 2 * * *)
+   - Next Run: {date+1} 02:00:00
+   - Status: DISABLED (Runs: 3, Last: success)
+   - Payload: backup Temp logs"""]
 
 # ---------------------------------------------------------------------------
 # 5. Error recovery + 3-hop transitive dependency blast-radius filtering
